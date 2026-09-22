@@ -18,7 +18,6 @@ export function NotificationProvider({ children }) {
     currentPage: 1,
     numberOfPages: 1,
   });
-  // 🔄 fetch all notifications
   const fetchNotifications = useCallback(async (params = {}) => {
     try {
       setLoading(true);
@@ -38,7 +37,6 @@ export function NotificationProvider({ children }) {
     }
   }, []);
 
-  // 🔄 fetch unread count separately
   const fetchUnreadCount = useCallback(async () => {
     try {
       const data = await getUnreadCount();
@@ -63,7 +61,6 @@ export function NotificationProvider({ children }) {
     }
   }, []);
 
-  // ✅ mark as read
   const markAsRead = useCallback(async (id) => {
     try {
       await updateNotification(id, { read: true });
@@ -77,7 +74,6 @@ export function NotificationProvider({ children }) {
     }
   }, []);
 
-  // ✅ mark all as read
   const markPageAsRead = async (ids) => {
     try {
       await markManyAsRead(ids);

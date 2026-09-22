@@ -53,7 +53,6 @@ export default function PartnerStatsCard({ stats }) {
             key={item.label}
             className="bg-white border rounded-2xl p-5 shadow-sm hover:shadow-md transition"
           >
-            {/* HEADER */}
             <div className="flex items-center gap-3 mb-3">
               <div className={`p-2 rounded-xl ${item.bg}`}>
                 <Icon className={`w-5 h-5 ${item.iconColor}`} />
@@ -65,7 +64,6 @@ export default function PartnerStatsCard({ stats }) {
               </div>
             </div>
 
-            {/* VALUE */}
             <div className="text-3xl font-bold text-gray-900">
               {item.value}
             </div>

@@ -10,7 +10,7 @@ export default function TrackForm({ onTrack, loading }) {
   const [orderNumber, setOrderNumber] = useState("");
   const [email, setEmail] = useState("");
 
-  // 🔥 sync with URL (IMPORTANT)
+  // sync with URL (IMPORTANT)
   useEffect(() => {
     const check = () => {
       setOrderNumber(searchParams.get("orderNumber") || "");
@@ -26,7 +26,6 @@ export default function TrackForm({ onTrack, loading }) {
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-2 flex flex-col sm:flex-row gap-2 w-full max-w-2xl">
-      {/* ORDER NUMBER */}
       <div className="relative w-full">
         <Package
           size={18}
@@ -50,7 +49,6 @@ export default function TrackForm({ onTrack, loading }) {
         />
       </div>
 
-      {/* EMAIL */}
       <div className="relative w-full">
         <Mail
           size={18}
@@ -74,7 +72,6 @@ export default function TrackForm({ onTrack, loading }) {
         />
       </div>
 
-      {/* BUTTON */}
       <Button
         disabled={loading}
         onClick={handleSubmit}

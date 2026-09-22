@@ -46,25 +46,21 @@ export default function CategoryForm({
     },
   });
 
-  // ================= WATCH =================
   const collectionValue = watch("collection");
   const statusValue = watch("status");
 
   const discountIsActive = watch("discount.isActive");
   const discountType = watch("discount.type");
 
-  // ================= SELECTED COLLECTION =================
   const selectedCollection = collections.find(
     (c) => String(c._id) === String(collectionValue),
   );
 
-  // ================= DATE FIX =================
   const formatDate = (date) => {
     if (!date) return "";
     return new Date(date).toISOString().split("T")[0];
   };
 
-  // ================= RESET =================
   useEffect(() => {
     if (!isOpen) return;
 
@@ -85,7 +81,6 @@ export default function CategoryForm({
     });
   }, [isOpen, editingCategory, reset]);
 
-  // ================= SUBMIT =================
   const submit = (data) => {
     onSubmit(editingCategory ? { ...data, id: editingCategory._id } : data);
   };
@@ -108,7 +103,6 @@ export default function CategoryForm({
             onClick={(e) => e.stopPropagation()}
             className="bg-white max-h-screen w-full max-w-xl rounded-2xl shadow-2xl border border-gray-200"
           >
-            {/* HEADER */}
             <div className="sticky top-0 px-4 py-2 border-b">
               <div className="flex justify-between">
                 <h2 className="text-[18px] font-bold">
@@ -119,12 +113,10 @@ export default function CategoryForm({
               </div>
             </div>
 
-            {/* FORM */}
             <form
               onSubmit={handleSubmit(submit)}
               className="py-2 px-4 space-y-2"
             >
-              {/* COLLECTION */}
               <div className="space-y-1">
                 <Label>Collection:</Label>
 
@@ -154,7 +146,6 @@ export default function CategoryForm({
                 </DropdownMenu>
               </div>
 
-              {/* NAME */}
               <div className="space-y-1">
                 <Label>Name:</Label>
 
@@ -164,7 +155,6 @@ export default function CategoryForm({
                 />
               </div>
 
-              {/* DESCRIPTION */}
               <div className="space-y-1">
                 <Label>Description:</Label>
 
@@ -174,7 +164,6 @@ export default function CategoryForm({
                 />
               </div>
 
-              {/* STATUS */}
               <div className="space-y-1">
                 <Label>Status:</Label>
 
@@ -205,7 +194,6 @@ export default function CategoryForm({
                 </DropdownMenu>
               </div>
 
-              {/* DISCOUNT */}
               <div className="border rounded-sm p-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <Checkbox
@@ -227,7 +215,6 @@ export default function CategoryForm({
                   className="overflow-hidden"
                 >
                   <div className="grid grid-cols-2 gap-2 pt-2">
-                    {/* TYPE */}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -257,19 +244,15 @@ export default function CategoryForm({
                       </DropdownMenuContent>
                     </DropdownMenu>
 
-                    {/* VALUE */}
                     <Input type="number" {...register("discount.value")} />
 
-                    {/* START */}
                     <Input type="date" {...register("discount.startDate")} />
 
-                    {/* END */}
                     <Input type="date" {...register("discount.endDate")} />
                   </div>
                 </_motion.div>
               </div>
 
-              {/* BUTTONS */}
               <div className="flex w-full gap-2 mt-4">
                 <Button
                   type="button"

@@ -1,7 +1,6 @@
 export default function OrderItem({ item }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 last:border-none">
-      {/* LEFT */}
       <div className="flex items-center gap-3 sm:gap-4">
         <img
           src={item.image}
@@ -18,7 +17,6 @@ export default function OrderItem({ item }) {
         </div>
       </div>
 
-      {/* RIGHT */}
       <div className="flex justify-between sm:justify-end gap-6 text-sm w-full sm:w-auto">
         <span>
           ${item.price.toFixed(2)} × {item.quantity}

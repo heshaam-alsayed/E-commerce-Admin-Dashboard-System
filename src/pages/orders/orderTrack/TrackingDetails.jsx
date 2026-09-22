@@ -1,13 +1,13 @@
 import { Truck, Package, CheckCircle, Clock } from "lucide-react";
 
 export default function TrackingDetails({ orderData }) {
-  // 🔥 real tracking from DB
+  // real tracking from DB
   const tracking = orderData?.tracking || [];
 
-  // 🔥 current status from DB (SOURCE OF TRUTH)
+  // current status from DB (SOURCE OF TRUTH)
   const currentStatus = orderData?.orderStatus;
 
-  // 🔥 fixed flow (important)
+  // fixed flow (important)
   const statusFlow = [
     "pending",
     "processing",
@@ -15,7 +15,7 @@ export default function TrackingDetails({ orderData }) {
     "delivered",
     "cancelled",
   ];
-  // 🔥 detect current index correctly
+  // detect current index correctly
   const currentIndex = statusFlow.indexOf(currentStatus);
 
   const getIcon = (status) => {
@@ -52,11 +52,8 @@ export default function TrackingDetails({ orderData }) {
 
   return (
     <div className="max-w-3xl mx-auto p-3 sm:p-4 md:p-6 space-y-6">
-      {/* TOP CARD */}
       <div className="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white">
-        {/* HEADER */}
         <div className="flex flex-col lg:flex-row justify-between gap-6 mb-6">
-          {/* LEFT */}
           <div className="flex items-center gap-3 sm:gap-4">
             <div
               className={`w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-xl
@@ -80,7 +77,6 @@ export default function TrackingDetails({ orderData }) {
                 {currentStep?.title}
               </h2>
 
-              {/* STATUS LABEL */}
               <span
                 className={`text-xs mt-1 inline-block px-2 py-1 rounded-full
                 ${
@@ -96,7 +92,6 @@ export default function TrackingDetails({ orderData }) {
             </div>
           </div>
 
-          {/* RIGHT */}
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-xs sm:text-sm text-gray-500">
             <div>
               <p className="text-[10px]">Estimated Delivery</p>
@@ -116,7 +111,6 @@ export default function TrackingDetails({ orderData }) {
           </div>
         </div>
 
-        {/* PROGRESS */}
         <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
           <div
             className="h-full bg-gray-800 transition-all duration-500"
@@ -129,7 +123,6 @@ export default function TrackingDetails({ orderData }) {
           />
         </div>
 
-        {/* LABELS */}
         <div className="flex justify-between text-[10px] sm:text-xs mt-2 text-gray-400">
           {statusFlow.map((t, i) => (
             <span
@@ -142,7 +135,6 @@ export default function TrackingDetails({ orderData }) {
         </div>
       </div>
 
-      {/* TIMELINE */}
       <div className="rounded-2xl border p-4 sm:p-6 bg-white">
         <h3 className="font-semibold mb-6 text-sm sm:text-base">
           Tracking History
@@ -154,12 +146,10 @@ export default function TrackingDetails({ orderData }) {
 
             return (
               <div key={index} className="flex gap-3 sm:gap-4 mb-8 relative">
-                {/* LINE */}
                 {index !== steps.length - 1 && (
                   <div className="absolute left-4 sm:left-5 top-10 w-[2px] h-full bg-gray-200" />
                 )}
 
-                {/* ICON */}
                 <div
                   className={`w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full border
                   ${
@@ -173,7 +163,6 @@ export default function TrackingDetails({ orderData }) {
                   <Icon size={16} />
                 </div>
 
-                {/* CONTENT */}
                 <div className="flex-1">
                   <div className="flex flex-col sm:flex-row sm:justify-between">
                     <p className="font-medium text-sm sm:text-base capitalize">

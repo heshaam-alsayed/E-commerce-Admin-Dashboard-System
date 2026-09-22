@@ -16,7 +16,6 @@ import CustomerPagination from "./CustomerPagination";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-/* ================= DEBOUNCE ONLY FOR INPUTS ================= */
 function useDebounce(value, delay = 600) {
   const [debounced, setDebounced] = useState(value);
 
@@ -45,7 +44,6 @@ export default function CustomerPage() {
 
   const lastQueryRef = useRef(null);
 
-  // ================= URL FILTERS =================
   const filters = useMemo(() => {
     return {
       search: searchParams.get("search") ?? "",
@@ -61,7 +59,6 @@ export default function CustomerPage() {
     };
   }, [searchParams]);
 
-  // ================= ONLY INPUTS DEBOUNCE =================
   const debouncedInputs = useDebounce(
     {
       search: filters.search,
@@ -81,7 +78,6 @@ export default function CustomerPage() {
     };
   }, [filters, debouncedInputs]);
 
-  // ================= FETCH =================
   useEffect(() => {
     const query = cleanCustomerFilters(finalFilters);
     const stringified = JSON.stringify(query);
@@ -101,7 +97,6 @@ export default function CustomerPage() {
     load();
   }, [finalFilters, fetchCustomers]);
 
-  // ================= STATS =================
   useEffect(() => {
     const loadStats = async () => {
       try {
@@ -115,7 +110,6 @@ export default function CustomerPage() {
     loadStats();
   }, [fetchCustomersStats]);
 
-  // ================= UPDATE FILTER =================
   const updateFilter = (key, value) => {
     const params = new URLSearchParams(searchParams);
 
@@ -132,7 +126,6 @@ export default function CustomerPage() {
     setSearchParams(params, { replace: true });
   };
 
-  // ================= RESET =================
   const resetFilters = () => {
     setSearchParams({}, { replace: true });
   };

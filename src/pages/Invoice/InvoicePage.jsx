@@ -15,7 +15,6 @@ import InvoicePagination from "./InvoicePagination";
 import { getInvoiceStats } from "@/components/ِApi/orderApi";
 import TotalStatsInvoice from "./TotalStatsInvoice";
 
-/* ================= DEBOUNCE HOOK ================= */
 function useDebounce(value, delay = 500) {
   const [debounced, setDebounced] = useState(value);
 
@@ -37,7 +36,6 @@ export default function InvoicePage() {
   const [totalStats, setTotalStats] = useState([]);
   const lastQueryRef = useRef(null);
 
-  /* ================= URL → FILTERS ================= */
   const filters = useMemo(() => {
     return {
       page: Number(searchParams.get("page") ?? 1),
@@ -64,10 +62,8 @@ export default function InvoicePage() {
 
   console.log(totalStats);
 
-  /* ================= DEBOUNCE SEARCH ONLY ================= */
   const debouncedSearch = useDebounce(filters.search, 500);
 
-  /* ================= FINAL FILTERS ================= */
   const finalFilters = useMemo(() => {
     return {
       ...filters,
@@ -75,7 +71,6 @@ export default function InvoicePage() {
     };
   }, [filters, debouncedSearch]);
 
-  /* ================= FETCH ================= */
   useEffect(() => {
     const query = cleanInvoiceFilters(finalFilters);
 
@@ -88,7 +83,6 @@ export default function InvoicePage() {
     fetchOrders(query);
   }, [finalFilters, fetchOrders]);
 
-  /* ================= UPDATE FILTER ================= */
   const updateFilter = (key, value) => {
     const params = new URLSearchParams(searchParams);
 
@@ -106,12 +100,10 @@ export default function InvoicePage() {
     setSearchParams(params, { replace: true });
   };
 
-  /* ================= RESET ================= */
   const resetFilters = () => {
     setSearchParams({}, { replace: true });
   };
 
-  /* ================= INITIAL LOADING ================= */
   if (ordersLoading && orders.length === 0) {
     return <InvoiceSkeleton />;
   }
@@ -127,7 +119,6 @@ export default function InvoicePage() {
       <TotalStatsInvoice stats={totalStats} />
 
       <div className="relative bg-white border p-4 rounded-xl space-y-4">
-        {/* FILTERS + PAGINATION */}
         <div>
           <InvoiceFilters filters={filters} updateFilter={updateFilter} />
 
@@ -151,7 +142,6 @@ export default function InvoicePage() {
           </div>
         </div>
 
-        {/* TABLE STATE */}
         {ordersLoading && orders?.length > 0 && <PartnerTableSkeleton />}
 
         {!ordersLoading && orders?.length === 0 ? (

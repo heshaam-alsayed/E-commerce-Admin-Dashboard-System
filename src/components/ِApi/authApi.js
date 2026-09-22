@@ -1,9 +1,8 @@
 import { api, setAuthToken, clearAuthToken } from ".";
 
-// ✅ FORCE COOKIES ON ALL REQUESTS
+// FORCE COOKIES ON ALL REQUESTS
 api.defaults.withCredentials = true;
 
-// Login
 export const login = async (data) => {
   try {
     const res = await api.post("/authentication/auth-login", data, {
@@ -20,7 +19,6 @@ export const login = async (data) => {
   }
 };
 
-// getMe - Session Check
 export const getMe = async () => {
   try {
     const res = await api.get("/users/me", {
@@ -35,7 +33,6 @@ export const getMe = async () => {
   }
 };
 
-// Logout - Clear Session
 export const logout = async () => {
   try {
     await api.post(
@@ -133,7 +130,7 @@ export const forgotPassword = async (email) => {
   return res.data;
 };
 
-// 🔐 RESET PASSWORD (with token from email URL)
+// RESET PASSWORD (with token from email URL)
 export const resetPassword = async (token, password, passwordConfirm) => {
   console.log(token);
 

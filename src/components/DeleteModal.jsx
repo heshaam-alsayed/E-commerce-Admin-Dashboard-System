@@ -21,7 +21,6 @@ export function DeleteModal({
 
   const disabled = isLoadingDelete || loadingData;
 
-  // ================= RESET WHEN OPEN =================
   useEffect(() => {
     if (isOpen) {
       setInputValue("");
@@ -29,14 +28,12 @@ export function DeleteModal({
     }
   }, [isOpen, itemTitle]);
 
-  // ================= CLOSE =================
   const handleClose = () => {
     setInputValue("");
     setError("");
     onClose();
   };
 
-  // ================= SUBMIT =================
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -57,7 +54,6 @@ export function DeleteModal({
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-md p-0 overflow-hidden rounded-2xl bg-white">
-        {/* ================= HEADER ================= */}
         <div className="relative p-5 border-b">
           <div className="flex items-start gap-3">
             <div className="p-2 rounded-lg bg-red-50 border border-red-200">
@@ -76,9 +72,7 @@ export function DeleteModal({
           </div>
         </div>
 
-        {/* ================= FORM ================= */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
-          {/* CONFIRM TEXT */}
           <div className="text-sm text-gray-600">
             Type{" "}
             <span className="font-semibold text-red-600 bg-red-50 px-2 py-1 rounded">
@@ -87,7 +81,6 @@ export function DeleteModal({
             to confirm deletion.
           </div>
 
-          {/* INPUT */}
           <input
             type="text"
             value={inputValue}
@@ -97,7 +90,6 @@ export function DeleteModal({
             className="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
           />
 
-          {/* ERROR */}
           {error && (
             <div className="flex items-center gap-2 text-sm text-red-600">
               <AlertTriangle className="w-4 h-4" />
@@ -105,7 +97,6 @@ export function DeleteModal({
             </div>
           )}
 
-          {/* ================= FOOTER ================= */}
           <div className="flex justify-end gap-3 pt-3 border-t">
             <Button
               type="button"

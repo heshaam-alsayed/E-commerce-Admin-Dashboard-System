@@ -31,7 +31,7 @@ export default function PartnerDetails() {
   const [isOpen, setIsOpen] = useState(false);
   const [openCreateCoupon, setOpenCreateCoupon] = useState(false);
 
-  // ✅ fetch once when id changes
+  // fetch once when id changes
   useEffect(() => {
     if (!id) return;
     fetchPartnerById(id);
@@ -39,12 +39,11 @@ export default function PartnerDetails() {
 
   console.log(partnerDetails);
 
-  // ================= UPDATE =================
   const handleUpdatePartner = async (data) => {
     try {
       await editPartner(id, data);
 
-      // ✅ ضمان تحديث من السيرفر
+      // ensure update from the server
       await fetchPartnerById(id);
 
       showToast({
@@ -61,14 +60,13 @@ export default function PartnerDetails() {
     }
   };
 
-  // ================= TOGGLE =================
   const togglePartnerStatus = async () => {
     try {
       const newStatus = !partnerDetails?.active;
 
       await editPartner(id, { active: newStatus });
 
-      // ✅ refresh
+      // refresh
       await fetchPartnerById(id);
       showToast({
         message: newStatus ? "Partner activated" : "Partner deactivated",
@@ -82,12 +80,11 @@ export default function PartnerDetails() {
     }
   };
 
-  // ================= CREATE COUPON =================
   const handleCreateCoupon = async (data) => {
     try {
       await addCoupon(data);
 
-      // ✅ refresh after create
+      // refresh after create
       await fetchPartnerById(id);
 
       showToast({
@@ -104,7 +101,6 @@ export default function PartnerDetails() {
     }
   };
 
-  // ================= STATS =================
   const statsData = [
     {
       title: "Commission Rate",
@@ -151,14 +147,12 @@ export default function PartnerDetails() {
     },
   ];
 
-  // ================= LOADING =================
   if (detailsLoading || !partnerDetails) {
     return <PartnerDetailsSkeleton />;
   }
 
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
-      {/* HEADER */}
       <PartnerHeader
         active={partnerDetails.active}
         updateLoading={updateLoading}
@@ -166,7 +160,6 @@ export default function PartnerDetails() {
         onEdit={() => setIsOpen(true)}
       />
 
-      {/* INFO */}
       <PartnerInfo
         name={partnerDetails.name}
         email={partnerDetails.email}
@@ -174,7 +167,6 @@ export default function PartnerDetails() {
         joinedAt={partnerDetails.createdAt}
       />
 
-      {/* STATS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         {statsData.map((item, index) => (
           <PartnerStatsDetails
@@ -186,13 +178,11 @@ export default function PartnerDetails() {
         ))}
       </div>
 
-      {/* COUPONS */}
       <PartnerCouponsSection
         coupons={partnerDetails?.coupons || []}
         onCreate={() => setOpenCreateCoupon(true)}
       />
 
-      {/* MODALS */}
       <PartnerModal
         open={isOpen}
         onClose={() => setIsOpen(false)}

@@ -28,7 +28,6 @@ export default function AuthProvider({ children }) {
     }
   };
 
-  // ================= INIT AUTH =================
   const fetchMe = useCallback(async () => {
     try {
       const res = await getMe();
@@ -46,7 +45,6 @@ export default function AuthProvider({ children }) {
     check();
   }, [fetchMe]);
 
-  // ================= LOGIN =================
   const fetchLogin = async (data) => {
     try {
       setActionLoading(true);
@@ -60,7 +58,6 @@ export default function AuthProvider({ children }) {
     }
   };
 
-  // ================= LOGOUT =================
   const fetchLogout = async () => {
     try {
       setActionLoading(true);

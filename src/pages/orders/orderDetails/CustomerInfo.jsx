@@ -11,7 +11,6 @@ export default function CustomerInfo({ order }) {
       </CardHeader>
 
       <CardContent className="space-y-4 text-sm">
-        {/* USER BASIC INFO */}
         <div>
           <p className="font-medium">
             {order.user?.firstName} {order.user?.lastName}
@@ -20,7 +19,6 @@ export default function CustomerInfo({ order }) {
           <p className="text-gray-500">{order.user?.phoneNumber}</p>
         </div>
 
-        {/* SHIPPING */}
         <div>
           <p className="font-medium">Shipping Address</p>
           <p className="text-gray-500">
@@ -29,7 +27,6 @@ export default function CustomerInfo({ order }) {
           </p>
         </div>
 
-        {/* BILLING */}
         {!order.billingSameAsShipping && billing && (
           <div>
             <p className="font-medium">Billing Address</p>
@@ -40,13 +37,11 @@ export default function CustomerInfo({ order }) {
           </div>
         )}
 
-        {/* PAYMENT METHOD */}
         <div>
           <p className="font-medium">Payment Method</p>
           <p className="text-gray-500 capitalize">{order.paymentMethod}</p>
         </div>
 
-        {/* PAYMENT STATUS */}
         <div>
           <p className="font-medium">Payment Status</p>
           <p className="text-gray-500 capitalize">{order.paymentStatus}</p>

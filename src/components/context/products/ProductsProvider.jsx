@@ -15,7 +15,6 @@ export default function ProductsProvider({ children }) {
   });
   const [loading, setLoading] = useState(false);
 
-  //   1 fetch all products
   const fetchProducts = useCallback(async (params = {}) => {
     try {
       console.log(params);

@@ -26,7 +26,6 @@ export default function SubcategoryOrganization({
     <div className="mt-4">
       <p className="text-[14px] font-medium mb-2">Subcategory:</p>
 
-      {/* Category Trigger */}
       <div
         className="cursor-pointer flex justify-between capitalize items-center border border-gray-200 px-3 py-2 rounded-sm hover:bg-gray-100 transition-colors"
         onClick={() => handleClick()}

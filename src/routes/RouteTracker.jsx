@@ -5,7 +5,7 @@ export default function RouteTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    // ❌ متحفظش صفحات auth
+    // do not save auth pages
     if (
       location.pathname !== "/auth" &&
       location.pathname !== "/forgot-password"

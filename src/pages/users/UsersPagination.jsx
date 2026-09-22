@@ -34,17 +34,14 @@ export default function UsersPagination({
 
   return (
     <div className="flex items-center gap-3">
-      {/* PREV */}
       <Button disabled={isFirstPage || fetchLoading} onClick={goPrev}>
         {fetchLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Prev"}
       </Button>
 
-      {/* INFO */}
       <span className="text-sm text-gray-500">
         Page {currentPage} of {totalPages}
       </span>
 
-      {/* NEXT */}
       <Button disabled={isLastPage || fetchLoading} onClick={goNext}>
         {fetchLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Next"}
       </Button>

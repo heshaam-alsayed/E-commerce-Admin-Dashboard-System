@@ -29,7 +29,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
     <div className="bg-white rounded-2xl border shadow-sm">
       <div className="overflow-x-auto">
         <table className="min-w-[1000px] w-full">
-          {/* ================= HEADER ================= */}
           <thead className="bg-gray-50 text-sm font-semibold text-gray-600">
             <tr>
               <th className="pl-6 py-4 text-left">Code & Details</th>
@@ -41,7 +40,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
             </tr>
           </thead>
 
-          {/* ================= BODY ================= */}
           <tbody>
             {data.map((c) => {
               const status = getCouponStatus(c);
@@ -55,7 +53,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                   key={c._id}
                   className="border-t hover:bg-gray-50 transition"
                 >
-                  {/* ================= CODE ================= */}
                   <td className="pl-6 py-4">
                     <div className="flex gap-3 items-center">
                       <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100">
@@ -82,7 +79,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                     </div>
                   </td>
 
-                  {/* ================= DISCOUNT ================= */}
                   <td className="px-4 py-4">
                     <div className="font-semibold text-sm">
                       {c.discountType === "percentage"
@@ -95,7 +91,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                     </div>
                   </td>
 
-                  {/* ================= USAGE (BIG) ================= */}
                   <td className="px-4 py-4 w-[320px]">
                     <div className="space-y-2">
                       <CouponProgressBar used={used} limit={limit} />
@@ -107,7 +102,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                     </div>
                   </td>
 
-                  {/* ================= STATUS ================= */}
                   <td className="px-4 py-4">
                     <span
                       className={`px-3 py-1 text-xs rounded-full font-medium whitespace-nowrap ${
@@ -118,7 +112,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                     </span>
                   </td>
 
-                  {/* ================= VALIDITY ================= */}
                   <td className="px-4 py-4">
                     <div className="flex flex-col text-sm">
                       <span className="text-gray-700">
@@ -130,7 +123,6 @@ export default function CouponTable({ coupons, onEdit, onDelete }) {
                     </div>
                   </td>
 
-                  {/* ================= ACTIONS ================= */}
                   <td className="pr-6 py-4">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

@@ -18,25 +18,16 @@ export const ShippingProvider = ({ children }) => {
   const [zones, setZones] = useState([]);
   const [error, setError] = useState(null);
   const [loadingToggleAll, setLoadingToggleAll] = useState(false);
-  // ======================
-  // LOADING STATES (ZONE)
-  // ======================
   const [loadingFetch, setLoadingFetch] = useState(false);
   const [loadingCreateZone, setLoadingCreateZone] = useState(false);
   const [loadingUpdateZone, setLoadingUpdateZone] = useState(false);
   const [loadingDeleteZone, setLoadingDeleteZone] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  // ======================
-  // LOADING STATES (CITY)
-  // ======================
   const [loadingCreateCity, setLoadingCreateCity] = useState(false);
   const [loadingUpdateCity, setLoadingUpdateCity] = useState(false);
   const [loadingDeleteCity, setLoadingDeleteCity] = useState(false);
 
-  // ======================
-  // FETCH ZONES
-  // ======================
   const fetchZones = async () => {
     try {
       setLoadingFetch(true);
@@ -54,9 +45,6 @@ export const ShippingProvider = ({ children }) => {
     fetchZones();
   }, []);
 
-  // ======================
-  // ZONE - CREATE
-  // ======================
   const addZone = async (data) => {
     try {
       setLoadingCreateZone(true);
@@ -75,9 +63,6 @@ export const ShippingProvider = ({ children }) => {
     }
   };
 
-  // ======================
-  // ZONE - UPDATE
-  // ======================
   const editZone = async (id, data) => {
     try {
       setLoadingUpdateZone(true);
@@ -96,9 +81,6 @@ export const ShippingProvider = ({ children }) => {
     }
   };
 
-  // ======================
-  // ZONE - DELETE
-  // ======================
   const removeZone = async (id) => {
     try {
       setLoadingDeleteZone(true);
@@ -114,9 +96,6 @@ export const ShippingProvider = ({ children }) => {
     }
   };
 
-  // ======================
-  // CITY - CREATE
-  // ======================
   const addCityToZone = async (zoneId, data) => {
     try {
       setLoadingCreateCity(true);
@@ -134,9 +113,6 @@ export const ShippingProvider = ({ children }) => {
     }
   };
 
-  // ======================
-  // CITY - UPDATE
-  // ======================
   const editCity = async (zoneId, cityId, data) => {
     try {
       setLoadingUpdateCity(true);
@@ -154,9 +130,6 @@ export const ShippingProvider = ({ children }) => {
     }
   };
 
-  // ======================
-  // CITY - DELETE
-  // ======================
   const removeCity = async (zoneId, cityId) => {
     try {
       setLoadingDeleteCity(true);
@@ -178,7 +151,7 @@ export const ShippingProvider = ({ children }) => {
     try {
       setLoadingToggleAll(true);
 
-      await toggleAllZones(active); // API call
+      await toggleAllZones(active);
 
       setZones((prev) =>
         prev.map((z) => ({
@@ -199,7 +172,7 @@ export const ShippingProvider = ({ children }) => {
     try {
       setSaving(true);
       const data = await saveAllZonesApi(zones);
-      // 👇 أهم سطر
+      // the most important line
       setZones(data.zones);
       return data;
     } catch (err) {
@@ -217,27 +190,22 @@ export const ShippingProvider = ({ children }) => {
         zones,
         error,
 
-        // fetch
         loadingFetch,
 
-        // zone loading
         loadingCreateZone,
         loadingUpdateZone,
         loadingDeleteZone,
         loadingToggleAll,
-        // city loading
         loadingCreateCity,
         loadingUpdateCity,
         loadingDeleteCity,
         saving,
         fetchZones,
 
-        // zone actions
         addZone,
         editZone,
         removeZone,
 
-        // city actions
         addCityToZone,
         editCity,
         removeCity,

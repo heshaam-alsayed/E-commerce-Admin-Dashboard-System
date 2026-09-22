@@ -10,7 +10,6 @@ import {
   Package,
 } from "lucide-react";
 
-/* ================= META ================= */
 const getMeta = (label) => {
   switch (label) {
     case "Total Profit":
@@ -79,7 +78,6 @@ const getMeta = (label) => {
   }
 };
 
-/* ================= FORMAT ================= */
 const formatValue = (value, type) => {
   if (type === "money") {
     return `EGP ${Number(value || 0).toLocaleString()}`;
@@ -87,14 +85,12 @@ const formatValue = (value, type) => {
   return Number(value || 0).toLocaleString();
 };
 
-/* ================= COMPONENT ================= */
 export default function TotalStatsInvoice({ stats = [] }) {
-  const firstRowStats = stats.slice(0, 4); // First 4 cards
-  const secondRowStats = stats.slice(4, 7); // Next 3 cards
+  const firstRowStats = stats.slice(0, 4);
+  const secondRowStats = stats.slice(4, 7);
 
   return (
     <div className="w-full space-y-4">
-      {/* First Row - 4 cards, full width */}
       <div
         className="grid gap-4 w-full"
         style={{
@@ -106,7 +102,6 @@ export default function TotalStatsInvoice({ stats = [] }) {
         ))}
       </div>
 
-      {/* Second Row - 3 cards, full width */}
       {secondRowStats.length > 0 && (
         <div
           className="grid gap-4 w-full"
@@ -123,7 +118,6 @@ export default function TotalStatsInvoice({ stats = [] }) {
   );
 }
 
-/* ================= STAT CARD COMPONENT ================= */
 function StatCard({ stat }) {
   const meta = getMeta(stat.label);
   const Icon = meta.icon;

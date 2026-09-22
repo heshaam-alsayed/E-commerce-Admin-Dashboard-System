@@ -51,18 +51,15 @@ export default function InvoicesTable({ orders = [] }) {
         <TableBody>
           {orders.map((order) => (
             <TableRow key={order._id}>
-              {/* INVOICE NUMBER */}
               <TableCell className="font-semibold flex items-center gap-2">
                 <Receipt className="w-4 h-4 text-gray-500" />
                 {order.invoiceNumber}
               </TableCell>
 
-              {/* ORDER NUMBER */}
               <TableCell className="text-gray-600">
                 #{order.orderNumber}
               </TableCell>
 
-              {/* CUSTOMER */}
               <TableCell>
                 <div className="flex flex-col">
                   <span className="flex items-center gap-1 font-medium">
@@ -75,12 +72,10 @@ export default function InvoicesTable({ orders = [] }) {
                 </div>
               </TableCell>
 
-              {/* AMOUNT */}
               <TableCell className="font-semibold">
                 EGP {order.totalPriceAfterDiscount || order.totalPrice}
               </TableCell>
 
-              {/* PAYMENT STATUS */}
               <TableCell>
                 <Badge
                   className={`border ${getPaymentColor(order.paymentStatus)}`}
@@ -89,13 +84,11 @@ export default function InvoicesTable({ orders = [] }) {
                 </Badge>
               </TableCell>
 
-              {/* PAYMENT METHOD */}
               <TableCell className="flex items-center gap-1 capitalize text-gray-600">
                 <CreditCard className="w-4 h-4 text-gray-500" />
                 {order.paymentMethod}
               </TableCell>
 
-              {/* DATE */}
               <TableCell className="text-gray-500 text-sm">
                 {formatDateTime(new Date(order.createdAt), "MMM dd, yyyy")}
               </TableCell>

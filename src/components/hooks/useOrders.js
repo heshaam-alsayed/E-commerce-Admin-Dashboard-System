@@ -1,5 +1,3 @@
-// context/orders/useOrders.js
-
 import { useContext } from "react";
 import OrdersContext from "../context/orders/OrdersContext";
 

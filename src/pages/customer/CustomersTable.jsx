@@ -23,7 +23,6 @@ export default function CustomersTable({ data = [] }) {
   return (
     <div className="rounded-2xl border bg-white overflow-hidden">
       <Table>
-        {/* HEADER */}
         <TableHeader className={'bg-gray-100'}>
           <TableRow className="border-b">
             <TableHead>Customer</TableHead>
@@ -35,11 +34,9 @@ export default function CustomersTable({ data = [] }) {
           </TableRow>
         </TableHeader>
 
-        {/* BODY */}
         <TableBody>
           {data?.map((c) => (
             <TableRow key={c.userId}>
-              {/* 👤 AVATAR + NAME */}
               <TableCell>
                 <div className="flex items-center gap-3">
                   <img
@@ -59,17 +56,14 @@ export default function CustomersTable({ data = [] }) {
                 </div>
               </TableCell>
 
-              {/* 📧 EMAIL */}
               <TableCell className="text-muted-foreground">{c.email}</TableCell>
 
-              {/* 🟢 STATUS */}
               <TableCell>
                 <Badge className={`border ${getStatusStyle(c.status)}`}>
                   {c.status ? "Active" : "Inactive"}
                 </Badge>
               </TableCell>
 
-              {/* 💰 TOTAL */}
               <TableCell className="font-semibold">
                 {new Intl.NumberFormat("en-US", {
                   style: "currency",
@@ -77,10 +71,8 @@ export default function CustomersTable({ data = [] }) {
                 }).format(c.totalRevenue)}
               </TableCell>
 
-              {/* 📦 ORDERS */}
               <TableCell>{c.ordersCount}</TableCell>
 
-              {/* 📅 DATE */}
               <TableCell>
                 {new Date(c.lastOrderDate).toLocaleDateString()}
               </TableCell>

@@ -75,7 +75,6 @@ export default function OrdersAnalyticsChart({
 
   return (
     <div className="bg-white border rounded-2xl p-5 space-y-5 relative">
-      {/* FILTERS */}
       <div className="flex gap-3 flex-wrap justify-end">
         <input
           type="date"
@@ -110,7 +109,6 @@ export default function OrdersAnalyticsChart({
         </button>
       </div>
 
-      {/* TOP STATS */}
       <div className="flex justify-center gap-10 text-center">
         <div>
           <p className="text-xs text-gray-400">Total Orders</p>
@@ -123,7 +121,6 @@ export default function OrdersAnalyticsChart({
         </div>
       </div>
 
-      {/* CHART */}
       <div className="h-112 relative">
         {loading && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/80">

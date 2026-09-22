@@ -19,7 +19,6 @@ import { styled } from "@mui/material/styles";
 import { usePartners } from "./hooks/usePartners";
 import PartnerPickerModal from "./PartnersPickerModal";
 
-// ================= SWITCH =================
 const BlackSwitch = styled(Switch)(() => ({
   "& .MuiSwitch-switchBase.Mui-checked": { color: "#000" },
   "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
@@ -64,19 +63,16 @@ export default function CouponForm({
   const [openPartnerModal, setOpenPartnerModal] = useState(false);
   const [selectedPartner, setSelectedPartner] = useState(null);
 
-  // ================= LOCK LOGIC =================
   const isPartnerLocked = !!partner;
   const isPartnerType = type === "partner" || isPartnerLocked;
 
-  // 👇 FIX: allow picking only in global coupon page
+  // FIX: allow picking only in global coupon page
   const canPickPartner = type === "partner" && !isPartnerLocked;
 
-  // ================= LOAD =================
   useEffect(() => {
     fetchPartners();
   }, []);
 
-  // ================= PREFILL =================
   useEffect(() => {
     if (!initialData && !partner) return;
 
@@ -104,14 +100,12 @@ export default function CouponForm({
     });
   }, [initialData, partner]);
 
-  // ================= SELECT =================
   const handleSelectPartner = (p) => {
     setSelectedPartner(p);
     setValue("partner", p._id, { shouldValidate: true });
     setOpenPartnerModal(false);
   };
 
-  // ================= SUBMIT =================
   const submitHandler = (data) => {
     onSubmit({
       ...data,
@@ -131,14 +125,12 @@ export default function CouponForm({
         onSubmit={handleSubmit(submitHandler)}
         className="space-y-3 bg-white rounded-2xl"
       >
-        {/* CODE */}
         <div className="flex items-center justify-between gap-4">
           <div className="w-full space-y-1">
             <Label>Code</Label>
             <Input {...register("code")} />
           </div>
 
-          {/* TYPE */}
           <div className="w-full space-y-1">
             <Label>Type</Label>
 
@@ -168,7 +160,6 @@ export default function CouponForm({
           </div>
         </div>
 
-        {/* PARTNER INPUT */}
         {isPartnerType && (
           <div className="space-y-1">
             <Label>Partner</Label>
@@ -193,7 +184,6 @@ export default function CouponForm({
           </div>
         )}
 
-        {/* DISCOUNT */}
         <div className="flex gap-4">
           <div className="w-full space-y-1">
             <Label>Discount Value</Label>
@@ -220,7 +210,6 @@ export default function CouponForm({
           </div>
         </div>
 
-        {/* DATES */}
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
             <Label>Start Date</Label>
@@ -233,7 +222,6 @@ export default function CouponForm({
           </div>
         </div>
 
-        {/* ACTIVE */}
         <Controller
           control={control}
           name="active"
@@ -248,13 +236,11 @@ export default function CouponForm({
           )}
         />
 
-        {/* SUBMIT */}
         <Button disabled={loading}>
           {loading ? "Saving..." : "Save Coupon"}
         </Button>
       </form>
 
-      {/* FIXED MODAL LOGIC */}
       {canPickPartner && (
         <PartnerPickerModal
           open={openPartnerModal}

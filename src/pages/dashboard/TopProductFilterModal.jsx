@@ -15,9 +15,6 @@ export default function TopProductsFilterModal({
 }) {
   const [localFilters, setLocalFilters] = useState(filters);
 
-  // =========================
-  // sync filters
-  // =========================
   useEffect(() => {
     const check = () => {
       if (open) setLocalFilters(filters);
@@ -25,9 +22,7 @@ export default function TopProductsFilterModal({
     check();
   }, [filters, open]);
 
-  // =========================
   // lock body scroll
-  // =========================
   useEffect(() => {
     if (!open) return;
 
@@ -80,16 +75,10 @@ export default function TopProductsFilterModal({
   if (!open) return null;
 
   return (
-    // =========================
-    // OVERLAY (click to close)
-    // =========================
     <div
       onClick={() => setOpen(false)}
       className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center"
     >
-      {/* =========================
-          MODAL (stop propagation)
-      ========================= */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="
@@ -102,7 +91,6 @@ export default function TopProductsFilterModal({
           shadow-lg
         "
       >
-        {/* CLOSE BUTTON */}
         <button
           onClick={() => setOpen(false)}
           className="absolute top-3 right-3"
@@ -112,7 +100,6 @@ export default function TopProductsFilterModal({
 
         <h3 className="text-lg font-semibold">Filters</h3>
 
-        {/* INPUTS */}
         <div className="space-y-3">
           <input
             type="date"
@@ -136,7 +123,6 @@ export default function TopProductsFilterModal({
           />
         </div>
 
-        {/* ACTIONS */}
         <div className="flex justify-between pt-3">
           {filters.startDate || filters.endDate ? (
             <button

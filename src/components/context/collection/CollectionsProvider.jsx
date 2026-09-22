@@ -5,7 +5,6 @@ import { CollectionContext } from "./CollectionsContext";
 export default function CollectionsProvider({ children }) {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(false);
-  // 1 ) fetch all collections
   const fetchCollections = useCallback(async () => {
     try {
       setLoading(true);

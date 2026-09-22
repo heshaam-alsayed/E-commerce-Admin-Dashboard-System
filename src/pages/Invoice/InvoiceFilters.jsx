@@ -23,7 +23,6 @@ export default function InvoiceFilters({ filters, updateFilter }) {
 
   return (
     <div className="flex gap-4 flex-wrap items-end">
-      {/* SEARCH */}
       <FilterItem label="Search Invoice">
         <Input
           placeholder="Invoice / order / email..."
@@ -33,7 +32,6 @@ export default function InvoiceFilters({ filters, updateFilter }) {
         />
       </FilterItem>
 
-      {/* PAYMENT STATUS */}
       <FilterItem label="Payment Status">
         <Select
           value={filters.paymentStatus}
@@ -53,7 +51,6 @@ export default function InvoiceFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* PAYMENT METHOD */}
       <FilterItem label="Method">
         <Select
           value={filters.paymentMethod}
@@ -71,7 +68,6 @@ export default function InvoiceFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* LIMIT */}
       <FilterItem label="Per Page">
         <Select
           value={String(filters.limit)}
@@ -90,7 +86,6 @@ export default function InvoiceFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* SORT */}
       <FilterItem label="Sort By">
         <Select
           value={filters.sort}

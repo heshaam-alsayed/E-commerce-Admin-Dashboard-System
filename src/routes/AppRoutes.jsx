@@ -51,7 +51,6 @@ import ProductDetailsPage from "@/pages/product/ProductDetailsPage";
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* ================= PUBLIC (ONLY GUESTS) ================= */}
       <Route path="/" element={<RootRedirect />} />
 
       <Route element={<PublicGuard />}>
@@ -61,7 +60,6 @@ export default function AppRoutes() {
         <Route path="/reset-password/:token" element={<ResetPassword />} />
       </Route>
 
-      {/* ================= PROTECTED ================= */}
       <Route element={<ProtectedGuard />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardPage />} />
@@ -136,7 +134,6 @@ export default function AppRoutes() {
         </Route>
       </Route>
 
-      {/* ================= ERRORS ================= */}
       <Route path="/unauthorized" element={<UnAuthorizedPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

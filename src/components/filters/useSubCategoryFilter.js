@@ -29,7 +29,7 @@ export function useSubcategoryFilter() {
   console.log(selectedSubCategories);
 
   return {
-    selectedSubCategories, // ✅ ALWAYS ARRAY
+    selectedSubCategories, // always array
     toggleSubCategory,
   };
 }

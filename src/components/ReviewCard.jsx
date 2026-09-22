@@ -78,12 +78,10 @@ export default function ReviewCard() {
               </CardHeader>
 
               <CardContent>
-                {/* MAIN VALUE */}
                 <div className="text-3xl font-bold">
                   {item?.[card.main] ?? 0}
                 </div>
 
-                {/* GROWTH */}
                 <p className="mt-1 text-xs text-muted-foreground">
                   <span
                     className={
@@ -95,10 +93,8 @@ export default function ReviewCard() {
                   from last month
                 </p>
 
-                {/* EXTRA INFO */}
                 <p className="mt-2 text-xs text-gray-500">{card.text}</p>
 
-                {/* COMPARE */}
                 <p className="mt-1 text-xs text-gray-400">
                   Previous: {item?.previous ?? 0} → Current:{" "}
                   {item?.[card.main] ?? 0}

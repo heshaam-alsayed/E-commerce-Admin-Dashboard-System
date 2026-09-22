@@ -27,7 +27,6 @@ export default function AvatarModal({ file, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
       <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute right-4 top-4 cursor-pointer text-gray-500 hover:text-black text-xl"
@@ -35,12 +34,10 @@ export default function AvatarModal({ file, onClose }) {
           ✕
         </button>
 
-        {/* Title */}
         <h2 className="text-lg font-semibold text-center mb-4">
           Update Avatar
         </h2>
 
-        {/* Preview */}
         {preview && (
           <div className="flex justify-center mb-5">
             <img
@@ -51,9 +48,7 @@ export default function AvatarModal({ file, onClose }) {
           </div>
         )}
 
-        {/* Buttons */}
         <div className="flex gap-3">
-          {/* Cancel */}
           <button
             onClick={onClose}
             className="w-full cursor-pointer rounded-lg bg-gray-100 px-4 py-2 text-gray-700 transition hover:bg-gray-200"
@@ -61,7 +56,6 @@ export default function AvatarModal({ file, onClose }) {
             Cancel
           </button>
 
-          {/* Save */}
           <button
             onClick={handleSave}
             disabled={loading}

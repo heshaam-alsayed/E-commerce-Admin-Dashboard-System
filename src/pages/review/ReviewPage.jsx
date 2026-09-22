@@ -39,14 +39,12 @@ export default function ReviewPage() {
     fetchReviews(query);
   }, [filters, fetchReviews]);
 
-  // ================= INITIAL LOADING =================
   if (initialLoading) {
     return <ReviewPageSkeleton />;
   }
 
   return (
     <div className="space-y-6">
-      {/* ================= TOP ================= */}
       <div className="flex flex-col lg:flex-row gap-4">
         <div className="flex-1">
           <PageInfo
@@ -60,11 +58,8 @@ export default function ReviewPage() {
         </div>
       </div>
 
-      {/* ================= STATS / CARDS ================= */}
       <ReviewCard />
-      {/* ================= TABLE CARD ================= */}
       <div className="relative bg-white border p-4 rounded-2xl space-y-4">
-        {/* FILTERS */}
         <div className="flex items-center justify-between gap-5 flex-wrap">
           <ReviewFilters filters={filters} setFilters={setFilters} />
 
@@ -76,10 +71,9 @@ export default function ReviewPage() {
           />
         </div>
 
-        {/* 🔥 LOADING OVERLAY (filter فقط) */}
+        {/* loading overlay (filter only) */}
         {loading && reviews?.length > 0 && <TableLoadingOverlay />}
 
-        {/* 🔥 EMPTY */}
         {!loading && reviews?.length === 0 ? (
           <EmptyReviewsState />
         ) : (

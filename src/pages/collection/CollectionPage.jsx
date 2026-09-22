@@ -39,7 +39,6 @@ export default function CollectionPage() {
   const [loadingCollections, setLoadingCollections] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
 
-  // ================= TRUE OPTIMISTIC UPDATES =================
   const addCollectionOptimistic = useCallback((newCollection) => {
     setCollections((prev) => [newCollection, ...prev]);
   }, []);
@@ -66,12 +65,11 @@ export default function CollectionPage() {
     setIsOpenDelete(true);
   };
 
-  // ================= CREATE - INSTANT UPDATE =================
   const handleCreateCollection = async (data) => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       const tempId = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
       const optimisticCollection = {
         ...data,
@@ -113,12 +111,11 @@ export default function CollectionPage() {
     }
   };
 
-  // ================= UPDATE - INSTANT UPDATE =================
   const handleUpdateCollection = async (data) => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       const optimisticCollection = { ...editingCollection, ...data };
       updateCollectionOptimistic(optimisticCollection);
 
@@ -146,12 +143,11 @@ export default function CollectionPage() {
     }
   };
 
-  // ================= DELETE - INSTANT UPDATE =================
   const handleCollectionDelete = async () => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       deleteCollectionOptimistic(editingCollection._id);
 
       // API call (background)
@@ -176,7 +172,6 @@ export default function CollectionPage() {
     }
   };
 
-  // ================= MAIN SUBMIT HANDLER =================
   const handleCollectionSubmit = async (data) => {
     if (editingCollection) {
       await handleUpdateCollection(data);
@@ -186,7 +181,6 @@ export default function CollectionPage() {
     await fetchCollections();
   };
 
-  // ================= FETCH =================
   const fetchCollections = async () => {
     try {
       setLoadingCollections(true);
@@ -218,7 +212,6 @@ export default function CollectionPage() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="space-y-6"
     >
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <PageInfo
@@ -237,7 +230,6 @@ export default function CollectionPage() {
         </div>
       </div>
 
-      {/* CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {loadingCollections ? (
           Array(6)
@@ -327,7 +319,6 @@ export default function CollectionPage() {
         )}
       </div>
 
-      {/* MODALS */}
       <CollectionForm
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

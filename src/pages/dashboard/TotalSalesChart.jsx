@@ -4,7 +4,6 @@ import LoaderSpinnerButton from "@/components/LoaderSpinnerButton";
 import { Bar, Line } from "react-chartjs-2";
 
 export default function TotalSalesChart({ type, setType, data = [], loading }) {
-  // ================= LABEL FORMAT =================
   const formatLabel = (item) => {
     const id = item?._id || {};
 
@@ -21,7 +20,6 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
     return item?.year || "N/A";
   };
 
-  // ================= STEP SIZE =================
   const getStepSize = (list, type) => {
     if (!list?.length) return 1;
 
@@ -38,14 +36,12 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
     return Math.ceil(max / 5);
   };
 
-  // ================= EMPTY STATE =================
   const isEmpty =
     !data ||
     !Array.isArray(data) ||
     data.length === 0 ||
     data.every((d) => (Number(d?.totalRevenue) || 0) === 0);
 
-  // ================= CHART DATA =================
   const chartData = {
     labels: data?.map(formatLabel) || [],
 
@@ -55,7 +51,6 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
 
         data: data?.map((d) => Number(d?.totalRevenue) || 0) || [],
 
-        // ================= LINE STYLE =================
         borderColor: "#424242",
         backgroundColor: "#424242",
 
@@ -63,30 +58,28 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
 
         fill: false,
 
-        // ✅ smoother without breaking line
+        // smoother without breaking line
         tension: 0.2,
 
-        // ✅ connect missing points
+        // connect missing points
         spanGaps: true,
 
-        // ✅ points
         pointRadius: 4,
         pointHoverRadius: 6,
 
         pointBackgroundColor: "#424242",
         pointBorderColor: "#424242",
 
-        // ✅ smoother curve
+        // smoother curve
         cubicInterpolationMode: "monotone",
 
-        // ✅ only for bars
+        // only for bars
         borderRadius: 6,
         maxBarThickness: 45,
       },
     ],
   };
 
-  // ================= COMMON OPTIONS =================
   const commonOptions = {
     responsive: true,
 
@@ -149,14 +142,12 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
 
   return (
     <div className="bg-white p-4 rounded-2xl border flex flex-col gap-4 relative">
-      {/* ================= LOADING ================= */}
       {loading && (
         <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-20 flex items-center justify-center">
           <LoaderSpinnerButton />
         </div>
       )}
 
-      {/* ================= HEADER ================= */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex gap-2">
           {["daily", "monthly", "yearly"].map((t) => (
@@ -184,7 +175,6 @@ export default function TotalSalesChart({ type, setType, data = [], loading }) {
         </p>
       </div>
 
-      {/* ================= EMPTY ================= */}
       {isEmpty ? (
         <div className="h-80 flex flex-col items-center justify-center text-gray-400 text-sm">
           <p className="font-medium">No data available</p>

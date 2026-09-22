@@ -13,7 +13,6 @@ export default function ProductVariantsDetails({
             key={i}
             className="border rounded-lg p-3"
           >
-            {/* COLOR */}
             <div className="flex items-center gap-2 mb-2">
               <div
                 className="w-4 h-4 rounded-full"
@@ -26,7 +25,6 @@ export default function ProductVariantsDetails({
               </span>
             </div>
 
-            {/* SIZES */}
             <div className="flex flex-wrap gap-2">
               {v.sizes.map((s, j) => (
                 <span

@@ -52,7 +52,6 @@ export default function SubCategoryForm({
     },
   });
 
-  // ================= WATCH =================
   const collectionValue = watch("collection");
   const categoryValue = watch("category");
   const statusValue = watch("status");
@@ -63,13 +62,11 @@ export default function SubCategoryForm({
   const selectedCollection = collections.find((c) => c._id === collectionValue);
 
   const selectedCategory = categories.find((c) => c._id === categoryValue);
-  // ================= DATE FIX =================
   const formatDate = (date) => {
     if (!date) return "";
     return new Date(date).toISOString().split("T")[0];
   };
 
-  // ================= RESET =================
   useEffect(() => {
     if (!isOpen) return;
 
@@ -96,7 +93,6 @@ export default function SubCategoryForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, editingSubCategory, reset, onCollectionChange]);
 
-  // ================= SUBMIT =================
   const submit = (data) => {
     onSubmit(
       editingSubCategory ? { ...data, id: editingSubCategory._id } : data,
@@ -121,7 +117,6 @@ export default function SubCategoryForm({
             onClick={(e) => e.stopPropagation()}
             className="bg-white max-h-screen w-full max-w-xl rounded-2xl shadow-2xl border border-gray-200"
           >
-            {/* HEADER */}
             <div className="sticky top-0 px-4 py-2 border-b">
               <div className="flex justify-between">
                 <h2 className="text-[18px] font-bold">
@@ -133,7 +128,6 @@ export default function SubCategoryForm({
               </div>
             </div>
 
-            {/* FORM */}
             <form
               onSubmit={handleSubmit(submit)}
               className="py-2 px-4 space-y-2"
@@ -170,7 +164,6 @@ export default function SubCategoryForm({
                 </DropdownMenu>
               </div>
 
-              {/* CATEGORY */}
               <div className="space-y-1">
                 <Label>Category:</Label>
 
@@ -198,7 +191,6 @@ export default function SubCategoryForm({
                 </DropdownMenu>
               </div>
 
-              {/* NAME */}
               <div className="space-y-1">
                 <Label>Name:</Label>
                 <input
@@ -207,7 +199,6 @@ export default function SubCategoryForm({
                 />
               </div>
 
-              {/* DESCRIPTION */}
               <div className="space-y-1">
                 <Label>Description:</Label>
                 <textarea
@@ -216,7 +207,6 @@ export default function SubCategoryForm({
                 />
               </div>
 
-              {/* STATUS */}
               <div className="space-y-1">
                 <Label>Status:</Label>
 
@@ -246,7 +236,6 @@ export default function SubCategoryForm({
                 </DropdownMenu>
               </div>
 
-              {/* DISCOUNT */}
               <div className="border rounded-sm p-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <Checkbox
@@ -267,7 +256,6 @@ export default function SubCategoryForm({
                   className="overflow-hidden"
                 >
                   <div className="grid grid-cols-2 gap-2 pt-2">
-                    {/* TYPE */}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -295,19 +283,15 @@ export default function SubCategoryForm({
                       </DropdownMenuContent>
                     </DropdownMenu>
 
-                    {/* VALUE */}
                     <Input type="number" {...register("discount.value")} />
 
-                    {/* START */}
                     <Input type="date" {...register("discount.startDate")} />
 
-                    {/* END */}
                     <Input type="date" {...register("discount.endDate")} />
                   </div>
                 </_motion.div>
               </div>
 
-              {/* BUTTONS */}
               <div className="flex w-full gap-2 mt-4">
                 <Button
                   type="button"

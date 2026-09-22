@@ -80,7 +80,6 @@ export default function ControlUserModal({ open, setOpen, user }) {
         </DialogHeader>
 
         <div className="space-y-5 py-4">
-          {/* ROLE */}
           <div>
             <p className="text-sm mb-1">Role</p>
             <Select
@@ -97,7 +96,6 @@ export default function ControlUserModal({ open, setOpen, user }) {
             </Select>
           </div>
 
-          {/* ACTIVE */}
           <div>
             <p className="text-sm mb-1">Active</p>
             <Select
@@ -114,7 +112,6 @@ export default function ControlUserModal({ open, setOpen, user }) {
             </Select>
           </div>
 
-          {/* VERIFIED */}
           <div>
             <p className="text-sm mb-1">Verified</p>
             <Select
@@ -132,9 +129,7 @@ export default function ControlUserModal({ open, setOpen, user }) {
           </div>
         </div>
 
-        {/* FOOTER */}
         <DialogFooter className="flex gap-2">
-          {/* CANCEL */}
           <Button
             variant="outline"
             onClick={() => setOpen(false)}
@@ -143,7 +138,6 @@ export default function ControlUserModal({ open, setOpen, user }) {
             Cancel
           </Button>
 
-          {/* SAVE */}
           <Button
             onClick={handleSave}
             disabled={loading}

@@ -20,6 +20,6 @@ export function useStockFilter() {
 
   return {
     stock, 
-    setStock, // change value
+    setStock,
   };
 }

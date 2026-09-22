@@ -32,7 +32,6 @@ export default function ShippingInfo({ order }) {
           value={`${order.shipping?.estimatedDays} days`}
         />
 
-        {/* STATUS BADGE */}
         <div className="pt-2 mt-10 border-t flex justify-between items-center">
           <span className="text-gray-500">Order Status</span>
 

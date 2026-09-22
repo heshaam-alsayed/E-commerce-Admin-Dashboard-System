@@ -40,7 +40,6 @@ export default function ProductForm({
     setValue,
   } = form;
 
-  // ================= WATCH =================
   const gender = watch("gender") || "men";
 
   const type = watch("type") || "";
@@ -51,7 +50,6 @@ export default function ProductForm({
     setValue("gender", gender);
     setValue("type", type);
   }, [gender, type, setValue]);
-  // ================= SUBMIT =================
   const submitHandler = async (data) => {
     const error = validateVariants(variants);
     if (error) {
@@ -73,7 +71,6 @@ export default function ProductForm({
   return (
     <form id="create-product-form" onSubmit={handleSubmit(submitHandler)}>
       <section className="flex flex-col space-y-4">
-        {/* ================= TITLE ================= */}
         <FormInput
           label="title"
           name="title"
@@ -90,7 +87,6 @@ export default function ProductForm({
           }}
         />
 
-        {/* ================= DESCRIPTION ================= */}
         <div className="flex flex-col gap-2">
           <span className="text-[16px] capitalize">Description</span>
 
@@ -109,7 +105,6 @@ export default function ProductForm({
           )}
         </div>
 
-        {/* ================= OTHER INFO ================= */}
         <div className="flex items-center gap-3">
           <FormInput
             label="brand"
@@ -160,7 +155,6 @@ export default function ProductForm({
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          {/* GENDER */}
           <div className="space-y-2">
             <label className="text-sm font-medium">Gender</label>
 
@@ -185,7 +179,6 @@ export default function ProductForm({
             </Select>
           </div>
 
-          {/* TYPE */}
           <div className="space-y-2">
             <label className="text-sm font-medium">Type</label>
 
@@ -207,7 +200,6 @@ export default function ProductForm({
             </Select>
           </div>
         </div>
-        {/* ================= VARIANTS ================= */}
         <div className="flex flex-col gap-4">
           {variants.map((variant, vIndex) => (
             <VariantCard
@@ -231,7 +223,6 @@ export default function ProductForm({
           )}
         </div>
 
-        {/* ================= ADD VARIANT ================= */}
         <Button
           type="button"
           className="max-w-44"

@@ -18,7 +18,6 @@ export default function CouponInfo({ coupon }) {
 
   return (
     <div className="p-4 rounded-xl border bg-white space-y-4">
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-gray-800 flex items-center gap-2">
           <Tag className="w-4 h-4 text-gray-500" />
@@ -30,14 +29,12 @@ export default function CouponInfo({ coupon }) {
         </Badge>
       </div>
 
-      {/* CODE */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500">Code</span>
 
         <span className="font-medium text-gray-800">{coupon.code}</span>
       </div>
 
-      {/* DISCOUNT */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500">Discount</span>
 
@@ -47,7 +44,6 @@ export default function CouponInfo({ coupon }) {
         </span>
       </div>
 
-      {/* DISCOUNT TYPE */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500">Discount Type</span>
 
@@ -56,7 +52,6 @@ export default function CouponInfo({ coupon }) {
         </span>
       </div>
 
-      {/* COUPON TYPE */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500">Coupon Type</span>
 
@@ -71,7 +66,6 @@ export default function CouponInfo({ coupon }) {
         </Badge>
       </div>
 
-      {/* MIN PURCHASE */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500">Min Purchase</span>
 
@@ -80,14 +74,12 @@ export default function CouponInfo({ coupon }) {
         </span>
       </div>
 
-      {/* PARTNER INFO */}
       {isPartnerCoupon && coupon.partner && (
         <div className="pt-3 border-t space-y-3">
           <h4 className="text-sm font-semibold text-gray-700">
             Partner Information
           </h4>
 
-          {/* PARTNER NAME */}
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-500 flex items-center gap-1">
               <User className="w-4 h-4" />
@@ -99,7 +91,6 @@ export default function CouponInfo({ coupon }) {
             </span>
           </div>
 
-          {/* PARTNER EMAIL */}
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-500 flex items-center gap-1">
               <Mail className="w-4 h-4" />

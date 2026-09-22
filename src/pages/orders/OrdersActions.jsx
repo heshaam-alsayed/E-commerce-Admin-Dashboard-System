@@ -18,7 +18,6 @@ export default function OrderActions({ order, onUpdate, onCancel }) {
 
   return (
     <DropdownMenu>
-      {/* TRIGGER */}
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
@@ -36,7 +35,6 @@ export default function OrderActions({ order, onUpdate, onCancel }) {
         </Button>
       </DropdownMenuTrigger>
 
-      {/* MENU */}
       <DropdownMenuContent
         align="end"
         side="bottom"
@@ -47,7 +45,6 @@ export default function OrderActions({ order, onUpdate, onCancel }) {
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
-        {/* VIEW */}
         <Link to={`/admin/commerce/orders/order-details/${order._id}`}>
           <DropdownMenuItem>
             <Eye className="w-4 h-4 mr-2" />
@@ -55,13 +52,11 @@ export default function OrderActions({ order, onUpdate, onCancel }) {
           </DropdownMenuItem>
         </Link>
 
-        {/* UPDATE */}
         <DropdownMenuItem onClick={() => onUpdate(order)}>
           <Pencil className="w-4 h-4 mr-2" />
           Update
         </DropdownMenuItem>
 
-        {/* CANCEL (HIDDEN WHEN DELIVERED OR CANCELLED) */}
         {!hideCancel && (
           <DropdownMenuItem
             onClick={() => onCancel(order._id)}

@@ -20,7 +20,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { showToast } from "@/lib/utils";
 
 export function LoginForm({ onSignUpClick }) {
-  // ✅ validation
   const validateEmail = (value) => {
     if (!value) return "Email is required";
 
@@ -52,7 +51,6 @@ export function LoginForm({ onSignUpClick }) {
     },
   });
 
-  // ================= LOGIN =================
   const onSubmit = async (data) => {
     try {
       const res = await fetchLogin(data);
@@ -82,7 +80,6 @@ export function LoginForm({ onSignUpClick }) {
 
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* EMAIL */}
           <div>
             <label className="text-sm font-medium">Email</label>
 
@@ -107,7 +104,6 @@ export function LoginForm({ onSignUpClick }) {
             )}
           </div>
 
-          {/* PASSWORD */}
           <div>
             <label className="text-sm font-medium">Password</label>
 
@@ -140,7 +136,6 @@ export function LoginForm({ onSignUpClick }) {
             )}
           </div>
 
-          {/* FORGOT PASSWORD */}
           <div className="flex justify-end">
             <Link to={'/forgot-password'}>
               <button
@@ -151,8 +146,6 @@ export function LoginForm({ onSignUpClick }) {
               </button>
             </Link>
           </div>
-
-          {/* SUBMIT */}
 
           <Button
             disabled={actionLoading || isSubmitting}

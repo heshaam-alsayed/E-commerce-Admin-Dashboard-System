@@ -42,7 +42,7 @@ export function PartnerModal({
 
   const [isActive, setIsActive] = useState(true);
   const [errors, setErrors] = useState({});
-  const { overlayRef, handleOverlayClick } = useModalBehavior(open, onClose); // ================= INIT =================
+  const { overlayRef, handleOverlayClick } = useModalBehavior(open, onClose);
   useEffect(() => {
     const check = () => {
       if (mode === "edit" && initialData) {
@@ -113,19 +113,16 @@ export function PartnerModal({
 
   return (
     <div className="fixed  inset-0 z-50 flex items-center justify-center">
-      {/* ================= OVERLAY ================= */}
       <div
         ref={overlayRef}
         onClick={handleOverlayClick}
         className="absolute inset-0 bg-black/40"
       />
 
-      {/* ================= MODAL ================= */}
       <div
         className="relative w-full max-w-xl bg-white rounded-xl shadow-lg p-6 z-10 animate-in fade-in zoom-in"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* CLOSE BUTTON */}
         <button
           onClick={onClose}
           className="absolute right-4 top-4 p-1 rounded hover:bg-gray-100"
@@ -133,13 +130,11 @@ export function PartnerModal({
           <X size={18} />
         </button>
 
-        {/* TITLE */}
         <h2 className="text-lg font-semibold mb-4">
           {mode === "create" ? "Create Partner" : "Update Partner"}
         </h2>
 
         <div className="space-y-5">
-          {/* NAME */}
           <div className="space-y-2">
             <Label>Partner Name</Label>
             <Input
@@ -152,7 +147,6 @@ export function PartnerModal({
             )}
           </div>
 
-          {/* EMAIL */}
           <div className="space-y-2">
             <Label>Email</Label>
             <Input
@@ -165,7 +159,6 @@ export function PartnerModal({
             )}
           </div>
 
-          {/* COMMISSION TYPE */}
           <div className="space-y-2">
             <Label>Commission Type</Label>
 
@@ -181,7 +174,6 @@ export function PartnerModal({
             </Select>
           </div>
 
-          {/* COMMISSION INPUT */}
           {commissionType === "custom" && (
             <div className="space-y-2">
               <Label>Commission Rate (%)</Label>
@@ -196,7 +188,6 @@ export function PartnerModal({
             </div>
           )}
 
-          {/* ACTIVE */}
           <div className="flex justify-between border p-3 rounded-lg">
             <span>Status (Active)</span>
             <BlackSwitch
@@ -205,7 +196,6 @@ export function PartnerModal({
             />
           </div>
 
-          {/* ACTIONS */}
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={onClose}>
               Cancel

@@ -9,7 +9,6 @@ export default function InvoiceHeader({ order }) {
     <Card>
       <CardContent>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          {/* LEFT */}
           <div className="flex-1">
             <h1 className="font-bold text-lg flex items-center gap-2 justify-center sm:justify-start">
               <FileText size={18} /> Invoice
@@ -17,11 +16,8 @@ export default function InvoiceHeader({ order }) {
             <p className="text-gray-500">Kazary Store</p>
           </div>
 
-          {/* CENTER */}
           <img src={Logo} className="w-24 sm:w-28 object-contain" />
 
-          {/* RIGHT */}
-          {/* RIGHT */}
           <div className="flex-1 flex flex-col items-end text-right">
             <p className="font-bold">#{order?.invoiceNumber}</p>
 

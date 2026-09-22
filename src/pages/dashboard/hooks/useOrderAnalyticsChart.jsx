@@ -15,7 +15,7 @@ export default function useOrdersAnalyticsChart() {
     endDate: "",
   });
 
-  // 🚀 fetch logic
+  // fetch logic
   const fetchData = useCallback(
     async (customFilters) => {
       setLoading(true);
@@ -34,18 +34,15 @@ export default function useOrdersAnalyticsChart() {
     [fetchStatusTotalSales],
   );
 
-  // 🚀 initial load only once
   useEffect(() => {
     fetchData(filters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 🎯 apply filters
   const handleApply = async () => {
     await fetchData(filters);
   };
 
-  // 🧹 clear filters
   const handleClear = async () => {
     const reset = {
       startDate: "",
@@ -58,19 +55,15 @@ export default function useOrdersAnalyticsChart() {
   };
 
   return {
-    // data
     data,
     loading,
 
-    // filters
     filters,
     setFilters,
 
-    // actions
     handleApply,
     handleClear,
 
-    // optional
     fetchData,
   };
 }

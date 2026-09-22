@@ -35,7 +35,6 @@ export default function ReviewsTable({ reviews = [], loading }) {
         <TableBody>
           {reviews.map((r) => (
             <TableRow key={r._id}>
-              {/* USER */}
               <TableCell>
                 <div className="flex items-center gap-2">
                   <img
@@ -51,12 +50,10 @@ export default function ReviewsTable({ reviews = [], loading }) {
                 </div>
               </TableCell>
 
-              {/* PRODUCT */}
               <TableCell className="text-sm font-medium">
                 {r.product?.title}
               </TableCell>
 
-              {/* RATING */}
               <TableCell>
                 <div className="flex items-center gap-1 text-yellow-500">
                   <Star className="w-4 h-4 fill-yellow-500" />
@@ -64,12 +61,10 @@ export default function ReviewsTable({ reviews = [], loading }) {
                 </div>
               </TableCell>
 
-              {/* COMMENT */}
               <TableCell className="text-gray-600 text-sm">
                 {r.comment || "-"}
               </TableCell>
 
-              {/* DATE */}
               <TableCell className="text-xs text-gray-500">
                 {formatDateTime(r.createdAt)}
               </TableCell>

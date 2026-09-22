@@ -14,7 +14,7 @@ export function useCategoryFilter() {
       params.delete("category");
     }
 
-    // ✅ reset subcategory
+    // reset subcategory
     params.delete("subcategory");
 
     setSearchParams(params);

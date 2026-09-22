@@ -7,7 +7,6 @@ export default function UserDetailsSkeleton() {
   return (
     <div className="p-4 md:p-6 space-y-6">
       
-      {/* Page Title */}
       <div>
         <Skeleton height={25} width={180} />
         <Skeleton height={18} width={260} className="mt-2" />
@@ -15,10 +14,8 @@ export default function UserDetailsSkeleton() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        {/* LEFT SIDE */}
         <div className="space-y-6">
           
-          {/* User Card */}
           <div className="bg-white rounded-2xl shadow p-5 space-y-5">
             <div className="flex items-center gap-4">
               <Skeleton circle height={60} width={60} />
@@ -35,7 +32,6 @@ export default function UserDetailsSkeleton() {
             </div>
           </div>
 
-          {/* Security Card */}
           <div className="bg-white rounded-2xl shadow p-5 space-y-4">
             <Skeleton height={14} width={140} />
 
@@ -57,10 +53,8 @@ export default function UserDetailsSkeleton() {
 
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="lg:col-span-2 space-y-6">
           
-          {/* Top Info */}
           <div className="bg-white rounded-2xl shadow p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex items-center gap-3">
@@ -73,7 +67,6 @@ export default function UserDetailsSkeleton() {
             ))}
           </div>
 
-          {/* Addresses */}
           <div className="bg-white rounded-2xl shadow p-5 space-y-4">
             <Skeleton height={16} width={180} />
 
@@ -88,7 +81,6 @@ export default function UserDetailsSkeleton() {
             </div>
           </div>
 
-          {/* Wishlist */}
           <div className="bg-white rounded-2xl shadow p-5 space-y-4">
             <Skeleton height={16} width={160} />
 

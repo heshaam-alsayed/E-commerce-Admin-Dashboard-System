@@ -3,7 +3,6 @@ import Skeleton from "react-loading-skeleton";
 export function PageBuilderSkeleton({ open }) {
   return (
     <div className="flex h-screen bg-gray-50">
-      {/* SIDEBAR */}
       <div
         className={`fixed left-0 top-[120px] h-screen bg-white border-r flex flex-col
         ${open ? "w-64" : "w-16"}`}
@@ -26,7 +25,6 @@ export function PageBuilderSkeleton({ open }) {
         </div>
       </div>
 
-      {/* CONTENT */}
       <div
         className={`flex-1 h-screen overflow-y-auto
         ${open ? "ml-64" : "ml-16"}`}

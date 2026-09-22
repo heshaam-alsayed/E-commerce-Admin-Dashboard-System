@@ -15,23 +15,19 @@ import VariantDetailedTable from "@/components/VariantDetailedTable";
 import ProductClassification from "@/components/ProductClassification";
 import RecentProductOrders from "@/components/RecentProductOrders";
 
-// UI COMPONENTS
-
 export default function ProductDetailsPage() {
   const { id } = useParams();
 
-  // ================= STATE =================
   const [loading, setLoading] = useState(false);
   const [productData, setProductData] = useState(null);
 
-  // ================= FETCH =================
   const fetchProductDetails = async (productId) => {
     try {
       setLoading(true);
 
       const res = await getAdminProductAnalytics(productId);
 
-      // IMPORTANT: normalize response
+      // important: normalize response
       setProductData(res.data || res);
     } catch (err) {
       showToast({
@@ -43,12 +39,10 @@ export default function ProductDetailsPage() {
     }
   };
 
-  // ================= EFFECT =================
   useEffect(() => {
     if (id) fetchProductDetails(id);
   }, [id]);
 
-  // ================= LOADING =================
   if (loading || !productData) {
     return <ProductDetailsSkeleton />;
   }
@@ -58,20 +52,15 @@ export default function ProductDetailsPage() {
 
   return (
     <div className="min-h-screen p-4 space-y-6">
-      {/* HEADER */}
       <ProductHeader product={product} />
 
-      {/* TOP STATS */}
       <ProductStatsCards analytics={analytics} />
 
-      {/* MAIN GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* LEFT SIDE */}
         <div className="lg:col-span-2 space-y-6">
           <ProductOverview product={product} />
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="space-y-6">
           <ProductClassification product={product} />
 

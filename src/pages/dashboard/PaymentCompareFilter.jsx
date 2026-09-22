@@ -9,7 +9,6 @@ export default function PaymentCompareFilter({
 }) {
   return (
     <div className="flex flex-wrap gap-3 items-center justify-end">
-      {/* START DATE */}
       <input
         type="date"
         value={filters.start}
@@ -19,7 +18,6 @@ export default function PaymentCompareFilter({
         className="border p-2 rounded-md text-sm"
       />
 
-      {/* END DATE */}
       <input
         type="date"
         value={filters.end}
@@ -29,7 +27,6 @@ export default function PaymentCompareFilter({
         className="border p-2 rounded-md text-sm"
       />
 
-      {/* YEAR */}
       <input
         type="number"
         value={filters.year}
@@ -40,7 +37,6 @@ export default function PaymentCompareFilter({
         placeholder="Year"
       />
 
-      {/* APPLY */}
       <button
         onClick={() => onApply(filters)}
         disabled={loading}
@@ -49,7 +45,6 @@ export default function PaymentCompareFilter({
         Apply
       </button>
 
-      {/* CLEAR */}
       <button
         onClick={onClear}
         disabled={loading}

@@ -57,7 +57,7 @@ export const updateProduct = async (id, formData) => {
 
     console.log("AXIOS ERROR:", error);
 
-    // 🔥 IMPORTANT: rethrow error
+    // IMPORTANT: rethrow error
     throw error;
   }
 };
@@ -122,8 +122,8 @@ export const getTopRatedProducts = async ({ page = 1, limit = 5 }) => {
 
 export const getAdminProductAnalytics = async (id) => {
   const { data } = await api.get(`/products/${id}/analytics`, {
-    withCredentials: true, // لو عندك cookies auth
+    withCredentials: true, // if you use cookie auth
   });
 
-  return data.data; // 👈 مهم: بنرجع data فقط
+  return data.data; // return data only
 };

@@ -15,7 +15,6 @@ export default function useTotalSalesChart() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // 🚀 FETCH
   const getData = useCallback(
     async (selectedType = type) => {
       setLoading(true);
@@ -42,13 +41,12 @@ export default function useTotalSalesChart() {
     [type, fetchTotalSalesDaily, fetchTotalSalesMonthly, fetchTotalSalesYearly],
   );
 
-  // 🚀 initial load
   useEffect(() => {
     getData(type);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type]);
 
-  // 🎯 change type + fetch immediately
+  // change type + fetch immediately
   const handleTypeChange = async (newType) => {
     setType(newType);
     await getData(newType);

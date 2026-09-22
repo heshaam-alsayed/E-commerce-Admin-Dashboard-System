@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 import LoaderSpinnerButton from "@/components/LoaderSpinnerButton";
 import { Mail, ShieldCheck, KeyRound } from "lucide-react";
 
-// ✅ API
 import { forgotPassword } from "@/components/ِApi/authApi";
 
 export default function ForgotPassword() {
@@ -18,25 +17,22 @@ export default function ForgotPassword() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  // ⏱️ TIMER STATE
   const [timer, setTimer] = useState(0);
 
-  // ⭐ store email for resend
+  // store email for resend
   const [email, setEmail] = useState("");
 
   const onSubmit = async (data) => {
     setLoading(true);
 
     try {
-      // ⭐ save email
       setEmail(data.email);
 
-      // 🔥 REAL API CALL
       await forgotPassword(data.email);
 
       setSuccess(true);
 
-      // ⏱️ start cooldown (60s)
+      // start cooldown (60s)
       setTimer(60);
     } catch (err) {
       console.log(err);
@@ -45,7 +41,7 @@ export default function ForgotPassword() {
     }
   };
 
-  // ⏱️ countdown logic
+  // countdown logic
   useEffect(() => {
     if (timer <= 0) return;
 
@@ -56,7 +52,7 @@ export default function ForgotPassword() {
     return () => clearInterval(interval);
   }, [timer]);
 
-  // 🔁 resend (FIXED)
+  // resend (FIXED)
   const handleResend = async () => {
     if (!email || timer > 0) return;
 
@@ -77,7 +73,6 @@ export default function ForgotPassword() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-4">
       <div className="w-full max-w-md bg-white border rounded-2xl shadow-sm p-6 space-y-6">
-        {/* HEADER */}
         <div className="text-center space-y-2">
           <div className="flex justify-center">
             <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center">
@@ -94,7 +89,6 @@ export default function ForgotPassword() {
           </p>
         </div>
 
-        {/* STEPS */}
         <div className="bg-gray-50 border rounded-xl p-3 space-y-2 text-xs text-gray-600">
           <p className="flex items-center gap-2">
             <Mail size={14} /> 1. Enter your email address
@@ -107,7 +101,6 @@ export default function ForgotPassword() {
           </p>
         </div>
 
-        {/* FORM */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <input
             type="email"
@@ -137,14 +130,12 @@ export default function ForgotPassword() {
           </button>
         </form>
 
-        {/* SUCCESS + RESEND UI */}
         {success && (
           <div className="space-y-3">
             <div className="bg-green-50 border border-green-200 text-green-700 text-sm p-3 rounded-lg text-center">
               ✔ Reset link has been sent. Check your email inbox or spam folder.
             </div>
 
-            {/* RESEND SECTION */}
             <div className="text-center">
               {timer > 0 ? (
                 <p className="text-xs text-gray-500">
@@ -164,7 +155,6 @@ export default function ForgotPassword() {
           </div>
         )}
 
-        {/* SECURITY NOTE */}
         <p className="text-[11px] text-gray-400 text-center leading-relaxed">
           For security reasons, reset links expire after 10 minutes. If you
           don’t receive an email, try again or contact support.

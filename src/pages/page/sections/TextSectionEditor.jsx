@@ -13,7 +13,6 @@ const initialState = {
 export default function TextSectionEditor({ section, updateSection }) {
   const [form, setForm] = useState(initialState);
 
-  // ================= LOAD =================
   useEffect(() => {
     const check = () => {
       if (!section?.props) return;
@@ -26,7 +25,6 @@ export default function TextSectionEditor({ section, updateSection }) {
     check();
   }, [section?.id]);
 
-  // ================= UPDATE =================
   const handleChange = (key, value) => {
     const updated = { ...form, [key]: value };
 
@@ -36,7 +34,6 @@ export default function TextSectionEditor({ section, updateSection }) {
 
   return (
     <div className="grid grid-cols-2 gap-6 bg-white p-4 rounded-xl border">
-      {/* ================= LEFT (FORM) ================= */}
       <div className="space-y-3">
         <input
           className="border p-2 w-full rounded"
@@ -59,7 +56,6 @@ export default function TextSectionEditor({ section, updateSection }) {
           onChange={(e) => handleChange("buttonText", e.target.value)}
         />
 
-        {/* 🔗 LINK INPUT WITH ICON */}
         <div className="relative">
           <LinkIcon className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
 
@@ -72,19 +68,15 @@ export default function TextSectionEditor({ section, updateSection }) {
         </div>
       </div>
 
-      {/* ================= RIGHT (PREVIEW) ================= */}
       <div className="border rounded p-6 bg-gray-50">
-        {/* TITLE */}
         <h2 className="text-2xl font-bold mb-3">
           {form.title || "Text Title"}
         </h2>
 
-        {/* DESCRIPTION */}
         <p className="text-gray-600 mb-6 whitespace-pre-line">
           {form.description || "Text description will appear here..."}
         </p>
 
-        {/* BUTTON */}
         {form.buttonText && (
           <a
             href={form.buttonLink || "#"}
@@ -94,7 +86,6 @@ export default function TextSectionEditor({ section, updateSection }) {
           </a>
         )}
 
-        {/* 🔗 LINK PREVIEW */}
         {form.buttonLink && (
           <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
             <LinkIcon className="w-4 h-4" />

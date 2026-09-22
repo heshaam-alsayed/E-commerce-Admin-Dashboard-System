@@ -70,17 +70,15 @@ export default function MainPage() {
         </Button>
       </div>
 
-      {/* MODAL */}
       <PageModal
         open={isOpen}
         onClose={handleClose}
         onSubmit={handleSubmit}
         loading={loading}
         initialData={editPage}
-        mode={editPage ? "edit" : "create"} // 🔥 IMPORTANT FIX
+        mode={editPage ? "edit" : "create"} // important fix
       />
 
-      {/* TABLE */}
       <TablePages
         pages={pages}
         setEditPage={setEditPage}

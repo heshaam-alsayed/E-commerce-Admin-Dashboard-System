@@ -60,7 +60,6 @@ export default function GeneralInfoPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          {/* First Name */}
           <div className="flex flex-col gap-1">
             <label className="text-gray-600 text-xs">First Name</label>
             <input
@@ -80,7 +79,6 @@ export default function GeneralInfoPage() {
             )}
           </div>
 
-          {/* Last Name */}
           <div className="flex flex-col gap-1">
             <label className="text-gray-600 text-xs">Last Name</label>
             <input
@@ -96,7 +94,6 @@ export default function GeneralInfoPage() {
             )}
           </div>
 
-          {/* Email */}
           <div className="flex flex-col gap-1 col-span-2">
             <label className="text-gray-600 text-xs">Email</label>
             <input
@@ -116,7 +113,6 @@ export default function GeneralInfoPage() {
             )}
           </div>
 
-          {/* Phone */}
           <div className="flex flex-col gap-1 col-span-2">
             <label className="text-gray-600 text-xs">Phone</label>
             <input

@@ -19,7 +19,6 @@ export default function UsersTable({ users = [] }) {
   return (
     <div className="border rounded-xl overflow-hidden">
       <Table>
-        {/* HEADER */}
         <TableHeader className="bg-muted/50">
           <TableRow>
             <TableHead>User</TableHead>
@@ -32,7 +31,6 @@ export default function UsersTable({ users = [] }) {
           </TableRow>
         </TableHeader>
 
-        {/* BODY */}
         <TableBody>
           {users.length === 0 ? (
             <TableRow>
@@ -43,7 +41,6 @@ export default function UsersTable({ users = [] }) {
           ) : (
             users.map((user) => (
               <TableRow key={user._id}>
-                {/* USER */}
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Avatar>
@@ -64,10 +61,8 @@ export default function UsersTable({ users = [] }) {
                   </div>
                 </TableCell>
 
-                {/* EMAIL */}
                 <TableCell>{user.email}</TableCell>
 
-                {/* ROLE */}
                 <TableCell>
                   <Badge
                     variant={
@@ -78,7 +73,6 @@ export default function UsersTable({ users = [] }) {
                   </Badge>
                 </TableCell>
 
-                {/* ACTIVE */}
                 <TableCell>
                   <Badge
                     variant={user.isActive ? "default" : "outline"}
@@ -92,7 +86,6 @@ export default function UsersTable({ users = [] }) {
                   </Badge>
                 </TableCell>
 
-                {/* VERIFIED */}
                 <TableCell>
                   <Badge
                     variant={user.isVerified ? "default" : "outline"}
@@ -106,7 +99,6 @@ export default function UsersTable({ users = [] }) {
                   </Badge>
                 </TableCell>
 
-                {/* DATE */}
                 <TableCell className="text-sm text-muted-foreground">
                   {new Date(user.createdAt).toLocaleDateString()}
                 </TableCell>

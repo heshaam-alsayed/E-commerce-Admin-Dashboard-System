@@ -40,7 +40,6 @@ export default function TablePages({ pages = [], setEditPage, setIsOpen }) {
 
   return (
     <div className="w-full bg-white rounded-2xl shadow-sm border p-4">
-      {/* 🔍 Search */}
       <div className="relative mb-4 max-w-md">
         <Search className="absolute top-2 left-2 h-4 w-4 text-gray-400" />
         <Input
@@ -51,7 +50,6 @@ export default function TablePages({ pages = [], setEditPage, setIsOpen }) {
         />
       </div>
 
-      {/* 📊 Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-gray-500 border-b">
@@ -70,27 +68,22 @@ export default function TablePages({ pages = [], setEditPage, setIsOpen }) {
                 key={page._id}
                 className="border-b hover:bg-gray-50 transition"
               >
-                {/* Title */}
                 <td className="py-4 px-2 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-blue-500" />
                   <span className="font-medium">{page.title}</span>
                 </td>
 
-                {/* Slug */}
                 <td className="py-4 px-2 text-gray-600">{page.slug}</td>
-                {/* Status */}
                 <td className="py-4 px-2">
                   <Badge className={statusStyle(page.status)}>
                     {page.status}
                   </Badge>
                 </td>
 
-                {/* Sections */}
                 <td className="py-4 px-2 text-gray-600">
                   {page.sections?.length || 0} blocks
                 </td>
 
-                {/* Actions */}
                 <td className="py-4 px-2">
                   <div className="flex justify-end gap-2">
                     <Button

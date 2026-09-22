@@ -23,7 +23,7 @@ export default function ReviewFilters({ filters, setFilters }) {
   const [search, setSearch] = useState(filters.search || "");
   const debouncedSearch = useLateSearch(search, 400);
 
-  // ✅ debounce search
+  // debounce search
   useEffect(() => {
     setFilters((prev) => ({
       ...prev,
@@ -44,7 +44,6 @@ export default function ReviewFilters({ filters, setFilters }) {
 
   return (
     <div className="flex flex-wrap gap-4 items-end">
-      {/* ================= SEARCH ================= */}
       <FilterField label="Search Reviews">
         <Input
           placeholder="Search by user, product, comment..."
@@ -60,7 +59,6 @@ export default function ReviewFilters({ filters, setFilters }) {
         />
       </FilterField>
 
-      {/* ================= RATING ================= */}
       <FilterField label="Rating">
         <Select
           value={filters.rating}
@@ -87,7 +85,6 @@ export default function ReviewFilters({ filters, setFilters }) {
         </Select>
       </FilterField>
 
-      {/* ================= LIMIT ================= */}
       <FilterField label="Per Page">
         <Select
           value={String(filters.limit)}

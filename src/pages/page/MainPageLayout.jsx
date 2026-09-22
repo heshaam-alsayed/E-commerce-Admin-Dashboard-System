@@ -10,7 +10,6 @@ export default function MainPageLayout() {
   const { pages } = usePages();
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* TOP NAVBAR */}
       <div className="fixed px-8 top-29 left-0 right-0 z-50 bg-white border-b">
         <div className="container mx-auto">
           <div className="flex gap-6">
@@ -27,7 +26,6 @@ export default function MainPageLayout() {
                 >
                   {page.slug.toUpperCase()}
 
-                  {/* underline */}
                   <span
                     className={`
                       absolute left-0 -bottom-px h-0.5 w-full transition
@@ -41,7 +39,6 @@ export default function MainPageLayout() {
         </div>
       </div>
 
-      {/* CONTENT */}
       <div className="container mx-auto mt-8 py-6">
         <Outlet />
       </div>

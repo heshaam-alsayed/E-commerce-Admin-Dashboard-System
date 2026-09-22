@@ -48,7 +48,6 @@ export default function DropDownCollection({
       <p className="text-[14px] font-medium mb-2">Collection :</p>
 
       <DropdownMenu className={"w-full"}>
-        {/* Trigger */}
         <DropdownMenuTrigger
           className="w-full  cursor-pointer flex items-center border border-gray-200 justify-between gap-1 px-3 py-2 rounded-sm hover:bg-gray-100 hover:text-black transition-colors"
           asChild
@@ -60,7 +59,6 @@ export default function DropDownCollection({
         </DropdownMenuTrigger>
         {error && <p className="text-red-500 text-xs mt-1 px-1">{error}</p>}
 
-        {/* Animated Content */}
         <DropdownMenuContent
           asChild
           align="start"

@@ -7,7 +7,7 @@ export default function PublicGuard() {
 
   if (user === undefined) return <AuthLoader />;
 
-  // 🔥 لو logged in → روح داشبورد
+  // if logged in, redirect to dashboard
   if (user) {
     return <Navigate to="/admin/dashboard" replace />;
   }

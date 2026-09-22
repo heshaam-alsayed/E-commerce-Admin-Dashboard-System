@@ -20,7 +20,6 @@ export default function ZoneFilter({
         <h2 className="text-sm font-semibold text-gray-600">Zone Analytics</h2>
 
         <div className="flex gap-2 items-center">
-          {/* MODE */}
           <div className="flex bg-gray-100 p-1 rounded-lg">
             {["revenue", "orders", "users"].map((t) => (
               <button
@@ -35,7 +34,6 @@ export default function ZoneFilter({
             ))}
           </div>
 
-          {/* FILTER BUTTON */}
           <button
             onClick={() => setOpen(true)}
             className="flex items-center gap-1 bg-black text-white px-3 py-1 rounded-md text-xs"
@@ -44,7 +42,6 @@ export default function ZoneFilter({
             Filter
           </button>
         </div>
-        {/* MODAL */}
         <DateFilterModal
           open={open}
           setOpen={setOpen}

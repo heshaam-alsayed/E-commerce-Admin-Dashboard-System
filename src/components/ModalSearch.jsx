@@ -39,7 +39,6 @@ export default function ModalSearch({ isOpen, onClose }) {
             className="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* HEADER */}
             <div className="flex items-center gap-3 px-4 py-4 border-b bg-gray-50">
               <Search className="w-5 h-5 text-gray-400" />
 
@@ -56,7 +55,6 @@ export default function ModalSearch({ isOpen, onClose }) {
               </button>
             </div>
 
-            {/* RESULTS */}
             <div className="max-h-96 overflow-y-auto p-2">
               {filteredPages.length > 0 ? (
                 filteredPages.map((page) => {
@@ -68,12 +66,10 @@ export default function ModalSearch({ isOpen, onClose }) {
                       onClick={() => handleNavigate(page.path)}
                       className="flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer hover:bg-gray-100 transition group"
                     >
-                      {/* ICON */}
                       <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 group-hover:bg-white group-hover:shadow">
                         <Icon className="w-5 h-5 text-gray-600" />
                       </div>
 
-                      {/* TEXT */}
                       <div className="flex flex-col">
                         <span className="text-sm font-medium text-gray-900">
                           {page.name}

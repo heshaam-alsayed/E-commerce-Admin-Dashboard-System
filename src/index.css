@@ -18,7 +18,7 @@ body::-webkit-scrollbar-thumb {
   transition: all 0.2s ease;
 }
 
-/* 🔥 FIX: Body scrollbar NEVER hides */
+/* FIX: Body scrollbar NEVER hides */
 body,
 html {
   overflow: overlay !important;

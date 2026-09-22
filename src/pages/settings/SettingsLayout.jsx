@@ -49,11 +49,9 @@ export default function SettingsLayout() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* TOP NAVBAR */}
       <div className="fixed px-8 top-[117px] left-0 right-0 z-50 bg-white border-b">
         <div className="container mx-auto">
           <div className="flex gap-6 items-center justify-between">
-            {/* TABS */}
             <div className="flex gap-6">
               {TABS.map((tab) => {
                 const active = isActive(tab.path);
@@ -82,7 +80,6 @@ export default function SettingsLayout() {
               })}
             </div>
 
-            {/* CREATE BUTTON */}
             <Button variant={'outline'} className="hover:bg-gray-100 hover:cursor-pointer" onClick={() => setOpen(true)}>
               Create Setting
             </Button>
@@ -96,7 +93,6 @@ export default function SettingsLayout() {
         </div>
       </div>
 
-      {/* CONTENT */}
       <div className="container mx-auto mt-8 py-6">
         <Outlet />
       </div>

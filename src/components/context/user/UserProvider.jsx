@@ -30,8 +30,6 @@ export function UserProvider({ children }) {
     currentPage: 1,
     numberOfPages: 1,
   });
-  /* ================= GET USERS ================= */
-  /* ================= GET USERS ================= */
   const fetchUsers = useCallback(async (filters = {}) => {
     try {
       setUsersLoading(true);
@@ -53,8 +51,6 @@ export function UserProvider({ children }) {
     }
   }, []);
 
-  /* ================= STATS FUNCTIONS - FIXED WITH useCallback ================= */
-  /* ================= STATS ================= */
   const fetchUsersStats = useCallback(async () => {
     try {
       setStatsLoading(true);
@@ -89,11 +85,10 @@ export function UserProvider({ children }) {
       setCustomersLoading(false);
     }
   };
-  // Other functions remain the same...
   const updateUserHandler = async (id, payload) => {
     try {
       const res = await updateUser(id, payload);
-      await fetchUsers(); // إعادة جلب المستخدمين بعد التحديث لضمان تحديث الحالة بأحدث البيانات
+      await fetchUsers(); // refetch users after the update to keep state in sync with the latest data
       const updatedUser = res.user;
       showToast({ message: "User updated success", type: "success" });
       return updatedUser;
@@ -110,12 +105,12 @@ export function UserProvider({ children }) {
 
   const createUserHandler = async (data) => {
     try {
-      // const previousUsers = [...users]; // حفظ النسخة السابقة من المستخدمين
+      // const previousUsers = [...users]; // keep the previous copy of users
       setActionLoading(true);
       const res = await createUser(data);
-      await fetchUsers(); // إعادة جلب المستخدمين بعد الإنشاء لضمان تحديث الحالة بأحدث البيانات
+      await fetchUsers(); // refetch users after creation to keep state in sync with the latest data
       const newUser = res.user;
-      // setUsers(previousUsers.concat(newUser)); // استخدام النسخة السابقة لتحديث الحالة
+      // setUsers(previousUsers.concat(newUser)); // use the previous copy to update the state
       return newUser;
     } catch (err) {
       showToast({

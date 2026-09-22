@@ -54,13 +54,12 @@ export default function DashboardPage() {
   };
 
   const viewport = {
-    once: true, // يظهر مرة واحدة فقط
-    amount: 0.2, // لما 20% من العنصر يدخل الشاشة
+    once: true, // shows only once
+    amount: 0.2, // when 20% of the element enters the viewport
   };
 
   return (
     <div className="p-6 space-y-6 bg-gray-50 min-h-screen container mx-auto">
-      {/* ROW 1 */}
       <_motion.div
         variants={item}
         initial="hidden"
@@ -78,7 +77,6 @@ export default function DashboardPage() {
         </div>
       </_motion.div>
 
-      {/* ROW 2 */}
       <_motion.div
         variants={item}
         initial="hidden"
@@ -96,7 +94,6 @@ export default function DashboardPage() {
         </div>
       </_motion.div>
 
-      {/* ROW 3 */}
       <_motion.div
         variants={item}
         initial="hidden"
@@ -107,7 +104,6 @@ export default function DashboardPage() {
         <PaymentCompareChart {...paymentChart} />
       </_motion.div>
 
-      {/* ROW 4 */}
       <_motion.div
         variants={item}
         initial="hidden"

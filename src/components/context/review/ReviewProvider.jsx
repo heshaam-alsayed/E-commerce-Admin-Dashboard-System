@@ -30,7 +30,6 @@ export default function ReviewProvider({ children }) {
     numberOfPages: 1,
   });
 
-  // ✅ create
   const fetchCreateReview = async (data) => {
     try {
       setLoading(true);
@@ -65,7 +64,7 @@ export default function ReviewProvider({ children }) {
       throw error;
     } finally {
       setLoading(false);
-      setInitialLoading(false); // ✅ مهم
+      setInitialLoading(false); // important
     }
   };
   const fetchRatedAnalytics = async () => {
@@ -83,7 +82,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ get one
   const fetchReview = async (id) => {
     try {
       setLoading(true);
@@ -99,7 +97,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ update
   const fetchUpdateReview = async (id, data) => {
     try {
       setLoading(true);
@@ -114,14 +111,13 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ delete
   const fetchDeleteReview = async (id) => {
     try {
       setLoadingDelete(true);
 
       await deleteReview(id);
 
-      // ✅ update state immediately
+      // update state immediately
       setReviews((prev) => prev.filter((r) => r._id !== id));
 
       return true;
@@ -133,7 +129,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ latest
   const fetchLatestReviews = async (limit) => {
     try {
       setLoading(true);
@@ -148,7 +143,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ my reviews
   const fetchMyReviews = async () => {
     try {
       setLoading(true);
@@ -164,7 +158,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ user reviews
   const fetchUserReviews = async (userId) => {
     try {
       setLoading(true);
@@ -180,7 +173,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ delete user reviews
   const fetchDeleteUserReviews = async (userId) => {
     try {
       setLoading(true);
@@ -195,7 +187,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ product reviews
   const fetchProductReviews = async (productId) => {
     try {
       setLoading(true);
@@ -211,7 +202,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ delete product reviews
   const fetchDeleteProductReviews = async (productId) => {
     try {
       setLoading(true);
@@ -226,7 +216,6 @@ export default function ReviewProvider({ children }) {
     }
   };
 
-  // ✅ analytics
   const fetchReviewsAnalytics = async () => {
     try {
       setLoading(true);

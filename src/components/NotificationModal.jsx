@@ -26,10 +26,8 @@ export default function NotificationModal({ selected, onClose }) {
           <DialogTitle className="text-xl">{selected?.title}</DialogTitle>
         </DialogHeader>
 
-        {/* MESSAGE */}
         <p className="text-gray-600 mb-4">{selected?.message}</p>
 
-        {/* DETAILS */}
         <div className="space-y-4 text-sm">
           <div className="flex items-center gap-2 text-gray-700">
             <FiTag />
@@ -52,7 +50,6 @@ export default function NotificationModal({ selected, onClose }) {
             </span>
           </div>
 
-          {/* USER */}
           {user && (
             <div className="border-t pt-3 space-y-2">
               <div className="flex items-center gap-2 text-gray-700">
@@ -71,7 +68,6 @@ export default function NotificationModal({ selected, onClose }) {
             </div>
           )}
 
-          {/* LINK */}
           {selected?.link && (
             <div className="flex items-center gap-2 text-blue-600">
               <FiLink />

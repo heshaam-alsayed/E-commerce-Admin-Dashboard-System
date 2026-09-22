@@ -18,7 +18,6 @@ import { DeleteModal2 } from "@/components/DeleteModal2";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { DeleteModal } from "@/components/DeleteModal";
 
-/* ================= DEBOUNCE HOOK ================= */
 function useDebounce(value, delay = 500) {
   const [debounced, setDebounced] = useState(value);
 
@@ -60,7 +59,6 @@ export default function CouponsPage() {
 
   const lastQueryRef = useRef(null);
 
-  /* ================= URL → FILTERS ================= */
   const filters = useMemo(() => {
     return {
       page: Number(searchParams.get("page") ?? 1),
@@ -77,10 +75,8 @@ export default function CouponsPage() {
     };
   }, [searchParams]);
 
-  /* ================= DEBOUNCE SEARCH ONLY ================= */
   const debouncedSearch = useDebounce(filters.search, 500);
 
-  /* ================= FINAL FILTERS ================= */
   const finalFilters = useMemo(() => {
     return {
       ...filters,
@@ -88,7 +84,6 @@ export default function CouponsPage() {
     };
   }, [filters, debouncedSearch]);
 
-  /* ================= FETCH ================= */
   useEffect(() => {
     const query = cleanCouponFilters(finalFilters);
 
@@ -101,7 +96,6 @@ export default function CouponsPage() {
     fetchCoupons(query);
   }, [finalFilters, fetchCoupons]);
 
-  /* ================= UPDATE FILTER ================= */
   const updateFilter = (key, value) => {
     const params = new URLSearchParams(searchParams);
 
@@ -126,7 +120,6 @@ export default function CouponsPage() {
     );
   };
 
-  /* ================= RESET ================= */
   const resetFilters = () => {
     navigate(
       {
@@ -138,7 +131,6 @@ export default function CouponsPage() {
     );
   };
 
-  /* ================= MODALS ================= */
   const handleOpenModal = () => {
     setSelectedCoupon(null);
 
@@ -202,14 +194,12 @@ export default function CouponsPage() {
   console.log(coupons);
   console.log(pagination);
 
-  /* ================= INITIAL LOADING ================= */
   if (fetchLoading && coupons.length === 0) {
     return <CouponsPageSkeleton />;
   }
 
   return (
     <div className="container mx-auto space-y-6">
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <PageInfo
@@ -233,10 +223,8 @@ export default function CouponsPage() {
         />
       </div>
 
-      {/* STATS */}
       <CouponStatsCard stats={stats} />
 
-      {/* FILTERS + TABLE */}
       <div className="bg-white p-6 rounded-xl space-y-4">
         <div className="flex flex-col items-start gap-4 xl:flex-row xl:items-center justify-between">
           <CouponFilters filters={filters} updateFilter={updateFilter} />
@@ -269,7 +257,6 @@ export default function CouponsPage() {
         )}
       </div>
 
-      {/* MODALS */}
       <CouponModal
         open={open}
         setOpen={setOpen}

@@ -8,8 +8,6 @@ export default function AuthGuard() {
   // still initializing
   if (user === undefined) return <AuthLoader />;
 
-  // not logged in
-  
   if (!user) return <Navigate to="/auth" replace />;
 
   return <Outlet />;

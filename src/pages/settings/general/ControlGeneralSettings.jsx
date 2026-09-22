@@ -22,8 +22,6 @@ export default function ControlGeneralSettings() {
 
   const { fetchSettingByKey } = useSettings();
 
-  /* ================= FETCH ================= */
-
   const loadSettings = async () => {
     try {
       setLoading(true);
@@ -43,11 +41,8 @@ export default function ControlGeneralSettings() {
     loadSettings();
   }, []);
 
-  /* ================= HELPERS ================= */
-
   const hasChanges = settings && JSON.stringify(settings.value) !== original;
 
-  /* ================= UPDATE ================= */
   const updateSetting = (key, newData) => {
     setSettings((prev) => ({
       ...prev,
@@ -57,7 +52,6 @@ export default function ControlGeneralSettings() {
     }));
   };
 
-  /* ================= SAVE ================= */
   const handleSaveChange = async () => {
     try {
       console.log(settings.key, settings.value);
@@ -73,7 +67,6 @@ export default function ControlGeneralSettings() {
 
   console.log(settings?.value);
 
-  /* ================= RESET ================= */
   const handleReset = () => {
     loadSettings();
   };
@@ -82,7 +75,6 @@ export default function ControlGeneralSettings() {
 
   return (
     <div className="p-6 space-y-6 container mx-auto">
-      {/* HEADER */}
       <div className="flex flex-col gap-10 md:flex-row md:justify-between md:items-center">
         <div>
           <PageInfo head="General Settings" title="Manage and Control General system settings" />
@@ -110,7 +102,6 @@ export default function ControlGeneralSettings() {
         </div>
       </div>
 
-      {/* GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2  xl:grid-cols-3  gap-4">
         {settings.value.map((item) => (
           <Card key={item._id} className="shadow-sm">

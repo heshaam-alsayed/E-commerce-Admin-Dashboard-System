@@ -29,7 +29,6 @@ export default function RolesPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // ================= FILTERS =================
   const [filters, setFilters] = useState({
     search: "",
     role: "",
@@ -67,7 +66,6 @@ export default function RolesPage() {
     },
   ];
 
-  // ================= INIT FROM URL (ONE TIME) =================
   useEffect(() => {
     setFilters({
       search: searchParams.get("search") || "",
@@ -80,7 +78,6 @@ export default function RolesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ================= FILTERS -> URL SYNC =================
   useEffect(() => {
     const cleaned = cleanFilters(filters);
 
@@ -93,7 +90,6 @@ export default function RolesPage() {
     setSearchParams(params);
   }, [filters]);
 
-  // ================= FETCH USERS =================
   useEffect(() => {
     const query = {
       role: filters.role,
@@ -115,7 +111,6 @@ export default function RolesPage() {
     debouncedSearch,
   ]);
 
-  // ================= RESET PAGE ON FILTER CHANGE =================
   useEffect(() => {
     setFilters((prev) => {
       if (prev.page === 1) return prev;
@@ -127,7 +122,6 @@ export default function RolesPage() {
     });
   }, [filters.role, filters.isActive, filters.sort, debouncedSearch]);
 
-  // ================= MODAL =================
   const handleOpenModal = (user) => {
     setSelectedUser(user);
     setOpen(true);
@@ -172,12 +166,10 @@ export default function RolesPage() {
     }
   };
 
-  // ================= LOADING =================
   if (usersLoading && usersData?.length === 0) return <RolePageSkeleton />;
 
   return (
     <div className="container mx-auto space-y-6">
-      {/* HEADER */}
       <div className="flex justify-between items-center">
         <div>
           <PageInfo
@@ -198,16 +190,13 @@ export default function RolesPage() {
         />
       </div>
 
-      {/* STATS */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-4">
         {roles.map((role) => (
           <RoleCardStats key={role.title} {...role} />
         ))}
       </div>
 
-      {/* MAIN SECTION */}
       <div className="bg-white rounded-sm border border-gray-300 space-y-6 p-4">
-        {/* PAGINATION */}
         <div className="flex items-end">
           <PartnerPagination
             fetchLoading={usersLoading}
@@ -217,10 +206,8 @@ export default function RolesPage() {
           />
         </div>
 
-        {/* FILTERS */}
         <UserRoleFilters filters={filters} setFilters={setFilters} />
 
-        {/* TABLE */}
         {usersLoading && usersData?.length > 0 ? (
           <TableRoleSkeleton />
         ) : (
@@ -228,7 +215,6 @@ export default function RolesPage() {
         )}
       </div>
 
-      {/* MODAL */}
       <ChangeRoleModal
         open={open}
         onClose={() => setOpen(false)}

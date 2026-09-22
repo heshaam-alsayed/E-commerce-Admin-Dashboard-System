@@ -14,14 +14,12 @@ export default function InvoicePagination({
 
   const isLastPage = currentPage >= totalPages;
 
-  /* ================= PREV ================= */
   const goPrev = () => {
     if (isFirstPage || fetchLoading) return;
 
     updateFilter("page", currentPage - 1);
   };
 
-  /* ================= NEXT ================= */
   const goNext = () => {
     if (isLastPage || fetchLoading) return;
 
@@ -30,7 +28,6 @@ export default function InvoicePagination({
 
   return (
     <div className="flex items-center gap-3">
-      {/* PREV */}
       <Button
         disabled={isFirstPage || fetchLoading}
         onClick={goPrev}
@@ -38,12 +35,10 @@ export default function InvoicePagination({
         Prev
       </Button>
 
-      {/* INFO */}
       <span className="text-sm text-gray-500">
         Page {currentPage} of {totalPages}
       </span>
 
-      {/* NEXT */}
       <Button
         disabled={isLastPage || fetchLoading}
         onClick={goNext}

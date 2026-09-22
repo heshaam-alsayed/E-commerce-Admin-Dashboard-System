@@ -22,10 +22,8 @@ export default function ProductHeader({ product }) {
   return (
     <div className="p-4 border rounded-xl bg-white flex justify-between items-center">
 
-      {/* LEFT */}
       <div className="flex items-start gap-3">
 
-        {/* BACK */}
         <button
           onClick={() => navigate(-1)}
           className="p-2 rounded-full hover:bg-gray-100 cursor-pointer transition"
@@ -38,15 +36,12 @@ export default function ProductHeader({ product }) {
             {product.title}
           </h1>
 
-          {/* INFO ROW */}
           <div className="flex flex-wrap gap-2 mt-2 items-center">
 
-            {/* CATEGORY */}
             <div className="px-2 py-1 rounded-full bg-gray-100 border text-xs text-gray-600">
               {product.category?.name}
             </div>
 
-            {/* FULL ID WITH COPY */}
             <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-gray-100 border text-xs text-gray-700">
               <span className="font-medium">ID:</span>
 
@@ -66,12 +61,10 @@ export default function ProductHeader({ product }) {
               </button>
             </div>
 
-            {/* BRAND (clean badge) */}
             <div className="px-2 py-1 rounded-full bg-gray-100 border border-gray-200 text-xs text-gray-700 font-medium">
               Brand: {product.brand || "N/A"}
             </div>
 
-            {/* MATERIAL (clean badge) */}
             <div className="px-2 py-1 rounded-full bg-gray-100 border border-gray-200 text-xs text-gray-700 font-medium">
               Material: {product.material || "N/A"}
             </div>
@@ -80,10 +73,8 @@ export default function ProductHeader({ product }) {
         </div>
       </div>
 
-      {/* RIGHT */}
       <div className="flex items-center gap-4 text-sm">
 
-        {/* STATUS */}
         <span
           className={`px-2 py-1 rounded-full text-xs font-medium ${
             product.status === "active"
@@ -94,13 +85,11 @@ export default function ProductHeader({ product }) {
           {product.status || "draft"}
         </span>
 
-        {/* STOCK / PRICE */}
         <div className="hidden md:flex gap-3 text-gray-600">
           <span>Stock: {product.stock}</span>
           <span>Price: ${product.price}</span>
         </div>
 
-        {/* EDIT */}
         <button
           onClick={() =>
             navigate(`/admin/commerce/products/update/${product._id}`)

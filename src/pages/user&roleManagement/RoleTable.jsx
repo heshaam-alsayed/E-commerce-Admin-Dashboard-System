@@ -29,11 +29,8 @@ import {
   User,
 } from "lucide-react";
 
-/* ================= DEFAULT AVATAR ================= */
 const DEFAULT_AVATAR =
   "https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff";
-
-/* ================= COLORS ================= */
 
 const statusColors = {
   Active: "bg-green-100 text-green-700",
@@ -45,7 +42,6 @@ export default function RoleTable({ onChangeRole, users = [] }) {
     <div>
       <div className="shadow-md rounded-xl  overflow-hidden">
         <Table>
-          {/* ================= HEADER ================= */}
           <TableHeader className="bg-gray-100">
             <TableRow>
               <TableHead>User</TableHead>
@@ -57,7 +53,6 @@ export default function RoleTable({ onChangeRole, users = [] }) {
             </TableRow>
           </TableHeader>
 
-          {/* ================= BODY ================= */}
           <TableBody>
             {users.length === 0 ? (
               <TableRow>
@@ -77,7 +72,6 @@ export default function RoleTable({ onChangeRole, users = [] }) {
                     key={user._id || user.id}
                     className="hover:bg-gray-50 transition"
                   >
-                    {/* USER */}
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <img
@@ -95,13 +89,10 @@ export default function RoleTable({ onChangeRole, users = [] }) {
                       </div>
                     </TableCell>
 
-                    {/* EMAIL */}
                     <TableCell className="text-gray-600">
                       {user.email}
                     </TableCell>
 
-                    {/* ROLE */}
-                    {/* ROLE */}
                     <TableCell>
                       {(() => {
                         const role = (user.role || "").toLowerCase();
@@ -141,7 +132,6 @@ export default function RoleTable({ onChangeRole, users = [] }) {
                       })()}
                     </TableCell>
 
-                    {/* STATUS */}
                     <TableCell>
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -152,14 +142,12 @@ export default function RoleTable({ onChangeRole, users = [] }) {
                       </span>
                     </TableCell>
 
-                    {/* CREATED */}
                     <TableCell className="text-gray-600 whitespace-nowrap">
                       {user.createdAt
                         ? new Date(user.createdAt).toLocaleDateString("en-GB")
                         : "-"}
                     </TableCell>
 
-                    {/* ACTIONS */}
                     <TableCell className="text-right">
                       <Button
                         className={

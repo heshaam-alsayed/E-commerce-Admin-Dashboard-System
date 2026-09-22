@@ -23,7 +23,6 @@ export default function PartnerPickerModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center">
       <div className="bg-white w-full max-w-md rounded-xl p-4 space-y-4 shadow-lg">
-        {/* HEADER */}
         <div className="flex justify-between items-center">
           <h2 className="font-semibold">Select Partner</h2>
           <Button variant="ghost" onClick={onClose}>
@@ -31,14 +30,12 @@ export default function PartnerPickerModal({
           </Button>
         </div>
 
-        {/* SEARCH */}
         <Input
           placeholder="Search partner..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        {/* LIST */}
         <div className="max-h-60 overflow-y-auto space-y-2">
           {filteredPartners.length === 0 && (
             <p className="text-sm text-gray-500 text-center">

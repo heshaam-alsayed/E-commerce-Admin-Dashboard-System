@@ -28,14 +28,12 @@ export const createValueForSetting = async (settingId, data) => {
   return res.data;
 };
 
-// DELETE VALUE
 export const deleteValueForSetting = async (settingId, valueId) => {
   const res = await api.delete(`/settings/${settingId}/value/${valueId}`);
 
   return res;
 };
 
-// UPDATE GLOBAL VALUE (toggle or full update)
 export const updateValueForSetting = async (settingId, valueId, data) => {
   const res = await api.patch(`/settings/${settingId}/value/${valueId}`, data);
 
@@ -45,5 +43,5 @@ export const updateValueForSetting = async (settingId, valueId, data) => {
 export const updateGlobalSettingStatus = async (settingId, enabled) => {
   const res = await api.patch(`/settings/${settingId}/toggle-all`, { enabled });
 
-  return res.data; // ✅ IMPORTANT
+  return res.data;
 };

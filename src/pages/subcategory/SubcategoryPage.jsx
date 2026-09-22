@@ -66,7 +66,6 @@ export default function SubCategoryPage() {
     currentPage: 1,
     numberOfPages: 1,
   });
-  // fetch collection form
   const fetchCollectionsForm = async () => {
     try {
       setLoading(true);
@@ -83,7 +82,6 @@ export default function SubCategoryPage() {
     }
   };
 
-  // fetch collections page
   const fetchCollectionsPage = async () => {
     try {
       setLoading(true);
@@ -99,7 +97,6 @@ export default function SubCategoryPage() {
     }
   };
 
-  // fetch categories form
   const fetchCategoriesForm = async (collectionId) => {
     try {
       const data = await getAllCategories({
@@ -133,7 +130,6 @@ export default function SubCategoryPage() {
     }
   };
 
-  // fetch subcategories
   const fetchSubCategories = useCallback(
     async ({
       page = 1,
@@ -164,7 +160,7 @@ export default function SubCategoryPage() {
         setSubCategories(data?.subcategories || []);
         console.log(data);
 
-        setPagination(data?.pagination || {}); // ✅ fix
+        setPagination(data?.pagination || {});
       } catch (err) {
         showToast({
           message:
@@ -175,14 +171,14 @@ export default function SubCategoryPage() {
         setLoadingSubcategories(false);
       }
     },
-    [selectedCategory?._id, selectedCollection?._id], // ✅ dependencies الصح
+    [selectedCategory?._id, selectedCollection?._id], // correct dependencies
   );
 
   useEffect(() => {
     fetchCollectionsPage();
     fetchCollectionsForm();
 
-    // 🔥 load ALL subcategories initially
+    // load all subcategories initially
     fetchSubCategories({
       page: 1,
       limit: 10,
@@ -198,7 +194,7 @@ export default function SubCategoryPage() {
   const handleCollectionPageChange = useCallback(
     (collection) => {
       setSelectedCollection(collection);
-      setSelectedCategory(null); // 🔥 مهم جدًا
+      setSelectedCategory(null); // very important
 
       fetchCategoriesPage(collection._id);
 
@@ -247,7 +243,6 @@ export default function SubCategoryPage() {
       collectionId: null,
     });
   };
-  // ================= CRUD =================
   const handleEdit = (item) => {
     setEditingSubCategory(item);
     setIsOpen(true);
@@ -336,7 +331,6 @@ export default function SubCategoryPage() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="space-y-6"
     >
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <PageInfo
@@ -354,7 +348,6 @@ export default function SubCategoryPage() {
         </div>
       </div>
       <div className="flex items-center  gap-4 flex-wrap">
-        {/* LEFT SIDE */}
         <div className="flex items-baseline-last gap-10 flex-wrap">
           <div className="space-y-1">
             <Label
@@ -408,7 +401,6 @@ export default function SubCategoryPage() {
             </DropdownMenu>
           </div>
 
-          {/* CATEGORY FILTER */}
           <div className="space-y-1">
             <Label
               htmlFor="category"
@@ -462,9 +454,6 @@ export default function SubCategoryPage() {
           </button>
         </div>
 
-        {/* PAGINATION */}
-        {/* here  */}
-        {/* PAGINATION */}
         <div className="flex items-center gap-1 ml-auto">
           {Array.from({ length: pagination?.numberOfPages || 1 }, (_, i) => {
             const pageNumber = i + 1;
@@ -496,9 +485,7 @@ export default function SubCategoryPage() {
         />
       </div>
 
-      {/* CARDS - PERFECT CATEGORY MATCH */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {/* ✅ 1. Loading Skeleton */}
         {loadingSubcategories &&
           Array(6)
             .fill(0)
@@ -513,7 +500,6 @@ export default function SubCategoryPage() {
               </div>
             ))}
 
-        {/* ✅ 2. Show Data */}
         {!loadingSubcategories &&
           subCategories?.length > 0 &&
           subCategories?.map((sub) => (
@@ -588,7 +574,6 @@ export default function SubCategoryPage() {
             </div>
           ))}
 
-        {/* ✅ 3. No Data */}
         {!loadingSubcategories && subCategories?.length === 0 && (
           <div className="col-span-full text-center text-gray-400 py-10">
             No data found
@@ -596,7 +581,6 @@ export default function SubCategoryPage() {
         )}
       </div>
 
-      {/* FORM & DELETE MODAL */}
       <SubCategoryForm
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

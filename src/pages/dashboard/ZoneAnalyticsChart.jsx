@@ -41,7 +41,6 @@ export default function ZoneAnalyticsChart(props) {
 
   const isEmpty = !data || data.length === 0;
 
-  // 🔥 tooltip logic
   const tooltipCallback = {
     callbacks: {
       label: (context) => {
@@ -78,7 +77,6 @@ export default function ZoneAnalyticsChart(props) {
 
   return (
     <div className="bg-white border rounded-2xl p-5 space-y-5">
-      {/* FILTER */}
       <ZoneFilter
         open={openFilter}
         setOpen={setOpenFilter}
@@ -91,7 +89,6 @@ export default function ZoneAnalyticsChart(props) {
         setMode={setMode}
       />
 
-      {/* CHART */}
       <div className="h-85 relative flex items-center justify-center">
         {loading && (
           <div className="absolute inset-0 bg-white/60 flex items-center justify-center">

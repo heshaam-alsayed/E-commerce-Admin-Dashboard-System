@@ -20,9 +20,8 @@ export default function VerifyEmailPage() {
   const { fetchVerifyEmailCode, fetchResendEmailCode } = useAuth();
   const email = searchParams.get("email");
 
-  // ✅ VERIFY API
   const verifyOtp = async (otpValue) => {
-    if (isVerifying) return; //  avoid duplicate requests
+    if (isVerifying) return; // avoid duplicate requests
     try {
       setIsVerifying(true);
       setError("");
@@ -39,13 +38,11 @@ export default function VerifyEmailPage() {
     }
   };
 
-  // ✅ WHEN OTP COMPLETE
   const handleOTPComplete = (otp) => {
     setCode(otp);
-    verifyOtp(otp); // function call direct
+    verifyOtp(otp);
   };
 
-  // when click submit
   const handleVerify = () => {
     if (!code || code.length < 6) {
       setError("Please enter the 6-digit code");
@@ -55,7 +52,6 @@ export default function VerifyEmailPage() {
     verifyOtp(code);
   };
 
-  // ✅ RESEND API
   const handleResendCode = async () => {
     if (resendCooldown > 0) return;
     try {
@@ -81,7 +77,6 @@ export default function VerifyEmailPage() {
     }
   };
 
-  // ✅ SUCCESS SCREEN
   if (isVerified) {
     return (
       <main className="min-h-screen flex items-center justify-center px-4">
@@ -112,7 +107,6 @@ export default function VerifyEmailPage() {
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        {/* Back */}
         <button
           onClick={() => navigate("/auth/?mode=login")}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8 group"
@@ -121,7 +115,6 @@ export default function VerifyEmailPage() {
           <span className="text-sm">Back to login</span>
         </button>
 
-        {/* Header */}
         <div className="text-center mb-8">
           <div className="mb-6 flex justify-center">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
@@ -137,7 +130,6 @@ export default function VerifyEmailPage() {
           <p className="font-medium text-foreground mt-1">{email}</p>
         </div>
 
-        {/* OTP */}
         <div className="mb-8">
           <OTPInput
             length={6}
@@ -149,7 +141,6 @@ export default function VerifyEmailPage() {
           <p className="text-sm text-red-500 text-center mt-2">{error}</p>
         )}
 
-        {/* VERIFY BUTTON */}
         <Button
           onClick={handleVerify}
           className="w-full h-12 text-base bg-black font-medium mb-6"
@@ -165,7 +156,6 @@ export default function VerifyEmailPage() {
           )}
         </Button>
 
-        {/* RESEND */}
         <div className="text-center">
           <p className="text-sm text-muted-foreground mb-2">
             {"Didn't receive the code?"}
@@ -188,7 +178,6 @@ export default function VerifyEmailPage() {
           </button>
         </div>
 
-        {/* Footer */}
         <div className="mt-8 pt-6 border-t border-border">
           <p className="text-xs text-muted-foreground text-center leading-relaxed">
             {

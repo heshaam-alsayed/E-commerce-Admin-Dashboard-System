@@ -41,7 +41,6 @@ export default function ProductPickerModal({
           exit={{ opacity: 0 }}
           onClick={handleOverlayClick}
         >
-          {/* MODAL BOX */}
           <_motion.div
             className="bg-white w-[800px] max-h-[80vh] rounded-lg shadow-lg flex flex-col"
             initial={{ scale: 0.8, opacity: 0, y: 30 }}
@@ -49,7 +48,6 @@ export default function ProductPickerModal({
             exit={{ scale: 0.8, opacity: 0, y: 30 }}
             transition={{ duration: 0.2 }}
           >
-            {/* HEADER */}
             <div className="flex items-center justify-between p-3 border-b">
               <h2 className="font-semibold">Select Products</h2>
 
@@ -58,7 +56,6 @@ export default function ProductPickerModal({
               </button>
             </div>
 
-            {/* SEARCH */}
             <div className="p-3 border-b">
               <input
                 value={search}
@@ -68,7 +65,6 @@ export default function ProductPickerModal({
               />
             </div>
 
-            {/* LIST */}
             <div className="p-3 overflow-y-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
               {filteredProducts.map((product) => {
                 const isSelected = selected.some((p) => p._id === product._id);

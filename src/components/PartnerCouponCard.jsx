@@ -23,7 +23,6 @@ export default function PartnerCouponCard({
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border p-5 flex flex-col gap-4">
-      {/* HEADER */}
       <div className="flex justify-between items-center">
         <span className="px-3 py-1 bg-gray-100 rounded-lg text-sm font-medium">
           {code}
@@ -38,7 +37,6 @@ export default function PartnerCouponCard({
         </span>
       </div>
 
-      {/* DISCOUNT */}
       <div>
         <h3 className="text-2xl font-bold">{discount}</h3>
         <p className="text-xs text-gray-500 uppercase tracking-wide">
@@ -46,7 +44,6 @@ export default function PartnerCouponCard({
         </p>
       </div>
 
-      {/* DETAILS */}
       <div className="flex justify-between text-sm text-gray-500">
         <div>
           <p>Min Purchase</p>
@@ -59,7 +56,6 @@ export default function PartnerCouponCard({
         </div>
       </div>
 
-      {/* USAGE */}
       <div>
         <div className="flex justify-between text-sm mb-1">
           <span>Usage</span>

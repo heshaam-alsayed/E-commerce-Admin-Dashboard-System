@@ -34,7 +34,6 @@ export default function PartnerPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // ================= URL AS SOURCE OF TRUTH =================
   const filters = useMemo(() => {
     return {
       page: Number(searchParams.get("page") || 1),
@@ -45,7 +44,6 @@ export default function PartnerPage() {
     };
   }, [searchParams]);
 
-  // ================= UPDATE URL =================
   const updateFilter = (key, value) => {
     const url = new URLSearchParams(searchParams);
 
@@ -62,7 +60,6 @@ export default function PartnerPage() {
     setSearchParams(url);
   };
 
-  // ================= DEBOUNCE SEARCH =================
   const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
 
   useEffect(() => {
@@ -73,7 +70,6 @@ export default function PartnerPage() {
     return () => clearTimeout(t);
   }, [filters.search]);
 
-  // ================= CLEAN QUERY =================
   const query = useMemo(() => {
     const q = {
       page: filters.page,
@@ -87,12 +83,10 @@ export default function PartnerPage() {
     return q;
   }, [filters, debouncedSearch]);
 
-  // ================= FETCH =================
   useEffect(() => {
     fetchPartners(query);
   }, [query]);
 
-  // ================= ACTIONS =================
   const onCreate = () => {
     setSelectEditPartner(null);
     setIsOpen(true);

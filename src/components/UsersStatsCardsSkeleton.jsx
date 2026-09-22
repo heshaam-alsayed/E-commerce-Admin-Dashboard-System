@@ -11,7 +11,6 @@ export default function UsersStatsCardsSkeleton({ count = 5 }) {
           key={i}
           className="border rounded-2xl shadow-sm bg-white"
         >
-          {/* HEADER */}
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <div className="space-y-2">
               <Skeleton className="h-3 w-24" />
@@ -21,7 +20,6 @@ export default function UsersStatsCardsSkeleton({ count = 5 }) {
             <Skeleton className="h-10 w-10 rounded-lg" />
           </CardHeader>
 
-          {/* CONTENT */}
           <CardContent className="space-y-3">
             <Skeleton className="h-8 w-20" />
 

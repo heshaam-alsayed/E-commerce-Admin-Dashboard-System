@@ -22,7 +22,6 @@ export default function Filters({
   return (
     <div className="space-y-4">
 
-      {/* ================= COLLECTION ================= */}
       <div>
         <label className="text-sm">Collection</label>
 
@@ -48,7 +47,6 @@ export default function Filters({
         </Select>
       </div>
 
-      {/* ================= CATEGORY ================= */}
       <div>
         <label className="text-sm">Category</label>
 
@@ -58,7 +56,7 @@ export default function Filters({
             set("category", val);
             set("subCategory", null);
           }}
-          disabled={!props.collection}   // 👈 مهم
+          disabled={!props.collection}   // important
         >
           <SelectTrigger className="w-55">
             <SelectValue placeholder="Select category" />
@@ -76,7 +74,6 @@ export default function Filters({
         </Select>
       </div>
 
-      {/* ================= SUB CATEGORY ================= */}
       {props.category && (
         <div>
           <label className="text-sm">Sub Category</label>

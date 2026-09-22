@@ -16,27 +16,20 @@ export default function ShippingSettings() {
     zones,
     fetchZones,
 
-    // zone
     addZone,
     editZone,
     removeZone,
 
-    // city
     addCityToZone,
     editCity,
     removeCity,
 
-    // toggle all
     toggleZonesStatus,
     loadingToggleAll,
 
-    // loading
     loadingDelete,
   } = useShipping();
 
-  // =========================
-  // ZONES STATE
-  // =========================
   const [openZoneModal, setOpenZoneModal] = useState(false);
   const [zoneMode, setZoneMode] = useState("create");
   const [selectedZone, setSelectedZone] = useState(null);
@@ -47,9 +40,6 @@ export default function ShippingSettings() {
   const [loadingCreateZone, setLoadingCreateZone] = useState(false);
   const [loadingUpdateZone, setLoadingUpdateZone] = useState(false);
 
-  // =========================
-  // CITY STATE
-  // =========================
   const [openCityModal, setOpenCityModal] = useState(false);
   const [cityMode, setCityMode] = useState("create");
   const [selectedCity, setSelectedCity] = useState(null);
@@ -62,16 +52,10 @@ export default function ShippingSettings() {
   const [loadingCreateCity, setLoadingCreateCity] = useState(false);
   const [loadingUpdateCity, setLoadingUpdateCity] = useState(false);
 
-  // =========================
-  // LOAD
-  // =========================
   useEffect(() => {
     fetchZones();
   }, []);
 
-  // =========================
-  // ZONE ACTIONS
-  // =========================
   const openCreateZone = () => {
     setZoneMode("create");
     setSelectedZone(null);
@@ -126,9 +110,6 @@ export default function ShippingSettings() {
     }
   };
 
-  // =========================
-  // CITY ACTIONS
-  // =========================
   const openCreateCity = (zone) => {
     setCityMode("create");
     setSelectedCity(null);
@@ -188,9 +169,6 @@ export default function ShippingSettings() {
     }
   };
 
-  // =========================
-  // TOGGLE ALL
-  // =========================
   const handleToggleAllZones = async (active) => {
     try {
       await toggleZonesStatus(active);
@@ -204,9 +182,6 @@ export default function ShippingSettings() {
     }
   };
 
-  // =========================
-  // UI
-  // =========================
   return (
     <div className="space-y-6">
       <ShippingHeader

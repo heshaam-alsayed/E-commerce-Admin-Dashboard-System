@@ -56,7 +56,6 @@ export default function CategoryPage() {
     currentPage: 1,
     numberOfPages: 1,
   });
-  // ================= TRUE OPTIMISTIC UPDATES =================
   const addCategoryOptimistic = useCallback((newCategory) => {
     setCategories((prev) => [newCategory, ...prev]);
   }, []);
@@ -83,12 +82,11 @@ export default function CategoryPage() {
     setIsOpenDelete(true);
   };
 
-  // ================= CREATE - INSTANT UPDATE =================
   const handleCreateCategory = async (data) => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       const tempId = `temp-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
       const optimisticCategory = {
         ...data,
@@ -129,12 +127,11 @@ export default function CategoryPage() {
     }
   };
 
-  // ================= UPDATE - INSTANT UPDATE =================
   const handleUpdateCategory = async (data) => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       const optimisticCategory = { ...editingCategory, ...data };
       updateCategoryOptimistic(optimisticCategory);
 
@@ -160,12 +157,11 @@ export default function CategoryPage() {
     }
   };
 
-  // ================= DELETE - INSTANT UPDATE =================
   const handleCategoryDelete = async () => {
     try {
       setActionLoading(true);
 
-      // 🚀 OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
+      // OPTIMISTIC: UI updates IMMEDIATELY (<10ms)
       deleteCategoryOptimistic(editingCategory._id);
 
       // API call (background)
@@ -189,7 +185,6 @@ export default function CategoryPage() {
     }
   };
 
-  // ================= MAIN SUBMIT HANDLER =================
   const handleCategorySubmit = async (data) => {
     if (editingCategory) {
       await handleUpdateCategory(data);
@@ -198,7 +193,6 @@ export default function CategoryPage() {
     }
   };
 
-  // ================= FETCH =================
   const fetchCollections = async () => {
     try {
       const data = await getAllCollections();
@@ -225,7 +219,7 @@ export default function CategoryPage() {
         console.log(data);
 
         setCategories(data?.categories || []);
-        setAllCategories(data?.categories || []); // 👈 أهم سطر
+        setAllCategories(data?.categories || []); // the most important line
         setPagination({
           currentPage: data?.pagination?.currentPage || 1,
           numberOfPages: data?.pagination?.numberOfPages || 1,
@@ -252,8 +246,6 @@ export default function CategoryPage() {
     setPage(1);
     fetchCategories(1, collection?._id);
   };
-
-  // ================= HELPER =================
 
   useEffect(() => {
     fetchCollections();
@@ -283,7 +275,6 @@ export default function CategoryPage() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="space-y-6"
     >
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <PageInfo
@@ -302,9 +293,7 @@ export default function CategoryPage() {
       </div>
 
       <div className="flex items-center  gap-4 flex-wrap">
-        {/* LEFT SIDE */}
         <div className="flex items-center gap-30 flex-wrap">
-          {/* COLLECTION FILTER */}
           <div className="flex items-center gap-2">
             <Label className="text-sm font-medium text-gray-700">
               Collection:
@@ -360,7 +349,6 @@ export default function CategoryPage() {
             </DropdownMenu>
           </div>
 
-          {/* SEARCH */}
           <div className="flex w-80 items-center gap-2 border border-gray-200 rounded-md px-2 py-1 bg-white">
             <Label className="text-sm font-medium text-gray-700">
               Collection:
@@ -376,7 +364,6 @@ export default function CategoryPage() {
           </div>
         </div>
 
-        {/* RIGHT SIDE PAGINATION */}
         <div className="flex items-center gap-1 ml-auto">
           {Array.from({ length: pagination.numberOfPages }, (_, i) => {
             const pageNumber = i + 1;
@@ -397,7 +384,6 @@ export default function CategoryPage() {
         </div>
       </div>
 
-      {/* CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {loadingCategories ? (
           Array(6)
@@ -489,7 +475,6 @@ export default function CategoryPage() {
         )}
       </div>
 
-      {/* MODALS */}
       <CategoryForm
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

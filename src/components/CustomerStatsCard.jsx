@@ -8,7 +8,6 @@ export default function CustomerStatsCard({ stats }) {
     <main className="mb-10">
       <div className="mx-auto">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* TOTAL CUSTOMERS */}
           <Card className="border-0 bg-card hover:border hover:border-gray-100 transition">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -30,7 +29,6 @@ export default function CustomerStatsCard({ stats }) {
             </CardContent>
           </Card>
 
-          {/* ACTIVE BUYERS (PAID) */}
           <Card className="border-0 bg-card hover:border hover:border-gray-100 transition">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -52,7 +50,6 @@ export default function CustomerStatsCard({ stats }) {
             </CardContent>
           </Card>
 
-          {/* CUSTOMERS WITH ORDERS */}
           <Card className="border-0 bg-card hover:border hover:border-gray-100 transition">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -74,7 +71,6 @@ export default function CustomerStatsCard({ stats }) {
             </CardContent>
           </Card>
 
-          {/* NO ORDERS */}
           <Card className="border-0 bg-card hover:border hover:border-gray-100 transition">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">

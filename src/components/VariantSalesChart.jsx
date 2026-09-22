@@ -18,10 +18,8 @@ export default function VariantSalesChart({ data }) {
       totalSold: v.totalSold ?? 0,
     })) || [];
 
-  // ❌ check: no sales at all
   const hasSales = normalizedData.some((v) => v.totalSold > 0);
 
-  // EMPTY STATE if no sales
   if (!hasSales) {
     return (
       <div className="bg-white border rounded-xl p-10 flex flex-col items-center justify-center text-center">

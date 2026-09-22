@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-/* ================= ROLES ================= */
 const ROLES = {
   ADMIN: "admin",
   USER: "user",
@@ -39,7 +38,6 @@ export function ChangeRoleModal({
   const [role, setRole] = useState("");
   const [error, setError] = useState("");
 
-  // ================= SET CURRENT ROLE =================
   useEffect(() => {
     if (open && user) {
       setRole((user?.role || "").toLowerCase());
@@ -68,19 +66,16 @@ export function ChangeRoleModal({
         </DialogHeader>
 
         <div className="space-y-5 pt-2">
-          {/* NAME */}
           <div className="space-y-1">
             <Label>Name</Label>
             <p className="text-sm font-medium">{user?.firstName || "-"}</p>
           </div>
 
-          {/* EMAIL */}
           <div className="space-y-1">
             <Label>Email</Label>
             <p className="text-sm text-gray-600">{user?.email || "-"}</p>
           </div>
 
-          {/* ROLE */}
           <div className="space-y-2">
             <Label>Role</Label>
 
@@ -105,7 +100,6 @@ export function ChangeRoleModal({
             {error && <p className="text-xs text-red-500">{error}</p>}
           </div>
 
-          {/* ACTIONS */}
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={onClose}>
               Cancel

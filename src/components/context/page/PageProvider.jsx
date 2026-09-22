@@ -21,7 +21,6 @@ export default function PageProvider({ children }) {
   const [currentPage, setCurrentPage] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // ================= FETCH ALL PAGES =================
   const fetchPages = async () => {
     try {
       setLoading(true);
@@ -38,7 +37,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= GET SINGLE PAGE =================
   const getPageById = async (id) => {
     try {
       setLoading(true);
@@ -56,7 +54,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= CREATE PAGE =================
   const createNewPage = async (formData) => {
     try {
       setLoading(true);
@@ -77,7 +74,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= UPDATE PAGE =================
   const updatePageById = async (id, formData) => {
     try {
       setLoading(true);
@@ -103,12 +99,11 @@ export default function PageProvider({ children }) {
   };
 
   const updatePageMetaById = async (id, data) => {
-    // 🧠 حفظ النسخة القديمة (rollback)
+    // keep the old copy (rollback)
     const prevPages = pages;
     const prevCurrent = currentPage;
 
     try {
-      // ================= OPTIMISTIC UPDATE =================
       const optimisticUpdate = (page) =>
         page._id === id
           ? {
@@ -126,7 +121,6 @@ export default function PageProvider({ children }) {
         }));
       }
 
-      // ================= API CALL =================
       const res = await updatePageMeta(id, data);
 
       const updated = res?.page;
@@ -142,7 +136,6 @@ export default function PageProvider({ children }) {
 
       return res;
     } catch (error) {
-      // ================= ROLLBACK =================
       setPages(prevPages);
       setCurrentPage(prevCurrent);
 
@@ -150,7 +143,6 @@ export default function PageProvider({ children }) {
       throw error;
     }
   };
-  // ================= DELETE PAGE =================
   const deletePageById = async (id) => {
     try {
       setLoading(true);
@@ -170,7 +162,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= ADD SECTION =================
   const addPageSection = async (pageId, data) => {
     try {
       setLoading(true);
@@ -197,7 +188,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= UPDATE SECTION =================
   const updatePageSection = async (pageId, sectionId, data) => {
     try {
       setLoading(true);
@@ -225,7 +215,6 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= DELETE SECTION =================
   const deletePageSection = async (pageId, sectionId) => {
     try {
       setLoading(true);
@@ -248,27 +237,22 @@ export default function PageProvider({ children }) {
     }
   };
 
-  // ================= INIT =================
   useEffect(() => {
     fetchPages();
   }, []);
 
-  // ================= CONTEXT VALUE =================
   const value = useMemo(
     () => ({
-      // state
       pages,
       currentPage,
       loading,
 
-      // pages
       fetchPages,
       getPageById,
       createNewPage,
       updatePageById,
       deletePageById,
 
-      // sections
       addPageSection,
       updatePageSection,
       deletePageSection,

@@ -34,7 +34,6 @@ export function PageModal({
   const [status, setStatus] = useState("draft");
   const [errors, setErrors] = useState({});
 
-  // ================= RESET / INIT =================
   useEffect(() => {
     if (!open) return;
 
@@ -51,7 +50,6 @@ export function PageModal({
     setErrors({});
   }, [open, initialData, mode]);
 
-  // ================= AUTO SLUG (CREATE ONLY) =================
   useEffect(() => {
     if (mode !== "create") return;
 
@@ -66,7 +64,6 @@ export function PageModal({
     setSlug(generatedSlug);
   }, [title, mode]);
 
-  // ================= VALIDATION =================
   const validate = () => {
     const err = {};
 
@@ -77,7 +74,6 @@ export function PageModal({
     return Object.keys(err).length === 0;
   };
 
-  // ================= SUBMIT =================
   const handleSubmit = async () => {
     if (!validate()) return;
 
@@ -98,7 +94,6 @@ export function PageModal({
         </DialogHeader>
 
         <div className="space-y-6 pt-2">
-          {/* TITLE */}
           <div className="space-y-2">
             <Label>Page Title</Label>
             <Input
@@ -111,7 +106,6 @@ export function PageModal({
             )}
           </div>
 
-          {/* SLUG */}
           <div className="space-y-2">
             <Label>Slug</Label>
             <Input
@@ -124,7 +118,6 @@ export function PageModal({
             )}
           </div>
 
-          {/* STATUS */}
           <div className="space-y-2">
             <Label>Status</Label>
             <Select value={status} onValueChange={setStatus}>
@@ -139,7 +132,6 @@ export function PageModal({
             </Select>
           </div>
 
-          {/* ACTIONS */}
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={onClose}>
               Cancel

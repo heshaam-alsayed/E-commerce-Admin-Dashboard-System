@@ -33,7 +33,6 @@ export default function StockFilter() {
 
   return (
     <div className="mt-4 w-full" ref={ref}>
-      {/* Trigger */}
       <Button
         onClick={() => setOpen(!open)}
         variant="ghost"
@@ -42,7 +41,6 @@ export default function StockFilter() {
         {selectedName}
       </Button>
 
-      {/* DROPDOWN (push layout like Collection) */}
       <AnimatePresence initial={false}>
         {open && (
           <_motion.div

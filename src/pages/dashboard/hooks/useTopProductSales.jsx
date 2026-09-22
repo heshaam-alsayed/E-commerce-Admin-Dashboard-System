@@ -16,7 +16,6 @@ export default function useTopProductsSales() {
     limit: 5,
   });
 
-  // 🚀 FETCH
   const fetchData = useCallback(async (customFilters) => {
     setLoading(true);
 
@@ -32,18 +31,15 @@ export default function useTopProductsSales() {
     }
   }, []);
 
-  // 🚀 initial load
   useEffect(() => {
     fetchData(filters);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 🎯 APPLY FILTER
   const handleApply = async () => {
     await fetchData(filters);
   };
 
-  // 🧹 CLEAR FILTER
   const handleClear = async () => {
     const reset = { startDate: "", endDate: "", limit: 5 };
 
@@ -52,7 +48,6 @@ export default function useTopProductsSales() {
     await fetchData(reset);
   };
 
-  // 📊 VALUE
   const getValue = useCallback(
     (item) => (mode === "sold" ? item.totalSold : item.totalRevenue),
     [mode],

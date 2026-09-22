@@ -22,7 +22,7 @@ export default function PaymentCompareChart({
         backgroundColor: "#3c3c3c",
         borderRadius: 6,
 
-        // ✅ FIX BAR WIDTH
+        // FIX BAR WIDTH
         categoryPercentage: 0.9,
         barPercentage: 0.7,
         maxBarThickness: 40,
@@ -34,7 +34,7 @@ export default function PaymentCompareChart({
         backgroundColor: "#888888",
         borderRadius: 6,
 
-        // ✅ FIX BAR WIDTH
+        // FIX BAR WIDTH
         categoryPercentage: 0.9,
         barPercentage: 0.7,
         maxBarThickness: 40,
@@ -74,7 +74,7 @@ export default function PaymentCompareChart({
           display: false,
         },
 
-        // ✅ fix large width
+        // fix large width
         stacked: false,
       },
 
@@ -90,7 +90,6 @@ export default function PaymentCompareChart({
 
   return (
     <div className="bg-white border rounded-2xl p-5 space-y-4">
-      {/* FILTER UI (same component) */}
       <PaymentCompareFilter
         filters={filters}
         setFilters={setFilters}
@@ -100,21 +99,18 @@ export default function PaymentCompareChart({
       />
 
       <div className="h-100 relative">
-        {/* LOADING */}
         {loading && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/70 z-10">
             <div className="w-10 h-10 border-2 border-gray-300 border-t-black rounded-full animate-spin" />
           </div>
         )}
 
-        {/* EMPTY */}
         {!loading && !hasData && (
           <div className="h-full flex items-center justify-center text-gray-500">
             No Data Found
           </div>
         )}
 
-        {/* CHART */}
         {!loading && hasData && <Bar data={chartData} options={options} />}
       </div>
     </div>

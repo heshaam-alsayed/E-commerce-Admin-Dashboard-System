@@ -56,7 +56,6 @@ export default function NotificationsFilters({ filters, setFilters }) {
         w-full
       "
     >
-      {/* 🔍 SEARCH */}
       <div className="space-y-1 w-full">
         <Label className="text-sm text-gray-600">Search</Label>
         <Input
@@ -67,7 +66,6 @@ export default function NotificationsFilters({ filters, setFilters }) {
         />
       </div>
 
-      {/* 📖 READ STATUS */}
       <div className="space-y-1 w-full">
         <Label className="text-sm text-gray-600">Status</Label>
         <Select
@@ -87,7 +85,6 @@ export default function NotificationsFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* 🧾 TYPE */}
       <div className="space-y-1 w-full">
         <Label className="text-sm text-gray-600">Type</Label>
         <Select
@@ -110,7 +107,6 @@ export default function NotificationsFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* 🎯 TARGET */}
       <div className="space-y-1 w-full">
         <Label className="text-sm text-gray-600">Target</Label>
         <Select
@@ -130,7 +126,6 @@ export default function NotificationsFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* 🔽 SORT */}
       <div className="space-y-1 w-full">
         <Label className="text-sm text-gray-600">Sort</Label>
         <Select

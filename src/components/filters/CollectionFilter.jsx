@@ -93,7 +93,6 @@ export default function CollectionFilter({
   }, []);
   return (
     <div className="mt-4 w-full" ref={ref}>
-      {/* Trigger */}
       <Button
         onClick={() => setOpen(!open)}
         variant="ghost"
@@ -102,7 +101,6 @@ export default function CollectionFilter({
         {selectedName}
       </Button>
 
-      {/* DROPDOWN (push layout) */}
       <AnimatePresence initial={false}>
         {open && (
           <_motion.div

@@ -17,13 +17,11 @@ export default function AddressList({ user }) {
                 : "bg-white border-gray-100"
             }`}
           >
-            {/* STREET */}
             <div className="flex items-start gap-2 mb-2">
               <Home className="w-4 h-4 text-gray-500 mt-0.5" />
               <p className="font-medium text-gray-800">{addr.street}</p>
             </div>
 
-            {/* CITY + GOVERNORATE */}
             <div className="flex items-center gap-2 text-sm text-gray-500 mb-1">
               <Building2 className="w-4 h-4" />
               <span>
@@ -31,13 +29,11 @@ export default function AddressList({ user }) {
               </span>
             </div>
 
-            {/* COUNTRY */}
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe className="w-4 h-4" />
               <span>{addr.country}</span>
             </div>
 
-            {/* DEFAULT BADGE */}
             {addr.isDefault && (
               <div className="mt-3 flex items-center gap-1 text-xs font-medium text-blue-600">
                 <CheckCircle2 className="w-4 h-4" />

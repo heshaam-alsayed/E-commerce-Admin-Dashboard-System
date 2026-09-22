@@ -25,7 +25,6 @@ export default function RatingProgressBar() {
 
   return (
     <div className="h-50 w-full px-6 py-2  border border-gray-200 rounded-sm ">
-      {/* HEADER (smaller) */}
       <div className="">
         <p className="text-[16px] font-medium capitalize mb-2 ">
           Customer Reviews
@@ -55,17 +54,14 @@ export default function RatingProgressBar() {
         </div>
       </div>
 
-      {/* BODY */}
       <div>
         {analyticsRated?.ratings.map((rating) => (
           <div key={rating.star} className="flex items-center gap-2">
-            {/* star */}
             <div className="flex items-center gap-1 w-10 shrink-0">
               <span className="text-xs font-medium">{rating.star}</span>
               <Star className="h-3 w-3 text-blue-500 fill-blue-500" />
             </div>
 
-            {/* progress */}
             <div className="flex-1">
               <Progress
                 value={rating.percent}
@@ -73,7 +69,6 @@ export default function RatingProgressBar() {
               />
             </div>
 
-            {/* percent */}
             <div className="w-14 text-right">
               <span className="text-[11px] text-muted-foreground">
                 {rating.count}

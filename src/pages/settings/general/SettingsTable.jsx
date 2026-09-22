@@ -67,7 +67,6 @@ export function SettingsTable({
             </TableHeader>
 
             <TableBody>
-              {/* ================= EMPTY STATE ================= */}
               {isEmpty ? (
                 <TableRow>
                   <TableCell
@@ -99,7 +98,6 @@ export function SettingsTable({
                   </TableCell>
                 </TableRow>
               ) : (
-                /* ================= DATA ================= */
                 settings.map((setting, index) => (
                   <TableRow
                     key={setting?._id || index}

@@ -54,7 +54,6 @@ export function SettingsHeader({
     <Card className="mb-6 border-border">
       <CardHeader className="pb-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          {/* LEFT */}
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
               <Settings className="h-5 w-5 text-primary" />
@@ -68,7 +67,6 @@ export function SettingsHeader({
             </div>
           </div>
 
-          {/* RIGHT */}
           <div className="flex flex-wrap items-center gap-3 justify-end">
             <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 px-4">
               <Power className="h-4 w-4 text-muted-foreground" />

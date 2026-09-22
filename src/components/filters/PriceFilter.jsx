@@ -24,11 +24,10 @@ export default function FilterPrice({ maxRange = 7000, setFilters }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Slider change
   const handleSliderChange = (event, newValue) => {
     const [newMin, newMax] = newValue;
 
-    handlePrice(newMin, newMax); // URL
+    handlePrice(newMin, newMax);
 
     setFilters?.((prev) => ({
       ...prev,
@@ -67,7 +66,7 @@ export default function FilterPrice({ maxRange = 7000, setFilters }) {
         Price
       </Button>
 
-      {/* ✅ نفس أنيميشن SubCategoryFilter بالضبط */}
+      {/* same animation as SubCategoryFilter */}
       <AnimatePresence initial={false}>
         {open && (
           <_motion.div
@@ -129,7 +128,6 @@ export default function FilterPrice({ maxRange = 7000, setFilters }) {
                 />
               </Box>
               <div className="flex items-center gap-4 px-2 py-1 ">
-                {/* Min */}
                 <div className="flex-1">
                   <label className="text-[12px] font-medium text-gray-500 mb-1 block">
                     Min price
@@ -149,7 +147,6 @@ export default function FilterPrice({ maxRange = 7000, setFilters }) {
 
                 <span className="text-gray-400 font-bold text-sm">—</span>
 
-                {/* Max */}
                 <div className="flex-1">
                   <label className="text-[12px] font-medium text-gray-500 mb-1 block">
                     Max price

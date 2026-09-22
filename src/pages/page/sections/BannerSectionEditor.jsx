@@ -21,7 +21,6 @@ const initialState = {
 export default function BannerSectionEditor({ section, updateSection }) {
   const [form, setForm] = useState(initialState);
 
-  // ================= LOAD FROM DB =================
   useEffect(() => {
     if (!section?.props) return;
 
@@ -39,7 +38,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section?.id]);
 
-  // ================= UPDATE =================
   const handleChange = (key, value) => {
     const updated = { ...form, [key]: value };
 
@@ -48,7 +46,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
     updateSection(section.id, updated);
   };
 
-  // ================= IMAGE =================
   const handleImage = (e) => {
     const file = e.target.files?.[0];
 
@@ -67,7 +64,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white p-5 rounded-xl border">
-      {/* ================= FORM ================= */}
       <div className="space-y-4">
         <input
           className="border p-3 w-full rounded-lg"
@@ -91,7 +87,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
           onChange={(e) => handleChange("description", e.target.value)}
         />
 
-        {/* ================= IMAGE ================= */}
         <input
           type="file"
           hidden
@@ -107,7 +102,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
           <span>Upload Image</span>
         </label>
 
-        {/* ================= BUTTON TEXT ================= */}
         <input
           className="border p-3 w-full rounded-lg"
           placeholder="Button Text"
@@ -115,7 +109,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
           onChange={(e) => handleChange("buttonText", e.target.value)}
         />
 
-        {/* ================= BUTTON LINK ================= */}
         <div className="relative">
           <FiLink className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
 
@@ -128,7 +121,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
         </div>
       </div>
 
-      {/* ================= PREVIEW ================= */}
       <div className="border rounded-xl overflow-hidden bg-gray-50">
         {imageSrc ? (
           <img src={imageSrc} className="w-full h-64 object-cover" />
@@ -153,7 +145,6 @@ export default function BannerSectionEditor({ section, updateSection }) {
             {form.description || "Banner description preview"}
           </p>
 
-          {/* ================= BUTTON PREVIEW ================= */}
           {form.buttonText && (
             <Button className="inline-flex items-center gap-2 bg-black text-white px-5 py-2 rounded-lg hover:opacity-90 transition">
               {form.buttonText}

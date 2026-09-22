@@ -16,11 +16,11 @@ export const showToast = ({ message, type = "success" }) => {
   if (type === "success") {
     icon = React.createElement(AiOutlineCheck, {
       size: 20,
-      className: "text-white", // أيقونة بيضاء
+      className: "text-white", // white icon
     });
     style = {
-      background: "#000", // خلفية سوداء
-      color: "#fff", // نص أبيض
+      background: "#000", // black background
+      color: "#fff", // white text
       borderRadius: "10px",
       padding: "12px 20px",
       fontWeight: "500",
@@ -28,11 +28,11 @@ export const showToast = ({ message, type = "success" }) => {
   } else if (type === "error") {
     icon = React.createElement(AiOutlineClose, {
       size: 20,
-      className: "text-white", // لازم تحدد لون الأيقونة
+      className: "text-white", // you must set the icon color
     });
     style = {
       background: "#b91c1c", // bg-red-800
-      color: "#fff", // نص أبيض
+      color: "#fff", // white text
       borderRadius: "10px",
       padding: "12px 20px",
       fontWeight: "500",
@@ -135,27 +135,22 @@ export const cleanCouponFilters = (filters) => {
 export const cleanOrderFilters = (filters) => {
   const cleaned = {};
 
-  // ================= SEARCH =================
   if (filters.search?.trim()) {
     cleaned.search = filters.search.trim();
   }
 
-  // ================= ORDER STATUS =================
   if (filters.orderStatus && filters.orderStatus !== "all") {
     cleaned.orderStatus = filters.orderStatus;
   }
 
-  // ================= PAYMENT STATUS =================
   if (filters.paymentStatus && filters.paymentStatus !== "all") {
     cleaned.paymentStatus = filters.paymentStatus;
   }
 
-  // ================= PAYMENT METHOD =================
   if (filters.paymentMethod && filters.paymentMethod !== "all") {
     cleaned.paymentMethod = filters.paymentMethod;
   }
 
-  // ================= COUPON =================
   if (filters.coupon && filters.coupon !== "all") {
     cleaned.coupon =
       filters.coupon === "true"
@@ -165,7 +160,6 @@ export const cleanOrderFilters = (filters) => {
           : undefined;
   }
 
-  // ================= PAGINATION =================
   if (filters.limit) {
     cleaned.limit = Number(filters.limit);
   }
@@ -174,7 +168,6 @@ export const cleanOrderFilters = (filters) => {
     cleaned.page = Number(filters.page);
   }
 
-  // ================= SORT =================
   if (filters.sort) {
     cleaned.sort = filters.sort;
   }
@@ -185,32 +178,26 @@ export const cleanOrderFilters = (filters) => {
 export const cleanInvoiceFilters = (filters = {}) => {
   const query = {};
 
-  // ================= SEARCH (SAFE) =================
   if (typeof filters.search === "string" && filters.search.trim().length > 0) {
     query.search = filters.search.trim();
   }
 
-  // ================= PAYMENT STATUS =================
   if (filters.paymentStatus && filters.paymentStatus !== "all") {
     query.paymentStatus = filters.paymentStatus;
   }
 
-  // ================= PAYMENT METHOD =================
   if (filters.paymentMethod && filters.paymentMethod !== "all") {
     query.paymentMethod = filters.paymentMethod;
   }
 
-  // ================= LIMIT =================
   if (filters.limit != null && filters.limit !== "") {
     query.limit = Number(filters.limit);
   }
 
-  // ================= PAGE =================
   if (filters.page != null && filters.page !== "") {
     query.page = Number(filters.page);
   }
 
-  // ================= SORT =================
   if (filters.sort) {
     query.sort = filters.sort;
   }
@@ -221,32 +208,26 @@ export const cleanInvoiceFilters = (filters = {}) => {
 export const cleanReviewFilters = (filters = {}) => {
   const query = {};
 
-  // ================= SEARCH =================
   if (typeof filters.search === "string" && filters.search.trim()) {
     query.search = filters.search.trim();
   }
 
-  // ================= RATING =================
   if (filters.rating && filters.rating !== "all") {
     query.rating = Number(filters.rating);
   }
 
-  // ================= PRODUCT =================
   if (filters.product && filters.product !== "all") {
     query.product = filters.product;
   }
 
-  // ================= LIMIT =================
   if (filters.limit) {
     query.limit = Number(filters.limit);
   }
 
-  // ================= PAGE =================
   if (filters.page) {
     query.page = Number(filters.page);
   }
 
-  // ================= SORT =================
   if (filters.sort) {
     query.sort = filters.sort;
   }
@@ -257,7 +238,6 @@ export const cleanReviewFilters = (filters = {}) => {
 export const buildPageFormData = (sections) => {
   const formData = new FormData();
 
-  // ================= JSON =================
   formData.append(
     "sections",
     JSON.stringify(
@@ -271,7 +251,6 @@ export const buildPageFormData = (sections) => {
     ),
   );
 
-  // ================= FILES =================
   sections.forEach((sec, index) => {
     if (sec.props?._file) {
       formData.append(`image_${index}`, sec.props._file);
@@ -323,19 +302,17 @@ export const validateProduct = ({
   return errors;
 };
 
-// utils.js
-
 export const normalizeVariants = (variants) => {
   return variants.map((v) => ({
     ...v,
 
-    // ✅ images (بدون تغيير منطقك)
+    // images (no change to your logic)
     images: (v.images || []).map((url) => ({
       url,
       preview: url,
     })),
 
-    // ✅ FIX: normalize sizes
+    // FIX: normalize sizes
     sizes: Array.isArray(v.sizes)
       ? v.sizes.map((s) => ({
           size: String(s.size || ""),
@@ -346,7 +323,6 @@ export const normalizeVariants = (variants) => {
 };
 export const validateSectionsBeforeSave = (sections) => {
   for (const sec of sections) {
-    // ================= BANNER =================
     if (sec.type === "banner") {
       const img = sec.props?.image;
 
@@ -362,7 +338,6 @@ export const validateSectionsBeforeSave = (sections) => {
       }
     }
 
-    // ================= TEXT =================
     if (sec.type === "text") {
       const hasContent = sec.props?.description?.trim();
 
@@ -375,7 +350,6 @@ export const validateSectionsBeforeSave = (sections) => {
       }
     }
 
-    // ================= PRODUCTS (FIXED) =================
     if (sec.type === "products") {
       const products = sec.props?.products;
 
@@ -455,28 +429,23 @@ export const statusStyle = (status) => {
 export const cleanCustomerFilters = (filters) => {
   const cleaned = {};
 
-  // 🔍 search
   if (filters.search?.trim()) {
     cleaned.search = filters.search.trim();
   }
 
   if (filters.status && filters.status !== "all") {
-    cleaned.status = filters.status; // سيبها string
+    cleaned.status = filters.status; // keep it as a string
   }
 
-  // sort
   if (filters.sort) cleaned.sort = filters.sort;
   if (filters.order) cleaned.order = filters.order;
 
-  // pagination
   if (filters.limit) cleaned.limit = filters.limit;
   if (filters.page) cleaned.page = filters.page;
 
-  // revenue
   if (filters.revenueGte) cleaned.revenueGte = Number(filters.revenueGte);
   if (filters.revenueLte) cleaned.revenueLte = Number(filters.revenueLte);
 
-  // orders
   if (filters.ordersGte) cleaned.ordersGte = Number(filters.ordersGte);
   if (filters.ordersLte) cleaned.ordersLte = Number(filters.ordersLte);
 
@@ -493,22 +462,22 @@ export const calculateInvoiceStats = (orders = []) => {
   orders.forEach((order) => {
     const amount = order.totalPrice || 0;
 
-    // 💳 PAID
+    // PAID
     if (order.paymentStatus === "paid") {
       totalRevenue += amount;
     }
 
-    // ⏳ PENDING
+    // PENDING
     if (order.paymentStatus === "pending") {
       pendingPayments += amount;
     }
 
-    // ❌ FAILED
+    // FAILED
     if (order.paymentStatus === "failed") {
       failedPayments += amount;
     }
 
-    // 🚫 CANCELLED LOSS
+    // CANCELLED LOSS
     if (order.orderStatus === "cancelled") {
       cancelledLoss += amount;
     }

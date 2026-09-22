@@ -23,12 +23,12 @@ export function PartnerProvider({ children }) {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [totalPartnerCoupons, setTotalPartnerCoupons] = useState(0);
-  // 🔥 FIXED: Track last filters to avoid duplicate calls
+  // FIXED: Track last filters to avoid duplicate calls
   const lastFiltersRef = useRef(null);
 
-  // 🔥 FIXED: Stable fetchPartners with duplicate check
+  // FIXED: Stable fetchPartners with duplicate check
   const fetchPartners = useCallback(async (params = {}) => {
-    // 🔥 SKIP if same filters (NO LOOP!)
+    // SKIP if same filters (NO LOOP!)
     const filtersStr = JSON.stringify(params);
     if (lastFiltersRef.current === filtersStr) {
       return;
@@ -56,7 +56,7 @@ export function PartnerProvider({ children }) {
     }
   }, []);
 
-  // 🔥 Other functions (unchanged)
+  // Other functions (unchanged)
   const fetchPartnerById = async (id) => {
     setDetailsLoading(true);
     try {
@@ -87,10 +87,10 @@ export function PartnerProvider({ children }) {
       const res = await updatePartner(id, data);
       const updated = res?.data?.partner;
 
-      // ✅ تحديث مباشر للـ UI
+      // update the UI directly
       setPartnerDetails(updated);
 
-      // ✅ تحديث الليست لو موجودة
+      // update the list if it exists
       setPartners((prev) => prev.map((p) => (p._id === id ? updated : p)));
 
       return updated;
@@ -119,7 +119,7 @@ export function PartnerProvider({ children }) {
         updateLoading,
         deleteLoading,
         detailsLoading,
-        fetchPartners, // ✅ Now stable + duplicate-proof
+        fetchPartners, // Now stable + duplicate-proof
         fetchPartnerById,
         addPartner,
         editPartner,

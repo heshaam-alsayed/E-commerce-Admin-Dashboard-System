@@ -43,9 +43,6 @@ export default function PageBuilderLayout() {
 
   const { deletePageSection, loading: actionLoading } = usePages();
 
-  // ================= LOAD COLLECTIONS =================
-
-  // ================= LOAD PAGE =================
   useEffect(() => {
     const fetchPage = async () => {
       try {
@@ -142,7 +139,6 @@ export default function PageBuilderLayout() {
     }
   };
 
-  // ================= ADD =================
   const addSection = (type) => {
     const newSection = createSection(type);
 
@@ -152,7 +148,6 @@ export default function PageBuilderLayout() {
 
   console.log(sections);
 
-  // ================= UPDATE =================
   const updateSection = (id, newProps) => {
     setSections((prev) =>
       prev.map((sec) =>
@@ -172,7 +167,6 @@ export default function PageBuilderLayout() {
     // remove deleted
     const updated = sections.filter((s) => s.id !== deletedId);
 
-    // next section
     const next = updated[index] || updated[index - 1] || updated[0];
 
     return {
@@ -180,7 +174,6 @@ export default function PageBuilderLayout() {
       nextActiveId: next?.id || null,
     };
   };
-  // ================= DELETE =================
   const deleteSection = async () => {
     try {
       await deletePageSection(pageId, deletingSection);
@@ -210,12 +203,10 @@ export default function PageBuilderLayout() {
     }
   };
 
-  // ================= SAVE =================
   const savePage = async () => {
     try {
       setLoadingSave(true);
 
-      // ✅ VALIDATION HERE
       const isValid = validateSectionsBeforeSave(sections);
       if (!isValid) return;
 
@@ -275,7 +266,6 @@ export default function PageBuilderLayout() {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      {/* ================= SIDEBAR ================= */}
       <div
         className={`fixed left-0 top-30 pt-4 h-screen bg-white border-r flex flex-col transition-all duration-300
         ${open ? "w-64" : "w-16"}`}
@@ -346,12 +336,10 @@ export default function PageBuilderLayout() {
         </div>
       </div>
 
-      {/* ================= CONTENT ================= */}
       <div
         className={`flex-1  transition-all
   ${open ? "ml-64" : "ml-16"}`}
       >
-        {/* SAVE BUTTON */}
         {sections.length > 0 && (
           <div className="flex justify-end mb-2">
             <button
@@ -366,7 +354,6 @@ export default function PageBuilderLayout() {
           </div>
         )}
 
-        {/* ================= EMPTY STATE (FIX) ================= */}
         {sections.length === 0 ? (
           <div className="h-[70vh] flex flex-col items-center justify-center text-gray-500">
             <div className="text-center space-y-2">
@@ -383,7 +370,6 @@ export default function PageBuilderLayout() {
           </div>
         ) : (
           <>
-            {/* ================= EDITORS ================= */}
             {activeSection.type === "banner" && (
               <BannerSectionEditor
                 section={activeSection}

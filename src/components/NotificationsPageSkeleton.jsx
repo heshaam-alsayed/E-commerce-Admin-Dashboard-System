@@ -7,7 +7,6 @@ export default function NotificationsPageSkeleton() {
   return (
     <div className="p-6 space-y-6">
 
-      {/* HEADER */}
       <div className="flex items-start justify-between">
         <div className="space-y-2">
           <Skeleton width={200} height={20} />
@@ -17,23 +16,19 @@ export default function NotificationsPageSkeleton() {
         <Skeleton width={150} height={35} />
       </div>
 
-      {/* CARD */}
       <div className="bg-white rounded-xl border shadow-sm p-5 space-y-5">
 
-        {/* TOP BAR */}
         <div className="flex items-center justify-between">
           <Skeleton width={180} height={18} />
           <Skeleton width={80} height={25} />
         </div>
 
-        {/* FILTERS */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} height={40} />
           ))}
         </div>
 
-        {/* LIST */}
         <div className="space-y-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div

@@ -23,7 +23,6 @@ export default function usePaymentCompareChart() {
     year: new Date().getFullYear(),
   });
 
-  // 🚀 FETCH
   const fetchData = useCallback(async (customFilters) => {
     setLoading(true);
 
@@ -45,19 +44,16 @@ export default function usePaymentCompareChart() {
     }
   }, []);
 
-  // 🚀 initial load once
   useEffect(() => {
     fetchData(filters);
   }, []);
 
-  // 🎯 APPLY
   const handleApply = async (newFilters) => {
     setFilters(newFilters);
 
     await fetchData(newFilters);
   };
 
-  // 🧹 CLEAR
   const handleClear = async () => {
     const reset = {
       start: "",

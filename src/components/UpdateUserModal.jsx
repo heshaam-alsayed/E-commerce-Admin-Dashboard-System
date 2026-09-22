@@ -38,7 +38,6 @@ export default function UpdateUserModal({
     isVerified: "false",
   });
 
-  // ✅ THIS IS THE FIX
   useEffect(() => {
     const check = () => {
       if (user) {
@@ -77,7 +76,6 @@ export default function UpdateUserModal({
         </DialogHeader>
 
         <div className="space-y-4 mt-4">
-          {/* First Name */}
           <div className="relative">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
@@ -88,7 +86,6 @@ export default function UpdateUserModal({
             />
           </div>
 
-          {/* Last Name */}
           <div className="relative">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
@@ -99,7 +96,6 @@ export default function UpdateUserModal({
             />
           </div>
 
-          {/* Email */}
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
@@ -110,7 +106,6 @@ export default function UpdateUserModal({
             />
           </div>
 
-          {/* Phone */}
           <div className="relative">
             <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
@@ -121,7 +116,6 @@ export default function UpdateUserModal({
             />
           </div>
 
-          {/* Active */}
           <div className="space-y-1">
             <label className="text-xs text-gray-400">Account Status</label>
 
@@ -143,7 +137,6 @@ export default function UpdateUserModal({
             </Select>
           </div>
 
-          {/* Verified */}
           <div className="space-y-1">
             <label className="text-xs text-gray-400">Email Verification</label>
 
@@ -166,7 +159,6 @@ export default function UpdateUserModal({
           </div>
         </div>
 
-        {/* ACTIONS */}
         <div className="flex justify-end gap-2 mt-6">
           <Button
             variant="ghost"

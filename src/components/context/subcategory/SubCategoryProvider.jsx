@@ -5,7 +5,6 @@ import { getAllSubCategories } from "../../ِApi/subcategoryApi";
 export default function SubCategoryProvider({ children }) {
   const [subcategories, setSubcategories] = useState([]);
   const [loading, setLoading] = useState(false);
-  // 1 ) fetch all subcategories
   const fetchSubcategories = useCallback(async (params = {}) => {
     try {
       setLoading(true);

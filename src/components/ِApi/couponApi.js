@@ -1,12 +1,10 @@
 import { api } from ".";
 
-// ================= PUBLIC =================
 export const getCouponByCode = async (code) => {
   const res = await api.get(`/coupons/code/${code}`);
   return res.data;
 };
 
-// ================= ADMIN =================
 export const getAllCoupons = async (filter) => {
   const res = await api.get(`/coupons`, {
     params: filter, 

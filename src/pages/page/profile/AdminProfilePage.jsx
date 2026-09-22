@@ -20,11 +20,8 @@ export default function AdminProfilePage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* ================= LEFT SIDEBAR ================= */}
       <SideBarProfile admin={admin} />
-      {/* ================= RIGHT CONTENT ================= */}
       <div className="flex-1 flex flex-col ml-72  w-full ">
-        {/* ================= TOP TABS ================= */}
         <div className="bg-white border-b flex fixed top-29 left-80 right-0 w-full gap-6 px-6 pt-4">
           <button
             onClick={() => setActiveTab("general")}
@@ -51,12 +48,9 @@ export default function AdminProfilePage() {
           </button>
         </div>
 
-        {/* ================= CONTENT ================= */}
         <div className="p-6 mt-4 space-y-6 text-sm">
-          {/* ===== GENERAL ===== */}
           {activeTab === "general" && <GeneralInfoPage admin={admin} />}
 
-          {/* ===== SECURITY ===== */}
           {activeTab === "security" && <ChangePasswordPage />}
         </div>
       </div>

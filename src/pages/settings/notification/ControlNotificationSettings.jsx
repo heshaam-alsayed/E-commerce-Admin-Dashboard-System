@@ -22,7 +22,6 @@ export default function ControlNotificationSettings() {
 
   const { fetchSettingByKey } = useSettings();
 
-  /* ================= FETCH ================= */
   const loadSettings = async () => {
     try {
       setLoading(true);
@@ -47,7 +46,6 @@ export default function ControlNotificationSettings() {
     loadSettings();
   }, []);
 
-  /* ================= HELPERS ================= */
   const hasChanges = settings && JSON.stringify(settings.value) !== original;
 
   const toggleEnabled = (type, value) => {
@@ -59,7 +57,6 @@ export default function ControlNotificationSettings() {
     }));
   };
 
-  /* ================= SAVE ================= */
   const handleSave = async () => {
     try {
       setLoading(true);
@@ -82,7 +79,6 @@ export default function ControlNotificationSettings() {
     }
   };
 
-  /* ================= RESET ================= */
   const handleReset = () => {
     loadSettings();
   };
@@ -91,7 +87,6 @@ export default function ControlNotificationSettings() {
 
   return (
     <div className="p-6 space-y-6 container mx-auto">
-      {/* HEADER */}
       <div className="flex flex-col gap-10 md:flex-row md:justify-between md:items-center">
         <div>
           <PageInfo
@@ -123,12 +118,10 @@ export default function ControlNotificationSettings() {
         </div>
       </div>
 
-      {/* GRID */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {settings.value.map((item) => (
           <Card key={item._id} className="rounded-xl border shadow-sm">
             <CardContent className="p-5 space-y-4">
-              {/* HEADER */}
               <div className="flex items-center justify-between">
                 <div>
                   {/* NO CONFIG → REAL TYPE */}
@@ -145,7 +138,6 @@ export default function ControlNotificationSettings() {
                 />
               </div>
 
-              {/* CHANNELS (READ ONLY) */}
               <div className="flex flex-wrap gap-2">
                 {item.channel?.map((ch) => (
                   <span

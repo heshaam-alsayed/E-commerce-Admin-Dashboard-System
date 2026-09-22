@@ -15,7 +15,6 @@ export default function useZoneAnalyticsChart() {
     endDate: "",
   });
 
-  // 🚀 FETCH
   const fetchData = useCallback(async (customFilters) => {
     setLoading(true);
 
@@ -31,20 +30,17 @@ export default function useZoneAnalyticsChart() {
     }
   }, []);
 
-  // 🚀 initial load
   useEffect(() => {
     fetchData(filters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 🎯 APPLY FILTER
   const handleApply = async (newFilters) => {
     setFilters(newFilters);
 
     await fetchData(newFilters);
   };
 
-  // 🧹 CLEAR FILTER
   const handleClear = async () => {
     const reset = { startDate: "", endDate: "" };
 
@@ -53,7 +49,6 @@ export default function useZoneAnalyticsChart() {
     await fetchData(reset);
   };
 
-  // 📊 VALUE
   const getValue = useCallback(
     (item) => {
       if (mode === "orders") return Number(item.ordersCount || 0);

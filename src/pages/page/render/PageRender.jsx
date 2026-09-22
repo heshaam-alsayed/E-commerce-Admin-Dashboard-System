@@ -33,7 +33,6 @@ export default function PageRender() {
     }
   }, [pageId]);
 
-  // ================= LOADING =================
   if (loading || !pageId) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-white z-50">

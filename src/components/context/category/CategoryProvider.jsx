@@ -5,7 +5,6 @@ import { CategoryContext } from "./CategroyContext";
 export default function CategoriesProvider({ children }) {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
-  // 1 ) fetch all categories
   const fetchCategories = useCallback(async (params) => {
     try {
       setLoading(true);

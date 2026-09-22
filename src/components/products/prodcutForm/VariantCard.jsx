@@ -33,19 +33,15 @@ export default function VariantCard({
     handleAddSize,
   } = handlers;
 
-  // ================= SAFE VALUES =================
   const gender = productGender?.toLowerCase() || "men";
   const type = productType?.toLowerCase() || "";
 
-  // ================= NORMALIZE AVAILABLE SIZES =================
   const availableSizes = (SIZE_OPTIONS?.[gender]?.[type] || []).map((s) =>
     String(s).toUpperCase(),
   );
 
-  // ================= SAFE IMAGES =================
   const images = Array.isArray(variant?.images) ? variant.images : [];
 
-  // ================= SAFE + NORMALIZED SIZES =================
   const sizes = (variant?.sizes || []).map((s) => {
     if (typeof s === "string") {
       return {
@@ -60,7 +56,6 @@ export default function VariantCard({
     };
   });
 
-  // ================= COLOR =================
   const handleColorChange = (e) => {
     const colorCode = e.target.value;
     const colorName = namer(colorCode).basic?.[0]?.name || "";
@@ -71,7 +66,6 @@ export default function VariantCard({
 
   return (
     <div className="space-y-4 rounded-xl border bg-white p-4 shadow-sm">
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-semibold">Variant #{vIndex + 1}</h3>
@@ -91,7 +85,6 @@ export default function VariantCard({
         </Button>
       </div>
 
-      {/* COLOR */}
       <div className="flex items-center gap-3">
         <Input
           value={variant?.color || ""}
@@ -107,7 +100,6 @@ export default function VariantCard({
         />
       </div>
 
-      {/* IMAGES */}
       <div className="flex flex-wrap gap-3">
         {images.map((img, i) => (
           <div
@@ -132,7 +124,6 @@ export default function VariantCard({
         ))}
       </div>
 
-      {/* UPLOAD */}
       <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed p-3">
         <div className="flex items-center gap-2">
           <Upload className="h-4 w-4 text-gray-500" />
@@ -151,7 +142,6 @@ export default function VariantCard({
         />
       </label>
 
-      {/* ADD SIZE */}
       <Button
         type="button"
         variant="outline"
@@ -162,7 +152,6 @@ export default function VariantCard({
         Add Size
       </Button>
 
-      {/* SIZE LIST */}
       {sizes.map((row, index) => {
         const selectedSizes = sizes
           .filter((_, i) => i !== index)
@@ -181,7 +170,6 @@ export default function VariantCard({
             key={`${vIndex}-${index}-${row.size}`}
             className="flex items-center gap-2 rounded-lg bg-gray-50 p-2"
           >
-            {/* SIZE SELECT (FIXED CASE SAFE) */}
             <Select
               value={String(row.size || "").toUpperCase()}
               onValueChange={(value) =>
@@ -201,7 +189,6 @@ export default function VariantCard({
               </SelectContent>
             </Select>
 
-            {/* STOCK */}
             <Input
               type="number"
               min={0}
@@ -212,7 +199,6 @@ export default function VariantCard({
               className="w-24"
             />
 
-            {/* DELETE */}
             <Button
               type="button"
               variant="destructive"

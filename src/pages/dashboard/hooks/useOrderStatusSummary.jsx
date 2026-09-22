@@ -15,7 +15,6 @@ export default function useOrderStatusSummary() {
     endDate: "",
   });
 
-  // 📦 FETCH ONLY DATA
   const fetchData = useCallback(async (customFilters) => {
     setLoading(true);
 
@@ -31,14 +30,12 @@ export default function useOrderStatusSummary() {
     }
   }, []);
 
-  // 🚀 initial load only once
   useEffect(() => {
     fetchData(filters);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 🎯 APPLY FILTER
   const handleApply = async (newFilters) => {
     setFilters(newFilters);
 
@@ -47,7 +44,6 @@ export default function useOrderStatusSummary() {
     setOpenFilter(false);
   };
 
-  // 🧹 CLEAR FILTER
   const handleClear = async () => {
     const reset = {
       startDate: "",
@@ -59,12 +55,10 @@ export default function useOrderStatusSummary() {
     await fetchData(reset);
   };
 
-  // 📊 total
   const total = useMemo(() => {
     return data.reduce((sum, item) => sum + (item.count || 0), 0);
   }, [data]);
 
-  // 📊 empty check
   const isEmpty = useMemo(() => {
     return !data || data.length === 0;
   }, [data]);

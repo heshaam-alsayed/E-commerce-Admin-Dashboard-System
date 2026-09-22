@@ -64,17 +64,15 @@ export const CreateUserModal = ({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <_motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed top-0 bottom-0 inset-0 bg-black/40 z-50"
-            onClick={handleOverlayClick || onClose} // ✅ بدل onClose
+            onClick={handleOverlayClick || onClose} // instead of onClose
             ref={overlayRef}
           />
 
-          {/* Modal */}
           <_motion.div
             initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -85,7 +83,6 @@ export const CreateUserModal = ({
               className="w-full max-w-125 bg-white rounded-lg border shadow-lg"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header */}
               <div className="py-2 px-6 border-b flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-semibold">Create User</h2>
@@ -100,12 +97,10 @@ export const CreateUserModal = ({
                 </button>
               </div>
 
-              {/* Form */}
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="px-6 py-4 space-y-3"
               >
-                {/* NAME */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label>First Name</Label>
@@ -146,7 +141,6 @@ export const CreateUserModal = ({
                   </div>
                 </div>
 
-                {/* EMAIL */}
                 <div>
                   <Label>Email</Label>
                   <div className="relative mt-1">
@@ -171,7 +165,6 @@ export const CreateUserModal = ({
                   )}
                 </div>
 
-                {/* PASSWORD */}
                 <div>
                   <Label>Password</Label>
                   <div className="relative mt-1">
@@ -203,7 +196,6 @@ export const CreateUserModal = ({
                   )}
                 </div>
 
-                {/* CONFIRM PASSWORD */}
                 <div>
                   <Label>Confirm Password</Label>
                   <div className="relative mt-1">
@@ -239,7 +231,6 @@ export const CreateUserModal = ({
                   )}
                 </div>
 
-                {/* SELECTS */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>Role</Label>
@@ -274,7 +265,6 @@ export const CreateUserModal = ({
                   </div>
                 </div>
 
-                {/* FOOTER */}
                 <div className="flex justify-end gap-3 pt-2">
                   <Button type="button" variant="outline" onClick={onClose}>
                     Cancel

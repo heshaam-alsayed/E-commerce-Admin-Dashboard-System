@@ -31,7 +31,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
 
   return (
     <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
-      {/* SEARCH */}
       <Input
         placeholder="Search by name or email..."
         value={filters.search}
@@ -39,7 +38,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
         className="w-full md:w-1/3"
       />
 
-      {/* ROLE */}
       <Select
         value={filters.role}
         onValueChange={(v) => handleChange("role", v)}
@@ -54,7 +52,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
         </SelectContent>
       </Select>
 
-      {/* ACTIVE */}
       <Select
         value={filters.isActive}
         onValueChange={(v) => handleChange("isActive", v)}
@@ -69,7 +66,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
         </SelectContent>
       </Select>
 
-      {/* SORT */}
       <Select
         value={filters.sort}
         onValueChange={(v) => handleChange("sort", v)}
@@ -83,7 +79,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
         </SelectContent>
       </Select>
 
-      {/* LIMIT */}
       <Select
         value={String(filters.limit)}
         onValueChange={(v) => handleChange("limit", Number(v))}
@@ -101,7 +96,6 @@ export default function UserRoleFilters({ filters, setFilters }) {
         </SelectContent>
       </Select>
 
-      {/* RESET */}
       <Button variant="outline" onClick={resetFilters}>
         Reset
       </Button>

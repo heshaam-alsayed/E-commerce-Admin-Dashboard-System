@@ -87,7 +87,7 @@ export default function OrdersTable({ orders = [] }) {
   const { fetchNotifications } = useNotifications();
   const [selectedOrder, setSelectedOrder] = useState(null);
   const handleUpdate = async (id, data) => {
-    await handleUpdateOrder(id, data); // API call
+    await handleUpdateOrder(id, data);
     await fetchNotifications();
     setOpenUpdate(false);
     setSelectedOrder(null);
@@ -129,16 +129,13 @@ export default function OrdersTable({ orders = [] }) {
         <TableBody>
           {orders.map((order) => (
             <TableRow key={order._id}>
-              {/* ORDER NUMBER */}
               <TableCell className="font-medium">
                 #{order.orderNumber}
               </TableCell>
 
-              {/* USER */}
               <TableCell className="text-gray-600 text-sm">
                 {order.contactEmail}
               </TableCell>
-              {/* COUPON */}
               <TableCell>
                 {(() => {
                   const couponStatus = getCouponStatus(order.coupon);
@@ -159,7 +156,6 @@ export default function OrdersTable({ orders = [] }) {
                 })()}
               </TableCell>
 
-              {/* ORDER STATUS */}
               <TableCell>
                 <Badge
                   className={`border ${getStatusColor(order.orderStatus)}`}
@@ -168,7 +164,6 @@ export default function OrdersTable({ orders = [] }) {
                 </Badge>
               </TableCell>
 
-              {/* PAYMENT STATUS */}
               <TableCell>
                 <Badge
                   className={`border ${getPaymentColor(order.paymentStatus)}`}
@@ -176,7 +171,6 @@ export default function OrdersTable({ orders = [] }) {
                   {order.paymentStatus}
                 </Badge>
               </TableCell>
-              {/* PROVIDER */}
               <TableCell>
                 <Badge
                   className={`border ${getPaymentMethodColor(order.paymentMethod)}`}
@@ -184,17 +178,14 @@ export default function OrdersTable({ orders = [] }) {
                   {order.paymentMethod}
                 </Badge>
               </TableCell>
-              {/* TOTAL */}
               <TableCell className="font-semibold">
                 ${order.totalPriceAfterDiscount || order.totalPrice}
               </TableCell>
 
-              {/* DATE */}
               <TableCell className="text-gray-500 text-sm">
                 {formatDateTime(new Date(order.createdAt), "MMM dd, yyyy")}
               </TableCell>
 
-              {/* ACTION */}
               <TableCell className="text-right">
                 <OrderActions
                   order={order}

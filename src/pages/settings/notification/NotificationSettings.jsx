@@ -35,9 +35,6 @@ export default function NotificationSettings() {
     updateStatusGlobal,
   } = useSettings();
 
-  // =========================
-  // LOAD SETTINGS
-  // =========================
   useEffect(() => {
     const loadSetting = async () => {
       try {
@@ -61,9 +58,6 @@ export default function NotificationSettings() {
     loadSetting();
   }, []);
 
-  // =========================
-  // CREATE
-  // =========================
   const handleCreate = async (data) => {
     try {
       if (!settings?._id) {
@@ -91,9 +85,6 @@ export default function NotificationSettings() {
     }
   };
 
-  // =========================
-  // UPDATE VALUE
-  // =========================
   const handleUpdate = async (data) => {
     try {
       if (!editingSetting) return;
@@ -126,9 +117,6 @@ export default function NotificationSettings() {
     }
   };
 
-  // =========================
-  // UPDATE SETTINGS
-  // =========================
   const handleUpdateSetting = async (data) => {
     try {
       const res = await updateSetting(settings._id, data);
@@ -153,9 +141,6 @@ export default function NotificationSettings() {
     }
   };
 
-  // =========================
-  // DELETE
-  // =========================
   const handleDeleteConfirm = async () => {
     try {
       if (!deletingSetting) return;
@@ -185,9 +170,6 @@ export default function NotificationSettings() {
     }
   };
 
-  // =========================
-  // SAVE
-  // =========================
   const handleSave = async (data) => {
     if (editingSetting) {
       await handleUpdate(data);
@@ -200,9 +182,6 @@ export default function NotificationSettings() {
     setEditingSetting(null);
   };
 
-  // =========================
-  // TOGGLE GLOBAL
-  // =========================
   const handleToggleGlobal = async (checked) => {
     try {
       const res = await updateStatusGlobal(settings._id, checked);
@@ -221,9 +200,6 @@ export default function NotificationSettings() {
     }
   };
 
-  // =========================
-  // MODAL ACTIONS
-  // =========================
   const onEdit = (item) => {
     setEditingSetting(item);
 
@@ -242,9 +218,6 @@ export default function NotificationSettings() {
     setDeletingSetting(null);
   };
 
-  // =========================
-  // LOADING
-  // =========================
   if (initialLoading) {
     return <SettingSkeleton />;
   }

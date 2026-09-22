@@ -36,7 +36,6 @@ export default function NotificationsMenu() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-96 mr-10 p-0 bg-white border shadow-lg">
-        {/* HEADER */}
         <div className="flex items-center gap-2 p-3 border-b">
           <p className="font-semibold">Notifications</p>
 
@@ -51,7 +50,6 @@ export default function NotificationsMenu() {
           )}
         </div>
 
-        {/* LIST */}
         <div className="max-h-80 overflow-y-auto">
           {lastFive.length === 0 ? (
             <p className="p-4 text-sm text-gray-500 text-center">
@@ -65,7 +63,6 @@ export default function NotificationsMenu() {
                   item.read ? "bg-white" : "bg-gray-50"
                 }`}
               >
-                {/* ICON */}
                 <div
                   className={`w-8 h-8 flex items-center justify-center rounded-full ${
                     item.read
@@ -76,13 +73,11 @@ export default function NotificationsMenu() {
                   <Bell size={14} />
                 </div>
 
-                {/* CONTENT */}
                 <div className="flex-1 text-sm">
                   <p className="font-medium">{item.title}</p>
                   <p className="text-xs text-gray-500">{item.message}</p>
                 </div>
 
-                {/* unread dot */}
                 {!item.read && (
                   <span className="w-2 h-2 bg-green-500 rounded-full mt-2" />
                 )}
@@ -91,7 +86,6 @@ export default function NotificationsMenu() {
           )}
         </div>
 
-        {/* FOOTER */}
         <div className="p-3 border-t text-center">
           <Link
             to="/admin/system/notifications"

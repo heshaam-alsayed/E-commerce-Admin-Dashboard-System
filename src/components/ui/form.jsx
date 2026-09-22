@@ -13,14 +13,11 @@ import {
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 
-/* ------------------ FORM PROVIDER ------------------ */
 const Form = FormProvider;
 
-/* ------------------ CONTEXT ------------------ */
 const FormFieldContext = React.createContext(undefined);
 const FormItemContext = React.createContext(undefined);
 
-/* ------------------ FORM FIELD ------------------ */
 const FormField = (props) => {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
@@ -29,7 +26,6 @@ const FormField = (props) => {
   );
 };
 
-/* ------------------ USE FORM FIELD ------------------ */
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
@@ -54,7 +50,6 @@ const useFormField = () => {
   };
 };
 
-/* ------------------ FORM ITEM ------------------ */
 function FormItem({ className, ...props }) {
   const id = React.useId();
 
@@ -69,7 +64,6 @@ function FormItem({ className, ...props }) {
   );
 }
 
-/* ------------------ FORM LABEL ------------------ */
 function FormLabel({ className, ...props }) {
   const { error, formItemId } = useFormField();
 
@@ -84,7 +78,6 @@ function FormLabel({ className, ...props }) {
   );
 }
 
-/* ------------------ FORM CONTROL ------------------ */
 function FormControl(props) {
   const { error, formItemId, formDescriptionId, formMessageId } =
     useFormField();
@@ -104,7 +97,6 @@ function FormControl(props) {
   );
 }
 
-/* ------------------ FORM DESCRIPTION ------------------ */
 function FormDescription({ className, ...props }) {
   const { formDescriptionId } = useFormField();
 
@@ -118,7 +110,6 @@ function FormDescription({ className, ...props }) {
   );
 }
 
-/* ------------------ FORM MESSAGE ------------------ */
 function FormMessage({ className, ...props }) {
   const { error, formMessageId } = useFormField();
 
@@ -138,7 +129,6 @@ function FormMessage({ className, ...props }) {
   );
 }
 
-/* ------------------ EXPORTS ------------------ */
 export {
   Form,
   FormItem,

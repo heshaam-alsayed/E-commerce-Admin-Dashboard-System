@@ -14,7 +14,6 @@ export default function DateFilterModal({
 }) {
   const [localFilters, setLocalFilters] = useState(filters);
 
-  // sync
   useEffect(() => {
     const check = () => {
       if (open) setLocalFilters(filters);
@@ -79,7 +78,6 @@ export default function DateFilterModal({
         onClick={(e) => e.stopPropagation()}
         className="bg-white w-95 rounded-xl p-5 space-y-4 shadow-xl relative"
       >
-        {/* CLOSE */}
         <button
           onClick={() => setOpen(false)}
           className="absolute top-3 right-3"
@@ -89,7 +87,6 @@ export default function DateFilterModal({
 
         <h2 className="text-sm font-semibold text-gray-700">Date Filters</h2>
 
-        {/* INPUTS */}
         <input
           type="date"
           value={localFilters.startDate}
@@ -104,7 +101,6 @@ export default function DateFilterModal({
           className="w-full border p-2 rounded-md text-sm"
         />
 
-        {/* ACTIONS */}
         <div className="flex justify-between pt-3">
           {filters.startDate || filters.endDate ? (
             <button

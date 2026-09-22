@@ -17,7 +17,7 @@ export default function UserFilters({ filters, setFilters }) {
 
   const debouncedSearch = useLateSearch(search, 400);
 
-  // 🔍 SEARCH (debounced)
+  // search (debounced)
   useEffect(() => {
     setFilters((prev) => ({
       ...prev,
@@ -26,7 +26,7 @@ export default function UserFilters({ filters, setFilters }) {
     }));
   }, [debouncedSearch, setFilters]);
 
-  // 🔧 UPDATE FILTER (KEEP "all" IN STATE)
+  // update filter (keep "all" in state)
   const updateFilter = (key, value) => {
     setFilters((prev) => ({
       ...prev,
@@ -42,7 +42,6 @@ export default function UserFilters({ filters, setFilters }) {
 
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 p-4 rounded-xl bg-muted/20">
-      {/* 🔍 SEARCH */}
       <div className="space-y-1 w-full">
         <Label>Search</Label>
         <Input
@@ -53,7 +52,6 @@ export default function UserFilters({ filters, setFilters }) {
         />
       </div>
 
-      {/* 👤 ROLE */}
       <div className="space-y-1 w-full">
         <Label>Role</Label>
         <Select
@@ -72,7 +70,6 @@ export default function UserFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* ⚡ ACTIVE */}
       <div className="space-y-1 w-full">
         <Label>Status</Label>
         <Select
@@ -91,7 +88,6 @@ export default function UserFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* ✅ VERIFIED */}
       <div className="space-y-1 w-full">
         <Label>Verified</Label>
         <Select
@@ -110,7 +106,6 @@ export default function UserFilters({ filters, setFilters }) {
         </Select>
       </div>
 
-      {/* 🔽 SORT */}
       <div className="space-y-1 w-full">
         <Label>Sort</Label>
         <Select

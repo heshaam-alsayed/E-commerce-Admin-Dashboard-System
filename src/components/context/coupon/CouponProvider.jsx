@@ -11,7 +11,6 @@ import {
 } from "@/components/ِApi/couponApi";
 import { toast } from "sonner";
 
-// ================= PROVIDER =================
 export function CouponProvider({ children }) {
   const [coupons, setCoupons] = useState([]);
   const [stats, setStats] = useState(null);
@@ -23,7 +22,6 @@ export function CouponProvider({ children }) {
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // ================= FETCH ALL =================
   const fetchCoupons = async (filter) => {
     setFetchLoading(true);
 
@@ -31,8 +29,8 @@ export function CouponProvider({ children }) {
       const res = await getAllCoupons(filter);
       console.log(res);
 
-      setCoupons(res.coupons.couponsData); // ✅ array فقط
-      setStats(res.coupons.stats); // (لو هتستخدمها)
+      setCoupons(res.coupons.couponsData); // array only
+      setStats(res.coupons.stats); // (if you use it)
       setPagination({
         currentPage: res.pagination.currentPage,
         numberOfPages: res.pagination.numberOfPages,
@@ -44,7 +42,6 @@ export function CouponProvider({ children }) {
       setFetchLoading(false);
     }
   };
-  // ================= CREATE =================
   const addCoupon = async (data) => {
     setActionLoading(true);
     setError(null);
@@ -66,7 +63,6 @@ export function CouponProvider({ children }) {
     }
   };
 
-  // ================= UPDATE =================
   const editCoupon = async (id, data) => {
     setActionLoading(true);
     setError(null);
@@ -86,7 +82,6 @@ export function CouponProvider({ children }) {
     }
   };
 
-  // ================= DELETE =================
   const removeCoupon = async (id) => {
     setActionLoading(true);
     setError(null);
@@ -108,12 +103,10 @@ export function CouponProvider({ children }) {
       value={{
         coupons,
 
-        // states
-        fetchLoading, // fetch loading
-        actionLoading, // create/update/delete loading
+        fetchLoading,
+        actionLoading,
         error,
         stats,
-        // actions
         fetchCoupons,
         addCoupon,
         editCoupon,

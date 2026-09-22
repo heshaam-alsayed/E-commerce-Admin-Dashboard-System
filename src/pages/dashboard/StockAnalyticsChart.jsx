@@ -17,11 +17,9 @@ import { Button } from "@/components/ui/button";
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 export default function StockAnalyticsChart({
-  // data
   data,
   loading,
 
-  // filters
   search,
   setSearch,
 
@@ -37,23 +35,17 @@ export default function StockAnalyticsChart({
   setCategory,
   setSubcategory,
 
-  // limit
   limit,
   handleLimitChange,
 
-  // actions
   applyFilters,
   clearFilters,
 
-  // pagination
   page,
   totalPages,
   nextPage,
   prevPage,
 }) {
-  // =========================
-  // CHART DATA
-  // =========================
   const chartData = {
     labels: data.map((p) =>
       p.title?.length > 10 ? p.title.slice(0, 10) + "..." : p.title,
@@ -74,9 +66,6 @@ export default function StockAnalyticsChart({
     ],
   };
 
-  // =========================
-  // CHART OPTIONS
-  // =========================
   const options = {
     responsive: true,
     maintainAspectRatio: false,
@@ -126,7 +115,6 @@ export default function StockAnalyticsChart({
 
   return (
     <div className="space-y-5">
-      {/* FILTERS */}
       <StockFilters
         search={search}
         setSearch={setSearch}
@@ -145,7 +133,6 @@ export default function StockAnalyticsChart({
         clearFilters={clearFilters}
       />
 
-      {/* PAGINATION */}
       <div className="flex items-center gap-3">
         <Button onClick={prevPage} disabled={page === 1 || loading}>
           Prev
@@ -160,9 +147,7 @@ export default function StockAnalyticsChart({
         </Button>
       </div>
 
-      {/* CHART */}
       <div className="relative h-112 w-full border rounded-xl p-4">
-        {/* EMPTY STATE */}
         {!loading && data.length === 0 ? (
           <div className="h-full flex items-center justify-center">
             <div className="text-center space-y-2">
@@ -179,7 +164,6 @@ export default function StockAnalyticsChart({
           <Bar data={chartData} options={options} />
         )}
 
-        {/* LOADING */}
         {loading && (
           <div className="absolute inset-0 bg-white/50 backdrop-blur-sm flex items-center justify-center rounded-xl z-50">
             <div className="w-7 h-7 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />

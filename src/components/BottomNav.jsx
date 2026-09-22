@@ -139,7 +139,6 @@ export function BottomNav() {
   ];
   return (
     <div className="flex items-center justify-between border-b border-gray-100 px-6 py-2 text-sm text-gray-600">
-      {/* LEFT SIDE */}
       <div className="flex items-center gap-2">
         <Link
           className="flex p-2 items-center gap-4 cursor-pointer hover:bg-gray-100 hover:text-black transition-all"
@@ -187,7 +186,6 @@ export function BottomNav() {
         </Link>
       </div>
 
-      {/* RIGHT SIDE - System menu */}
       <div className="flex items-center gap-2 ">
         {menuItems
           .filter((item) => item.title === "System")

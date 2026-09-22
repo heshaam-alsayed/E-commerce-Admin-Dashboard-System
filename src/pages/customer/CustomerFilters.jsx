@@ -31,7 +31,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 p-4 bg-muted/20 rounded-xl">
-      {/* SEARCH */}
       <div className="space-y-1">
         <Label>Search</Label>
         <Input
@@ -42,7 +41,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         />
       </div>
 
-      {/* STATUS */}
       <div className="space-y-1">
         <Label>Status</Label>
         <Select
@@ -60,7 +58,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         </Select>
       </div>
 
-      {/* MIN SPEND */}
       <div className="space-y-1">
         <Label>Min Spend</Label>
         <Input
@@ -73,7 +70,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         />
       </div>
 
-      {/* MAX SPEND */}
       <div className="space-y-1">
         <Label>Max Spend</Label>
         <Input
@@ -86,7 +82,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         />
       </div>
 
-      {/* MIN ORDERS */}
       <div className="space-y-1">
         <Label>Min Orders</Label>
         <Input
@@ -99,7 +94,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         />
       </div>
 
-      {/* MAX ORDERS */}
       <div className="space-y-1">
         <Label>Max Orders</Label>
         <Input
@@ -112,7 +106,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         />
       </div>
 
-      {/* SORT */}
       <div className="space-y-1">
         <Label>Sort By</Label>
         <Select
@@ -130,7 +123,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         </Select>
       </div>
 
-      {/* ORDER */}
       <div className="space-y-1">
         <Label>Order</Label>
         <Select
@@ -147,7 +139,6 @@ export default function CustomerFilters({ filters, updateFilter }) {
         </Select>
       </div>
 
-      {/* LIMIT */}
       <div className="space-y-1">
         <Label>Show</Label>
         <Select

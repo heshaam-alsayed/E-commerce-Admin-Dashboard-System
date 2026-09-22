@@ -20,7 +20,6 @@ const getIcon = (step) => {
 };
 
 export default function OrderFlow({ order }) {
-  // ================= NORMALIZE STATUS =================
   const currentRaw = order?.orderStatus?.toLowerCase();
 
   const normalizedCurrent =
@@ -28,21 +27,18 @@ export default function OrderFlow({ order }) {
 
   const currentIndex = getStepIndex(normalizedCurrent);
 
-  // ================= PROGRESS =================
   const progress =
     normalizedCurrent === "cancelled"
       ? 100
       : currentIndex === 0
-        ? 20 // 🔥 FIX: pending visible progress
+        ? 20 // FIX: pending visible progress
         : (currentIndex / (ORDER_FLOW.length - 1)) * 100;
 
-  // ================= NEXT STEP =================
   const nextStep =
     currentIndex >= ORDER_FLOW.length - 1 ? null : ORDER_FLOW[currentIndex + 1];
 
   return (
     <div className="space-y-3">
-      {/* ================= PROGRESS ================= */}
       <div>
         <div className="flex justify-between text-sm mb-2 text-gray-600">
           <span className="font-medium">Order Progress</span>
@@ -57,7 +53,6 @@ export default function OrderFlow({ order }) {
         </div>
       </div>
 
-      {/* ================= STEPPER ================= */}
       <div className="flex justify-between items-center text-xs">
         {ORDER_FLOW.map((step, index) => {
           const Icon = getIcon(step);
@@ -93,7 +88,6 @@ export default function OrderFlow({ order }) {
         })}
       </div>
 
-      {/* ================= CURRENT / NEXT ================= */}
       <div className="text-sm space-y-1 border-t pt-4 text-gray-600">
         <p>
           <span className="font-medium text-gray-700">Current:</span>{" "}
@@ -106,7 +100,6 @@ export default function OrderFlow({ order }) {
         </p>
       </div>
 
-      {/* ================= TRACKING HISTORY ================= */}
       <div className="border-t pt-4 space-y-4">
         <h4 className="text-sm font-medium text-gray-700">Tracking History</h4>
 
@@ -114,7 +107,6 @@ export default function OrderFlow({ order }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {order.tracking.map((t, i) => (
               <div key={i} className="flex gap-3">
-                {/* LINE + DOT */}
                 <div className="relative flex flex-col items-center">
                   <div className="w-2 h-2 rounded-full bg-gray-400" />
 
@@ -123,7 +115,6 @@ export default function OrderFlow({ order }) {
                   )}
                 </div>
 
-                {/* CONTENT */}
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-700 capitalize">
                     {t.status}

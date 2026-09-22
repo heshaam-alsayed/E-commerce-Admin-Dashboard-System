@@ -27,7 +27,7 @@ export function CurrentPath() {
   const finalCrumbs = [
     { name: "Dashboard", path: "/admin" },
     ...pathParts
-      .filter((part) => !isId(part)) // 🚀 remove IDs completely
+      .filter((part) => !isId(part)) // remove IDs completely
       .map((part, idx, arr) => {
         const path = "/admin/" + arr.slice(0, idx + 1).join("/");
 

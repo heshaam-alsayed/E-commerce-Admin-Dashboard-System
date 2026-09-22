@@ -1,6 +1,4 @@
-// categoryApi.js
 import { api } from "./index";
-// categoryApi.js - Fixed getAllCategories
 export const getAllCategories = async ({
   page,
   limit,
@@ -14,7 +12,6 @@ export const getAllCategories = async ({
     if (page) params.page = page;
     if (limit) params.limit = limit;
 
-    // ✅ FIXED
     if (collectionId) params.collection = collectionId;
 
     if (keyword) params.keyword = keyword;
@@ -27,7 +24,6 @@ export const getAllCategories = async ({
     throw error;
   }
 };
-// ================= GET SINGLE CATEGORY =================
 export const getCategory = async (id) => {
   try {
     const res = await api.get(`/categories/${id}`);
@@ -38,12 +34,11 @@ export const getCategory = async (id) => {
   }
 };
 
-// ================= CREATE CATEGORY =================
 export const createCategory = async (data) => {
   try {
-    console.log("📤 Creating category:", data); // DEBUG
+    console.log("📤 Creating category:", data);
     const res = await api.post("/categories", data);
-    console.log("✅ Create category success:", res.data); // DEBUG
+    console.log("✅ Create category success:", res.data);
     return res?.data?.category || res?.data?.data?.category || null;
   } catch (error) {
     console.error("❌ Create category error:", error.response?.data || error);
@@ -51,12 +46,11 @@ export const createCategory = async (data) => {
   }
 };
 
-// ================= UPDATE CATEGORY =================
 export const updateCategory = async (id, data) => {
   try {
-    console.log("📤 Updating category:", id, data); // DEBUG
+    console.log("📤 Updating category:", id, data);
     const res = await api.patch(`/categories/${id}`, data);
-    console.log("✅ Update category success:", res.data); // DEBUG
+    console.log("✅ Update category success:", res.data);
     return res?.data?.category || res?.data?.data?.category || null;
   } catch (error) {
     console.error("❌ Update category error:", error.response?.data || error);
@@ -64,12 +58,11 @@ export const updateCategory = async (id, data) => {
   }
 };
 
-// ================= DELETE CATEGORY =================
 export const deleteCategory = async (id) => {
   try { 
-    console.log("📤 Deleting category:", id); // DEBUG
+    console.log("📤 Deleting category:", id);
     await api.delete(`/categories/${id}`);
-    console.log("✅ Delete category success:", id); // DEBUG
+    console.log("✅ Delete category success:", id);
     return id;
   } catch (error) {
     console.error("❌ Delete category error:", error.response?.data || error);

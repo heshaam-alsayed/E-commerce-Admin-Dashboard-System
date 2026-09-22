@@ -6,7 +6,6 @@ export default function ProductOverview({ product }) {
     product?.variants?.[0]?.images?.[0],
   );
 
-  // DISCOUNT LOGIC
   const discount = useMemo(() => resolveDiscount(product), [product]);
 
   const finalPrice = useMemo(
@@ -30,11 +29,8 @@ export default function ProductOverview({ product }) {
 
   return (
     <div className="bg-white border rounded-xl p-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-      {/* IMAGE SECTION */}
       <div>
-        {/* MAIN IMAGE */}
         <div className="relative bg-gray-50 rounded-xl overflow-hidden">
-          {/* DISCOUNT BADGE */}
           {discountPercent > 0 && (
             <div className="absolute top-0 right-0 bg-red-700 text-white text-xs px-3 py-1 rounded-bl-2xl shadow-md">
               -{discountPercent}%
@@ -47,7 +43,6 @@ export default function ProductOverview({ product }) {
           />
         </div>
 
-        {/* VARIANT THUMBNAILS */}
         <div className="flex gap-2 mt-3 overflow-x-auto">
           {product.variants?.map((v, i) => (
             <img
@@ -61,13 +56,11 @@ export default function ProductOverview({ product }) {
         </div>
       </div>
 
-      {/* INFO SECTION */}
       <div>
         <h2 className="text-xl capitalize font-bold">{product.title}</h2>
 
         <p className="text-gray-500 capitalize mt-2">{product.description}</p>
 
-        {/* PRICE */}
         <div className="mt-3">
           <p className="text-sm text-gray-500">Current Price:</p>
 
@@ -82,7 +75,6 @@ export default function ProductOverview({ product }) {
           </div>
         </div>
 
-        {/* VARIANTS DETAILS */}
         <div className="mt-5 space-y-3">
           <h4 className="text-sm font-semibold">Available Variants</h4>
 

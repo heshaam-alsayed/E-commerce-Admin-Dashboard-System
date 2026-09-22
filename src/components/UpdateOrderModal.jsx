@@ -38,7 +38,6 @@ export default function UpdateOrderModal({
   const [paymentStatus, setPaymentStatus] = useState("");
   const [note, setNote] = useState("");
 
-  // ================= FLOW =================
   const ORDER_FLOW = {
     pending: ["processing", "cancelled"],
     processing: ["shipped", "cancelled"],
@@ -47,7 +46,6 @@ export default function UpdateOrderModal({
     cancelled: [],
   };
 
-  // ================= INIT =================
   useEffect(() => {
     if (!order) return;
 
@@ -56,18 +54,15 @@ export default function UpdateOrderModal({
     setNote("");
   }, [order]);
 
-  // ================= AUTO PAYMENT STATUS =================
   useEffect(() => {
     if (!order) return;
 
     const paymentMethod = order.paymentMethod;
 
-    // ================= CASH =================
     if (paymentMethod === "cash" && orderStatus === "delivered") {
       setPaymentStatus("paid");
     }
 
-    // ================= PAYPAL =================
     if (
       paymentMethod === "paypal" &&
       ["processing", "shipped", "delivered"].includes(orderStatus)
@@ -82,13 +77,11 @@ export default function UpdateOrderModal({
   const currentPaymentStatus = order.paymentStatus;
   const paymentMethod = order.paymentMethod;
 
-  // ================= OPTIONS =================
   const orderStatusOptions = ORDER_FLOW[currentOrderStatus] || [];
 
   const getPaymentOptions = (status) => {
     const currentStatus = status || currentOrderStatus;
 
-    // ================= PAYPAL =================
     if (paymentMethod === "paypal") {
       if (["processing", "shipped", "delivered"].includes(currentStatus)) {
         return ["paid"];
@@ -99,7 +92,6 @@ export default function UpdateOrderModal({
       }
     }
 
-    // ================= CASH =================
     if (paymentMethod === "cash") {
       if (currentStatus === "delivered") {
         return ["paid"];
@@ -115,13 +107,11 @@ export default function UpdateOrderModal({
     return [currentPaymentStatus];
   };
 
-  // ================= IMPORTANT FIX =================
   const paymentStatusOptions = getPaymentOptions(orderStatus);
 
   const isFinalState =
     currentOrderStatus === "delivered" || currentOrderStatus === "cancelled";
 
-  // ================= SUBMIT =================
   const handleSubmit = async () => {
     await onUpdate(order._id, {
       orderStatus,
@@ -144,7 +134,6 @@ export default function UpdateOrderModal({
           <DialogTitle>Order Management</DialogTitle>
         </DialogHeader>
 
-        {/* TABS */}
         <div className="flex gap-4 border-b pb-2 text-sm">
           <button
             onClick={() => setTab("edit")}
@@ -166,7 +155,6 @@ export default function UpdateOrderModal({
         </div>
 
         <AnimatePresence mode="wait">
-          {/* ================= EDIT ================= */}
           {tab === "edit" && (
             <_motion.div
               key="edit"
@@ -175,7 +163,6 @@ export default function UpdateOrderModal({
               exit={{ opacity: 0, x: 10 }}
               className="space-y-5"
             >
-              {/* ORDER STATUS */}
               <div className="space-y-2">
                 <label className="text-sm font-medium">Order Status</label>
 
@@ -191,7 +178,6 @@ export default function UpdateOrderModal({
                   </SelectTrigger>
 
                   <SelectContent>
-                    {/* CURRENT */}
                     <SelectItem
                       value={currentOrderStatus}
                       className="font-semibold text-black"
@@ -199,10 +185,8 @@ export default function UpdateOrderModal({
                       Current: {currentOrderStatus}
                     </SelectItem>
 
-                    {/* DIVIDER */}
                     <div className="h-px bg-gray-100 my-1" />
 
-                    {/* OPTIONS */}
                     {orderStatusOptions
                       .filter((status) => status !== currentOrderStatus)
                       .map((status) => (
@@ -214,7 +198,6 @@ export default function UpdateOrderModal({
                 </Select>
               </div>
 
-              {/* PAYMENT STATUS */}
               <div className="space-y-2">
                 <label className="text-sm font-medium">Payment Status</label>
 
@@ -230,7 +213,6 @@ export default function UpdateOrderModal({
                   </SelectTrigger>
 
                   <SelectContent>
-                    {/* CURRENT */}
                     <SelectItem
                       value={currentPaymentStatus}
                       className="font-semibold"
@@ -240,7 +222,6 @@ export default function UpdateOrderModal({
 
                     <div className="h-px bg-gray-100 my-1" />
 
-                    {/* OPTIONS */}
                     {paymentStatusOptions
                       .filter((status) => status !== currentPaymentStatus)
                       .map((status) => (
@@ -252,7 +233,6 @@ export default function UpdateOrderModal({
                 </Select>
               </div>
 
-              {/* NOTE */}
               {!isFinalState && (
                 <div className="space-y-2">
                   <Label>Tracking Note</Label>
@@ -268,7 +248,6 @@ export default function UpdateOrderModal({
                 </div>
               )}
 
-              {/* BUTTON */}
               <div className="flex justify-end">
                 <Button onClick={handleSubmit} disabled={loading}>
                   {loading ? "Updating..." : "Update Order"}
@@ -277,7 +256,6 @@ export default function UpdateOrderModal({
             </_motion.div>
           )}
 
-          {/* ================= TRACKING ================= */}
           {tab === "tracking" && (
             <_motion.div
               key="tracking"

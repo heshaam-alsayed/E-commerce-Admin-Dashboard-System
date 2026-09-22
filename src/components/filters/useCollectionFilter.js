@@ -14,7 +14,7 @@ export function useCollectionFilter() {
       params.delete("collection");
     }
 
-    // ✅ مهم: reset dependent filters
+    // important: reset dependent filters
     params.delete("category");
     params.delete("subcategory");
 

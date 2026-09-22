@@ -34,9 +34,6 @@ export default function GeneralSettings() {
     updateStatusGlobal,
   } = useSettings();
 
-  // =========================
-  // LOAD ONCE (FIX LOOP)
-  // =========================
   useEffect(() => {
     if (fetchedOnce.current) return;
     fetchedOnce.current = true;
@@ -68,9 +65,6 @@ export default function GeneralSettings() {
     loadSetting();
   }, []);
 
-  // =========================
-  // CREATE
-  // =========================
   const handleCreateValue = async (data) => {
     try {
       setDialogLoading(true);
@@ -93,9 +87,6 @@ export default function GeneralSettings() {
     }
   };
 
-  // =========================
-  // UPDATE VALUE
-  // =========================
   const handleUpdateValue = async (data) => {
     try {
       setDialogLoading(true);
@@ -132,9 +123,6 @@ export default function GeneralSettings() {
     }
   };
 
-  // =========================
-  // DELETE (NO REFETCH LOOP FIX)
-  // =========================
   const handleDeleteConfirm = async () => {
     if (!deletingSetting) return;
 
@@ -158,7 +146,7 @@ export default function GeneralSettings() {
         type: "success",
       });
 
-      // اقفل بعد النجاح
+      // close after success
       setDeleteDialogOpen(false);
       setDeletingSetting(null);
     } catch (err) {
@@ -173,9 +161,6 @@ export default function GeneralSettings() {
     }
   };
 
-  // =========================
-  // UPDATE GLOBAL SETTINGS
-  // =========================
   const handleUpdateSetting = async (data) => {
     try {
 
@@ -203,9 +188,6 @@ export default function GeneralSettings() {
     }
   };
 
-  // =========================
-  // SAVE
-  // =========================
   const handleSave = async (data) => {
     if (editingSetting) {
       await handleUpdateValue(data);
@@ -217,9 +199,6 @@ export default function GeneralSettings() {
     setEditingSetting(null);
   };
 
-  // =========================
-  // TOGGLE GLOBAL
-  // =========================
   const handleToggleGlobal = async (checked) => {
     try {
       const res = await updateStatusGlobal(settings._id, checked);
@@ -250,16 +229,10 @@ export default function GeneralSettings() {
     setDeleteDialogOpen(true);
   };
 
-  // =========================
-  // LOADING (FIXED)
-  // =========================
   if (loading) {
     return <SettingSkeleton />;
   }
 
-  // =========================
-  // EMPTY STATE (PAGE LEVEL ONLY FOR ROOT DATA)
-  // =========================
   if (!settings) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground">
@@ -271,9 +244,6 @@ export default function GeneralSettings() {
     );
   }
 
-  // =========================
-  // DATA STATE
-  // =========================
   return (
     <div>
       <SettingsHeader
@@ -310,7 +280,7 @@ export default function GeneralSettings() {
         onOpenChange={setDialogOpen}
         setting={editingSetting}
         onConfirm={handleSave}
-        loading={dialogLoading} // 🔥 IMPORTANT
+        loading={dialogLoading} // IMPORTANT
       />
 
       <DeleteModal

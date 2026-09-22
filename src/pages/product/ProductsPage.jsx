@@ -13,7 +13,6 @@ export default function ProductsPage() {
 
   return (
     <div className="space-y-6">
-      {/* HEADER */}
       <_motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -32,7 +31,6 @@ export default function ProductsPage() {
         />
       </_motion.div>
 
-      {/* DATA TABLE */}
       <div className="py-2 ">
         <DataTable  />
         <DeleteModal

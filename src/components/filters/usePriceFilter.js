@@ -6,7 +6,7 @@ export function usePriceFilter() {
   const rawMin = searchParams.get("minPrice");
   const rawMax = searchParams.get("maxPrice");
 
-  // ✅ مهم: null = مفيش فلتر
+  // important: null = no filter
   const minPrice = rawMin !== null ? Number(rawMin) : null;
   const maxPrice = rawMax !== null ? Number(rawMax) : null;
 

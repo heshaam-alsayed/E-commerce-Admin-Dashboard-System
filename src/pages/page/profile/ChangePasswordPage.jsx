@@ -14,7 +14,7 @@ export default function ChangePasswordPage() {
     watch,
     formState: { errors },
   } = useForm({
-    mode: "onChange", // 🔥 مهم علشان validation يشتغل live
+    mode: "onChange", // so validation runs live
   });
 
   const [loading, setLoading] = useState(false);
@@ -77,7 +77,6 @@ export default function ChangePasswordPage() {
         <h1 className="text-lg font-semibold">Change Password</h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-          {/* Current Password */}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">
               Current Password
@@ -112,7 +111,6 @@ export default function ChangePasswordPage() {
             )}
           </div>
 
-          {/* New Password */}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">
               New Password
@@ -155,7 +153,6 @@ export default function ChangePasswordPage() {
             )}
           </div>
 
-          {/* Confirm Password */}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">
               Confirm New Password
@@ -192,7 +189,6 @@ export default function ChangePasswordPage() {
             )}
           </div>
 
-          {/* Submit */}
           <div className="flex justify-end">
             <button
               disabled={

@@ -34,7 +34,6 @@ export default function StockFilters({
 }) {
   return (
     <div className="flex flex-wrap gap-3 items-end">
-      {/* SEARCH */}
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
@@ -42,7 +41,6 @@ export default function StockFilters({
         placeholder="Search..."
       />
 
-      {/* COLLECTION */}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-gray-500">Collection</span>
 
@@ -63,7 +61,6 @@ export default function StockFilters({
         </Select>
       </div>
 
-      {/* CATEGORY */}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-gray-500">Category</span>
 
@@ -88,7 +85,6 @@ export default function StockFilters({
         </Select>
       </div>
 
-      {/* SUBCATEGORY */}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-gray-500">Subcategory</span>
 
@@ -113,7 +109,6 @@ export default function StockFilters({
         </Select>
       </div>
 
-      {/* LIMIT */}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-gray-500">Show</span>
 
@@ -132,7 +127,6 @@ export default function StockFilters({
         </Select>
       </div>
 
-      {/* APPLY */}
       <Button
         onClick={applyFilters}
         className="bg-gray-900 hover:cursor-pointer text-white"
@@ -140,7 +134,6 @@ export default function StockFilters({
         Apply
       </Button>
 
-      {/* CLEAR */}
       <Button
         onClick={clearFilters}
         variant="outline"

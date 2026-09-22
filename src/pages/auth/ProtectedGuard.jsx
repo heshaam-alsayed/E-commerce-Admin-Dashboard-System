@@ -7,12 +7,11 @@ export default function ProtectedGuard({ role }) {
 
   if (user === undefined) return <AuthLoader />;
 
-  // ❌ not logged in
   if (!user) {
     return <Navigate to="/auth" replace />;
   }
 
-  // 🔐 role check (optional)
+  // role check (optional)
   if (role && user.role !== role) {
     return <Navigate to="/unauthorized" replace />;
   }

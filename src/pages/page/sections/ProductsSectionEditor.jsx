@@ -26,13 +26,11 @@ export default function ProductsSectionEditor({ section, updateSection }) {
 
   const [openModal, setOpenModal] = useState(false);
 
-  // ================= HOOKS INSIDE COMPONENT =================
   const { collections, fetchCollections } = useCollections();
   const { categories, fetchCategories } = useCategories();
   const { subcategories, fetchSubcategories } = useSubCategories();
   const { products, fetchProducts } = useProducts();
 
-  // ================= UPDATE =================
   const set = (key, value) => {
     updateSection(section.id, {
       ...props,
@@ -67,7 +65,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
   }, []);
 
   const handleChange = async (key, value) => {
-    // ================= COLLECTION =================
     if (key === "collection") {
       const selectedCollection = collections.find((c) => c._id === value);
 
@@ -107,7 +104,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
       return;
     }
 
-    // ================= CATEGORY =================
     if (key === "category") {
       const selectedCategory = categories.find((c) => c._id === value);
 
@@ -133,14 +129,14 @@ export default function ProductsSectionEditor({ section, updateSection }) {
 
       updateSection(section.id, updatedProps);
 
-      // 🔥 fetch subcategories
+      // fetch subcategories
       await fetchSubcategories({
         collectionId: props.collection?._id,
         categoryId: selectedCategory._id,
         limit: 100,
       });
 
-      // 🔥 fetch products by category
+      // fetch products by category
       await fetchProducts({
         collection: props.collection?._id,
         category: selectedCategory._id,
@@ -150,9 +146,7 @@ export default function ProductsSectionEditor({ section, updateSection }) {
       return;
     }
 
-    // ================= SUB CATEGORY =================
     if (key === "subCategory") {
-      // ================= ALL =================
       if (value === "all") {
         updateSection(section.id, {
           ...props,
@@ -166,7 +160,7 @@ export default function ProductsSectionEditor({ section, updateSection }) {
           products: [],
         });
 
-        // 🔥 fetch products without subcategory filter
+        // fetch products without subcategory filter
         await fetchProducts({
           collection: props.collection?._id,
           category: props.category?._id,
@@ -176,7 +170,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
         return;
       }
 
-      // ================= NORMAL SUBCATEGORY =================
       const selectedSub = subcategories.find((s) => s._id === value);
 
       if (!selectedSub) return;
@@ -193,7 +186,7 @@ export default function ProductsSectionEditor({ section, updateSection }) {
         products: [],
       });
 
-      // 🔥 fetch products with subcategory filter
+      // fetch products with subcategory filter
       await fetchProducts({
         collection: props.collection?._id,
         category: props.category?._id,
@@ -203,7 +196,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
 
       return;
     }
-    // ================= OTHER INPUTS =================
     updateSection(section.id, {
       ...props,
       [key]: value,
@@ -217,9 +209,7 @@ export default function ProductsSectionEditor({ section, updateSection }) {
 
   return (
     <div className="p-4 space-y-6 bg-gray-50/50 rounded-xl border">
-      {/* ================= GRID ================= */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {/* TYPE */}
         <div className="space-y-2">
           <label className="text-sm font-semibold">Products Type</label>
           <Input
@@ -253,7 +243,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
           </Select>
         </div>
 
-        {/* CATEGORY */}
         <div className="space-y-2">
           <label className="text-sm font-semibold">Category</label>
 
@@ -279,7 +268,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
           </Select>
         </div>
 
-        {/* SUB CATEGORY */}
         <div className="space-y-2">
           <label className="text-sm font-semibold">Sub Category</label>
 
@@ -308,7 +296,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
         </div>
       </div>
 
-      {/* ================= PRODUCTS ================= */}
       <div>
         <button
           onClick={() => setOpenModal(true)}
@@ -342,7 +329,6 @@ export default function ProductsSectionEditor({ section, updateSection }) {
         </div>
       </div>
 
-      {/* MODAL */}
       <ProductPickerModal
         open={openModal}
         onClose={() => setOpenModal(false)}

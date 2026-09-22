@@ -29,7 +29,6 @@ export default function CategoryOrganization({
     <div className="mt-4">
       <p className="text-[14px] font-medium mb-2">Category:</p>
 
-      {/* Category Trigger */}
       <button
         className="cursor-pointer w-full flex justify-between items-center border border-gray-200 px-3 py-2 rounded-sm hover:bg-gray-100 transition-colors"
         onClick={() => handleClick()}

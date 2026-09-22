@@ -20,19 +20,16 @@ import OrdersContext from "./OrdersContext";
 import { showToast } from "@/lib/utils";
 
 export const OrdersProvider = ({ children }) => {
-  // ================= DATA =================
   const [stats, setStats] = useState(null);
   const [orders, setOrders] = useState([]);
   const [currentOrder, setCurrentOrder] = useState(null);
 
   const [pagination, setPagination] = useState(null);
 
-  // ================= LOADING STATES =================
   const [statsLoading, setStatsLoading] = useState(false);
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
 
-  // ================= STATS =================
   const fetchStats = async () => {
     try {
       setStatsLoading(true);
@@ -49,7 +46,6 @@ export const OrdersProvider = ({ children }) => {
     }
   };
 
-  // ================= ALL ORDERS =================
   const fetchOrders = async (query = {}) => {
     try {
       setOrdersLoading(true);
@@ -68,7 +64,6 @@ export const OrdersProvider = ({ children }) => {
     }
   };
 
-  // ================= ORDERS BY USER =================
   const fetchOrdersByUser = async (userId) => {
     try {
       setOrdersLoading(true);
@@ -91,7 +86,7 @@ export const OrdersProvider = ({ children }) => {
       setOrdersLoading(true);
       const data = await getOrder(id);
 
-      setCurrentOrder(data.order); // حسب الـ API عندك
+      setCurrentOrder(data.order); // depends on your API
     } catch (err) {
       showToast({
         message: err?.response?.data?.message || "Failed to fetch order details",
@@ -118,7 +113,6 @@ export const OrdersProvider = ({ children }) => {
     }
   };
 
-  // ================= DELETE ORDER (optional future) =================
   const handleDeleteOrder = (orderId) => {
     setOrders((prev) => prev.filter((o) => o._id !== orderId));
   };
@@ -131,7 +125,7 @@ export const OrdersProvider = ({ children }) => {
     try {
       setActionLoading(true);
 
-      // ✅ optimistic update (خفيف جدًا)
+      // optimistic update (very lightweight)
       setOrders((prev) =>
         prev.map((o) =>
           o._id === orderId
@@ -146,10 +140,10 @@ export const OrdersProvider = ({ children }) => {
         ),
       );
 
-      // ✅ API (الباك هو اللي يتحكم)
+      // API (the backend is in control)
       const res = await updateOrder(orderId, updates);
 
-      // ✅ sync مع الباك (الأهم)
+      // sync with the backend (most important)
       const updated = res.data?.updatedOrder;
 
       if (updated) {
@@ -176,7 +170,7 @@ export const OrdersProvider = ({ children }) => {
     try {
       setActionLoading(true);
 
-      // ✅ optimistic
+      // optimistic
       setOrders((prev) =>
         prev.map((o) =>
           o._id === orderId ? { ...o, orderStatus: "cancelled" } : o,
@@ -187,7 +181,7 @@ export const OrdersProvider = ({ children }) => {
 
       toast.success("Order cancelled");
     } catch (err) {
-      // ❌ rollback
+      // rollback
       setOrders(prevOrders);
       showToast({
         message: err?.response?.data?.message || "Failed to cancel order",
@@ -197,8 +191,6 @@ export const OrdersProvider = ({ children }) => {
       setActionLoading(false);
     }
   };
-
-  // ================= HELPERS (SMART UI CONTROL) =================
 
   const isOrderPaid = (order) => order?.paymentStatus === "paid";
 
@@ -228,8 +220,6 @@ export const OrdersProvider = ({ children }) => {
 
     return { label: "Unknown", variant: "secondary" };
   };
-
-  // ================= SMART RULES ENGINE =================
 
   const getAllowedOrderStatus = (order) => {
     if (!order) return [];
@@ -269,7 +259,6 @@ export const OrdersProvider = ({ children }) => {
     return true;
   };
 
-  // Analytics
   const fetchStatusTotalSales = async (query = {}) => {
     const data = await getStatusTotalSales(query);
     return data;
@@ -291,18 +280,15 @@ export const OrdersProvider = ({ children }) => {
   return (
     <OrdersContext.Provider
       value={{
-        // data
         stats,
         orders,
         pagination,
 
-        // loading
         statsLoading,
         ordersLoading,
         actionLoading,
         currentOrder,
 
-        // actions
         fetchStats,
         fetchOrders,
         fetchOrdersByUser,
@@ -312,7 +298,6 @@ export const OrdersProvider = ({ children }) => {
         fetchOrderById,
         fetchOrderByNumber,
 
-        // helper
         isOrderPaid,
         getPaymentState,
         getOrderState,
@@ -320,7 +305,6 @@ export const OrdersProvider = ({ children }) => {
         getAllowedPaymentStatus,
         canUpdateOrder,
 
-        // analytics
         fetchStatusTotalSales,
         fetchTotalSalesDaily,
         fetchTotalSalesMonthly,

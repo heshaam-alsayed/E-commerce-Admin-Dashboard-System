@@ -55,7 +55,7 @@ export default function OrderInvoicePage() {
     window.print();
     document.body.innerHTML = originalContents;
 
-    window.location.reload(); // مهم عشان يرجع الصفحة زي ما كانت
+    window.location.reload(); // important to restore the page to its previous state
   };
   if (!order) return <OrderInvoiceSkeleton />;
 

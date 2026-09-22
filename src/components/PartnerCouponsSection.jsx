@@ -9,7 +9,6 @@ export default function PartnerCouponsSection({ coupons = [], onCreate }) {
 
   return (
     <div>
-      {/* HEADER */}
       <div className="flex justify-between items-center mb-4">
         <div>
           <h2 className="text-xl font-semibold">Partner Coupons</h2>
@@ -28,7 +27,6 @@ export default function PartnerCouponsSection({ coupons = [], onCreate }) {
         )}
       </div>
 
-      {/* ================= EMPTY STATE ================= */}
       {!hasCoupons ? (
         <div className="bg-white border rounded-2xl p-10 text-center flex flex-col items-center gap-4">
           <p className="text-gray-500 text-sm">
@@ -43,7 +41,6 @@ export default function PartnerCouponsSection({ coupons = [], onCreate }) {
           </button>
         </div>
       ) : (
-        /* ================= LIST ================= */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {coupons.map((coupon) => (
             <PartnerCouponCard

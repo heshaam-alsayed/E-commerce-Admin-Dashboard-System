@@ -33,17 +33,14 @@ export default function NotificationsPagination({
 
   return (
     <div className="flex items-center gap-3">
-      {/* PREV */}
       <Button disabled={isFirstPage} onClick={goPrev}>
         Prev
       </Button>
 
-      {/* INFO */}
       <span className="text-sm text-gray-500">
         Page {currentPage} of {totalPages}
       </span>
 
-      {/* NEXT */}
       <Button disabled={isLastPage} onClick={goNext}>
         Next
       </Button>

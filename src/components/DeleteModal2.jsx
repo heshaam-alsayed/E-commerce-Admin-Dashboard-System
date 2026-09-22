@@ -57,7 +57,6 @@ export const DeleteModal2 = ({
     <AnimatePresence mode="wait">
       {isOpen && (
         <>
-          {/* Backdrop */}
           <_motion.div
             variants={backdropVariants}
             initial="hidden"
@@ -67,7 +66,6 @@ export const DeleteModal2 = ({
             onClick={onClose}
           />
 
-          {/* Modal wrapper */}
           <_motion.div
             variants={modalVariants}
             initial="hidden"
@@ -78,10 +76,8 @@ export const DeleteModal2 = ({
           >
             <_motion.div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl max-w-md w-full border border-gray-200 dark:border-gray-700 overflow-hidden">
 
-              {/* HEADER */}
               <div className="relative p-6 bg-red-100 dark:bg-red-900/20 border-b border-red-200 dark:border-red-800">
 
-                {/* Close button */}
                 <button
                   onClick={onClose}
                   className="absolute top-3 right-3 text-gray-600 hover:text-black dark:hover:text-white"
@@ -102,7 +98,6 @@ export const DeleteModal2 = ({
                 </button>
 
                 <div className="flex items-center gap-3">
-                  {/* Danger Icon */}
                   <div className="w-13 h-13 p-4 flex items-center justify-center bg-red-200 dark:bg-red-800 rounded-full">
                     <svg
                       className="w-10 h-10 text-red-600 dark:text-red-300"
@@ -135,7 +130,6 @@ export const DeleteModal2 = ({
                 </div>
               </div>
 
-              {/* INPUT */}
               <div className="p-6">
                 <label className="block text-sm text-gray-600 dark:text-gray-300 mb-3">
                   Type{" "}
@@ -157,7 +151,6 @@ export const DeleteModal2 = ({
                 />
               </div>
 
-              {/* FOOTER */}
               <div className="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={onClose}

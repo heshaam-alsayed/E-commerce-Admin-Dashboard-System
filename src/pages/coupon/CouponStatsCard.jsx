@@ -68,7 +68,6 @@ export default function CouponStatsCard({ stats }) {
           key={c.title}
           className="p-5 bg-white border rounded-xl shadow-sm hover:shadow-md transition"
         >
-          {/* HEADER */}
           <div className="flex justify-between items-center">
             <p className="text-sm text-gray-500">{c.title}</p>
 
@@ -77,10 +76,8 @@ export default function CouponStatsCard({ stats }) {
             </div>
           </div>
 
-          {/* VALUE */}
           <h2 className={`text-2xl font-bold mt-3 text-gray-700`}>{c.value}</h2>
 
-          {/* DESC */}
           <p className="text-xs text-gray-400 mt-1">{c.desc}</p>
         </div>
       ))}

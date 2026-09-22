@@ -19,7 +19,6 @@ const FilterItem = ({ label, children }) => (
 export default function CouponFilters({ filters, updateFilter }) {
   return (
     <div className="flex gap-4 flex-wrap items-end">
-      {/* SEARCH */}
       <FilterItem label="Search">
         <Input
           placeholder="Search coupon code..."
@@ -29,7 +28,6 @@ export default function CouponFilters({ filters, updateFilter }) {
         />
       </FilterItem>
 
-      {/* TYPE */}
       <FilterItem label="Type">
         <Select
           value={filters.type || "all"}
@@ -47,7 +45,6 @@ export default function CouponFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* STATUS */}
       <FilterItem label="Status">
         <Select
           value={filters.active || "all"}
@@ -65,7 +62,6 @@ export default function CouponFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* LIMIT */}
       <FilterItem label="Per Page">
         <Select
           value={filters.limit?.toString() || "10"}
@@ -86,7 +82,6 @@ export default function CouponFilters({ filters, updateFilter }) {
         </Select>
       </FilterItem>
 
-      {/* SORT */}
       <FilterItem label="Sort By">
         <Select
           value={filters.sort || "-createdAt"}

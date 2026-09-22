@@ -74,7 +74,6 @@ export default function DataTable() {
   const [isLoadingDelete, setIsLoadingDelete] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
 
-  // filters
   const [search, setSearch] = useState("");
   const debouncedSearch = useLateSearch(search, 500);
 
@@ -101,9 +100,6 @@ export default function DataTable() {
   const { subcategories, fetchSubcategories } = useSubCategories();
   const { sort, setSort, getSortType } = useSort();
 
-  // =========================
-  // 🔥 CENTRAL QUERY BUILDER
-  // =========================
   const buildQuery = (extra = {}) => {
     return cleanFilters({
       page,
@@ -124,18 +120,12 @@ export default function DataTable() {
     });
   };
 
-  // =========================
-  // SELECT HANDLER
-  // =========================
   const handleSelect = (id) => {
     setSelected((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   };
 
-  // =========================
-  // PAGINATION FIXED
-  // =========================
   const handlePageChange = (pageNumber) => {
     setPage(pageNumber);
 
@@ -146,9 +136,6 @@ export default function DataTable() {
     );
   };
 
-  // =========================
-  // COLLECTION / CATEGORY
-  // =========================
   const handleSelectCollection = (collectionId) => {
     fetchCategories({ collectionId });
   };
@@ -160,18 +147,12 @@ export default function DataTable() {
     });
   };
 
-  // =========================
-  // INIT LOAD (FIXED)
-  // =========================
   useEffect(() => {
     fetchProducts(buildQuery({ page: 1 }));
     fetchCollections();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchCollections, sort, limit]);
 
-  // =========================
-  // SEARCH EFFECT (FIXED)
-  // =========================
   useEffect(() => {
     const runSearch = async () => {
       try {
@@ -198,9 +179,6 @@ export default function DataTable() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
-  // =========================
-  // APPLY FILTERS
-  // =========================
   const handleApplyFilters = async () => {
     try {
       setPage(1);
@@ -218,9 +196,6 @@ export default function DataTable() {
     }
   };
 
-  // =========================
-  // CLEAR FILTERS
-  // =========================
   const handleClearFilters = async () => {
     try {
       setSearchParams(new URLSearchParams());
@@ -247,9 +222,6 @@ export default function DataTable() {
     }
   };
 
-  // =========================
-  // DELETE PRODUCT
-  // =========================
   const handleDeleteProduct = async (id) => {
     try {
       setIsLoadingDelete(true);
@@ -273,9 +245,6 @@ export default function DataTable() {
     }
   };
 
-  // =========================
-  // VIEW PRODUCT
-  // =========================
   const handleViewProduct = async (id) => {
     try {
       const data = await fetchProductById(id);
@@ -291,7 +260,6 @@ export default function DataTable() {
 
   return (
     <div className="bg-white border  p-4 rounded-2xl">
-      {/* Search + Filter button */}
       <_motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -365,14 +333,13 @@ export default function DataTable() {
             onPageChange={(page) => {
               fetchProducts({
                 page,
-                limit, // 🔥 مهم جدًا
+                limit, // very important
               });
             }}
           />
         </div>
       </_motion.div>
 
-      {/* Table */}
       <AnimatePresence>
         <_motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -533,7 +500,6 @@ export default function DataTable() {
         title="Delete Product"
         itemTitle={selectedProduct?.title}
       />
-      {/* Sidebar */}
       <FilterSidebar
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}

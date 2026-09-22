@@ -11,7 +11,6 @@ export default function FilterSidebar({ isOpen, onClose, children }) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <_motion.div
             ref={overlayRef}
             onClick={handleOverlayClick}
@@ -21,7 +20,6 @@ export default function FilterSidebar({ isOpen, onClose, children }) {
             exit={{ opacity: 0 }}
           />
 
-          {/* Sidebar */}
           <_motion.div
             className="fixed top-0 left-0 h-screen w-100 bg-white z-50 shadow-xl flex flex-col"
             initial={{ x: "-100%" }}
@@ -36,7 +34,6 @@ export default function FilterSidebar({ isOpen, onClose, children }) {
               </button>
             </div>
 
-            {/* Scrollable content */}
             <div className="px-4 py-2 overflow-y-auto flex-1">{children}</div>
           </_motion.div>
         </>

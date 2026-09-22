@@ -14,7 +14,6 @@ import UsersTableSkeleton from "@/components/UsersTableSkeleton";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-/* ================= SAFE NUMBER ================= */
 const toNumber = (v, fallback = 1) => {
   const n = Number(v);
   return Number.isNaN(n) ? fallback : n;
@@ -27,7 +26,6 @@ export default function OrdersPage() {
   const lastQueryRef = useRef(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  /* ================= FORCE PAGE EXISTENCE ON FIRST LOAD ================= */
   useEffect(() => {
     const url = new URLSearchParams(searchParams);
 
@@ -37,12 +35,10 @@ export default function OrdersPage() {
     }
   }, []);
 
-  /* ================= STATS ================= */
   useEffect(() => {
     fetchStats();
   }, []);
 
-  /* ================= FILTERS ================= */
   const filters = useMemo(() => {
     return {
       search: searchParams.get("search") || "",
@@ -57,7 +53,6 @@ export default function OrdersPage() {
     };
   }, [searchParams]);
 
-  /* ================= UPDATE FILTERS ================= */
   const updateFilter = (key, value) => {
     const url = new URLSearchParams(searchParams);
 
@@ -70,7 +65,6 @@ export default function OrdersPage() {
     setSearchParams(url, { replace: true });
   };
 
-  /* ================= DEBOUNCE SEARCH ================= */
   const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
 
   useEffect(() => {
@@ -81,7 +75,6 @@ export default function OrdersPage() {
     return () => clearTimeout(t);
   }, [filters.search]);
 
-  /* ================= QUERY ================= */
   const query = useMemo(() => {
     const q = {
       orderStatus: filters.orderStatus,
@@ -100,7 +93,6 @@ export default function OrdersPage() {
     return cleanOrderFilters(q);
   }, [filters, debouncedSearch]);
 
-  /* ================= FETCH ORDERS ================= */
   useEffect(() => {
     const key = JSON.stringify(query);
 
@@ -110,7 +102,6 @@ export default function OrdersPage() {
     fetchOrders(query);
   }, [query]);
 
-  /* ================= RESET ================= */
   const resetFilters = () => {
     const url = new URLSearchParams();
 
@@ -121,7 +112,6 @@ export default function OrdersPage() {
     setSearchParams(url, { replace: true });
   };
 
-  /* ================= LOADING ================= */
   if (ordersLoading && orders.length === 0) {
     return <OrdersPageSkeleton />;
   }
@@ -133,18 +123,15 @@ export default function OrdersPage() {
         title="full control and manage commerce orders customers"
       />
 
-      {/* STATS */}
       <div className="mt-10">
         <OrdersStatsCards stats={stats} />
       </div>
 
       <div className="bg-white p-4 rounded-2xl mt-10 border border-gray-100">
-        {/* FILTERS */}
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center justify-between">
           <OrderFilters filters={filters} updateFilter={updateFilter} />
         </div>
 
-        {/* ACTIONS */}
         <div className="flex items-center gap-4 justify-end mt-4">
           <Button variant="outline" onClick={resetFilters}>
             Reset Filters
@@ -157,7 +144,6 @@ export default function OrdersPage() {
           />
         </div>
 
-        {/* TABLE */}
         <div className="mt-10">
           {ordersLoading && orders.length > 0 && <UsersTableSkeleton />}
 

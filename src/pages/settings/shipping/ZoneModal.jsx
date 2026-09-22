@@ -35,7 +35,6 @@ export function ZoneModal({
   const [isActive, setIsActive] = useState(true);
   const [error, setError] = useState("");
 
-  // ================= RESET SAFE =================
   useEffect(() => {
     if (!open) return;
 

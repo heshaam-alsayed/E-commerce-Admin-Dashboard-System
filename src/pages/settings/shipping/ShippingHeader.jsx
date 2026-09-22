@@ -25,7 +25,6 @@ export function ShippingHeader({
   onToggleAllZones,
   onCreateZone,
 }) {
-  // ================= STATS =================
   const totalZones = zones.length;
   const totalCities = zones.reduce(
     (acc, z) => acc + (z.cities?.length || 0),
@@ -39,9 +38,7 @@ export function ShippingHeader({
   return (
     <Card className="mb-6 border-border">
       <CardHeader className="pb-4">
-        {/* HEADER TOP */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* LEFT */}
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
               <MapPin className="h-5 w-5 text-primary" />
@@ -56,9 +53,7 @@ export function ShippingHeader({
             </div>
           </div>
 
-          {/* RIGHT ACTIONS */}
           <div className="flex items-center gap-3">
-            {/* GLOBAL TOGGLE */}
             <div className="flex items-center gap-2 border rounded-lg px-3 py-1 bg-muted/50">
               <Power className="h-4 w-4 text-muted-foreground" />
 
@@ -68,7 +63,6 @@ export function ShippingHeader({
               />
             </div>
 
-            {/* ACTIONS */}
             <Button onClick={onAddCity} className="gap-2">
               <Plus className="h-4 w-4" />
               Add City
@@ -82,7 +76,6 @@ export function ShippingHeader({
         </div>
       </CardHeader>
 
-      {/* STATS */}
       <CardContent>
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
           <div>

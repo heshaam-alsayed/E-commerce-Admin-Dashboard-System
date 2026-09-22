@@ -69,7 +69,6 @@ export default function NotificationsPage() {
     sort: "-createdAt",
   });
 
-  // 🧹 clean filters
   const cleanFilters = useCallback((filters) => {
     const cleaned = {};
 
@@ -96,7 +95,7 @@ export default function NotificationsPage() {
     return cleaned;
   }, []);
 
-  // 🔄 fetch data when filters change
+  // fetch data when filters change
   useEffect(() => {
     const query = cleanFilters(filters);
     fetchNotifications(query);
@@ -111,7 +110,6 @@ export default function NotificationsPage() {
     filters.sort,
   ]);
 
-  // ✅ Delete handler
   const onClickDelete = (n) => {
     setSelectedDelete(n);
     setOpenDeleteModal(true);
@@ -145,14 +143,12 @@ export default function NotificationsPage() {
       setActionLoading(false);
     }
   };
-  // 🧠 loading full page
   if (loading && notifications.length === 0) {
     return <NotificationsPageSkeleton />;
   }
 
   return (
     <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
-      {/* HEADER */}
       <div className="flex items-start justify-between">
         <div>
           <PageInfo
@@ -174,9 +170,7 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      {/* CARD */}
       <div className="bg-white rounded-xl border shadow-sm p-5 space-y-5">
-        {/* TOP BAR */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-10">
             <h2 className="font-semibold text-lg">All Notifications</h2>
@@ -195,10 +189,8 @@ export default function NotificationsPage() {
           </div>
         </div>
 
-        {/* FILTERS */}
         <NotificationsFilters filters={filters} setFilters={setFilters} />
 
-        {/* LIST */}
         <div className="space-y-3">
           {loading && notifications.length > 0 ? (
             <NotificationsListSkeleton rows={6} />
@@ -214,7 +206,6 @@ export default function NotificationsPage() {
                   className={`flex items-start justify-between gap-4 p-4 rounded-xl border transition-all duration-200 hover:shadow-sm
           ${n.read ? "bg-white border-gray-200" : "bg-green-50 border-green-200 shadow-sm"}`}
                 >
-                  {/* LEFT */}
                   <div className="flex gap-4">
                     <div
                       className={`w-10 h-10 flex items-center justify-center rounded-full flex-shrink-0
@@ -239,7 +230,6 @@ export default function NotificationsPage() {
                     </div>
                   </div>
 
-                  {/* ACTIONS */}
                   <div className="flex items-center  gap-2 flex-shrink-0">
                     {!n.read && (
                       <Button
@@ -274,7 +264,6 @@ export default function NotificationsPage() {
         </div>
       </div>
 
-      {/* MODAL */}
       <NotificationModal
         selected={selected}
         onClose={() => setSelected(null)}

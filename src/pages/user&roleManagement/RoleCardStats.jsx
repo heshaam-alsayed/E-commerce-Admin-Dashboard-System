@@ -8,7 +8,6 @@ export default function RoleCardStats({ title, description, count, Icon }) {
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg">{title}</CardTitle>
 
-        {/* ICON WRAPPER */}
         {Icon && (
           <div className="p-2 rounded-full bg-blue-100">
             <Icon className="w-5 h-5 text-blue-600" />

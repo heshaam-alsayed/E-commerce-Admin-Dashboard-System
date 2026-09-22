@@ -25,10 +25,8 @@ export default function ResetPassword() {
   const [success, setSuccess] = useState(false);
   const [match, setMatch] = useState(false);
 
-  // 🔥 NEW STATE
   const [isExpired, setIsExpired] = useState(false);
 
-  // PASSWORD RULES
   const hasMinLength = password?.length >= 8;
   const hasUpperLower =
     /[a-z]/.test(password || "") && /[A-Z]/.test(password || "");
@@ -37,13 +35,11 @@ export default function ResetPassword() {
 
   const allValid = hasMinLength && hasUpperLower && hasNumberOrSymbol;
 
-  // MATCH CHECK
   useEffect(() => {
     if (!passwordConfirm) return setMatch(false);
     setMatch(password === passwordConfirm);
   }, [password, passwordConfirm]);
 
-  // SUBMIT
   const onSubmit = async (data) => {
     if (!allValid || !match) return;
 
@@ -61,7 +57,7 @@ export default function ResetPassword() {
     } catch (err) {
       const message = err?.response?.data?.message;
 
-      // 🚨 TOKEN EXPIRED HANDLING
+      // TOKEN EXPIRED HANDLING
       if (
         err?.response?.status === 401 ||
         message?.toLowerCase().includes("expired") ||
@@ -90,7 +86,6 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-4">
-      {/* ❌ EXPIRED STATE UI */}
       {isExpired ? (
         <div className="w-full max-w-md bg-white border border-red-200 rounded-2xl shadow-sm p-6 space-y-4 text-center">
           <div className="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
@@ -112,9 +107,7 @@ export default function ResetPassword() {
           </button>
         </div>
       ) : (
-        /* NORMAL UI */
         <div className="w-full max-w-md bg-white border rounded-2xl shadow-sm p-6 space-y-6">
-          {/* HEADER */}
           <div className="text-center space-y-2">
             <div className="flex justify-center">
               <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center">
@@ -131,7 +124,6 @@ export default function ResetPassword() {
             </p>
           </div>
 
-          {/* RULES */}
           <div className="bg-gray-50 border rounded-xl p-3 space-y-2">
             <p className="text-xs font-semibold text-gray-600 mb-1">
               Password requirements:
@@ -145,7 +137,6 @@ export default function ResetPassword() {
             />
           </div>
 
-          {/* FORM */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <input
               type="password"
@@ -169,7 +160,6 @@ export default function ResetPassword() {
               })}
             />
 
-            {/* MATCH */}
             {passwordConfirm && (
               <div className="flex items-center gap-2 text-xs">
                 {match ? (
@@ -186,7 +176,6 @@ export default function ResetPassword() {
               </div>
             )}
 
-            {/* BUTTON */}
             <button
               type="submit"
               disabled={loading || !allValid || !match}
@@ -196,7 +185,6 @@ export default function ResetPassword() {
             </button>
           </form>
 
-          {/* SUCCESS */}
           {success && (
             <div className="bg-green-50 border border-green-200 text-green-700 text-sm p-3 rounded-lg text-center">
               ✔ Password updated successfully. Redirecting...

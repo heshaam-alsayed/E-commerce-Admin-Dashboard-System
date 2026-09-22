@@ -25,7 +25,6 @@ export default function TopProductsSales(props) {
 
   return (
     <div className="bg-white border rounded-2xl p-5 space-y-5">
-      {/* FILTER HEADER + MODAL */}
       <TopProductsFilter
         open={openFilter}
         setOpen={setOpenFilter}
@@ -38,7 +37,6 @@ export default function TopProductsSales(props) {
         setMode={setMode}
       />
 
-      {/* LIST */}
       <div className="space-y-4">
         {loading ? (
           <p className="text-gray-500">Loading...</p>

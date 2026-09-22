@@ -59,7 +59,6 @@ export default function UsersPage() {
     sort: "-createdAt",
   });
 
-  // ================= INIT FROM URL =================
   useEffect(() => {
     setFilters({
       page: Number(searchParams.get("page") || 1),
@@ -72,7 +71,6 @@ export default function UsersPage() {
     });
   }, []);
 
-  // ================= SYNC FILTERS → URL =================
   useEffect(() => {
     const params = new URLSearchParams();
 
@@ -98,7 +96,6 @@ export default function UsersPage() {
     navigate({ search: params.toString() }, { replace: true });
   }, [filters, navigate]);
 
-  // ================= CLEAN QUERY =================
   const finalQuery = useMemo(() => {
     const cleaned = {};
 
@@ -116,12 +113,10 @@ export default function UsersPage() {
     return cleaned;
   }, [filters]);
 
-  // ================= FETCH USERS =================
   useEffect(() => {
     fetchUsers(finalQuery);
   }, [finalQuery, fetchUsers]);
 
-  // ================= STATS =================
   useEffect(() => {
     const load = async () => {
       const res = await fetchUsersStats();
@@ -131,7 +126,6 @@ export default function UsersPage() {
     load();
   }, [fetchUsersStats]);
 
-  // ================= ACTIONS =================
   const onClickDelete = (user) => {
     setUserDeleting(user);
     setOpenDelete(true);
@@ -179,7 +173,6 @@ export default function UsersPage() {
 
   return (
     <div>
-      {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
           <PageInfo
@@ -196,14 +189,12 @@ export default function UsersPage() {
         </Button>
       </div>
 
-      {/* STATS */}
       {statsData ? (
         <UsersStatsCards data={statsData} />
       ) : (
         <UsersStatsCardsSkeleton />
       )}
 
-      {/* TABLE SECTION */}
       <div className="space-y-5 rounded-xl mt-10 bg-white p-4">
         <UserFilters filters={filters} setFilters={setFilters} />
 
@@ -227,7 +218,6 @@ export default function UsersPage() {
         )}
       </div>
 
-      {/* MODALS */}
       <ControlUserModal open={openEdit} setOpen={setOpenEdit} user={userEdit} />
 
       <DeleteModal

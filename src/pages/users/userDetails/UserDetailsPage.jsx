@@ -1,5 +1,3 @@
-// app/(dashboard)/users/[id]/page.jsx
-
 import PageInfo from "@/components/PageInfo";
 import UserHeader from "./UserHeader";
 import SecurityStatus from "./SecurityStatus";
@@ -28,29 +26,28 @@ export default function UserDetailsPage() {
     handleFetchUser();
   }, [id]);
 
-  // ✅ HANDLE UPDATE هنا
   const handleUpdateUser = async (formData) => {
     const previousUser = user; // keep backup for rollback
 
     try {
       setLoading(true);
 
-      // 1️⃣ optimistic update (update UI immediately)
+      // 1. optimistic update (update UI immediately)
       setUser((prev) => ({
         ...prev,
         ...formData,
       }));
 
-      // 2️⃣ call API
+      // 2. call API
       const data = await updateUserHandler(id, formData);
       console.log(data);
       
-      // 3️⃣ sync with server response (optional but recommended)
+      // 3. sync with server response (optional but recommended)
       setUser(data);
     } catch (err) {
       console.error(err);
 
-      // ❌ rollback if failed
+      // rollback if failed
       setUser(previousUser);
     } finally {
       setLoading(false);

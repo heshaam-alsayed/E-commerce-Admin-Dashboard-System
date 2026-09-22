@@ -1,5 +1,3 @@
-// components/user-details/InfoItem.jsx
-
 export default function InfoItem({ icon, label, value }) {
   const Icon = icon;
   return (

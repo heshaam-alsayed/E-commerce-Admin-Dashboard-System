@@ -11,9 +11,6 @@ import { styled } from "@mui/material/styles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-// =========================
-// BLACK SWITCH
-// =========================
 const BlackSwitch = styled(Switch)(() => ({
   "& .MuiSwitch-switchBase.Mui-checked": {
     color: "#000",
@@ -26,27 +23,18 @@ const BlackSwitch = styled(Switch)(() => ({
   },
 }));
 
-// =========================
-// MODAL
-// =========================
 export function NotificationSettingModal({
   open,
   onClose,
   setting,
   onConfirm,
 }) {
-  // =========================
-  // LOCAL CHANNEL STATE
-  // =========================
   const [channels, setChannels] = useState([]);
   const [input, setInput] = useState("");
   const [channelError, setChannelError] = useState("");
 
   const isEdit = !!setting;
 
-  // =========================
-  // FORM
-  // =========================
   const {
     register,
     handleSubmit,
@@ -60,9 +48,6 @@ export function NotificationSettingModal({
     },
   });
 
-  // =========================
-  // INIT WHEN OPEN
-  // =========================
   useEffect(() => {
     if (!open) return;
 
@@ -76,9 +61,6 @@ export function NotificationSettingModal({
     setInput("");
   }, [open, setting, reset]);
 
-  // =========================
-  // ADD CHANNEL
-  // =========================
   const addChannel = () => {
     const v = input.trim().toLowerCase();
 
@@ -92,16 +74,10 @@ export function NotificationSettingModal({
     setChannelError("");
   };
 
-  // =========================
-  // REMOVE CHANNEL
-  // =========================
   const removeChannel = (ch) => {
     setChannels((prev) => prev.filter((c) => c !== ch));
   };
 
-  // =========================
-  // SUBMIT
-  // =========================
   const onSubmit = (data) => {
     if (!channels || channels.length === 0) {
       setChannelError("At least one channel is required");
@@ -110,7 +86,6 @@ export function NotificationSettingModal({
 
     setChannelError("");
 
-    // ================= CREATE =================
     if (!isEdit) {
       onConfirm({
         type: data.type.trim(),
@@ -119,9 +94,8 @@ export function NotificationSettingModal({
       });
     }
 
-    // ================= UPDATE =================
     else {
-      // 🔥 TYPE NOT ALLOWED TO UPDATE
+      // TYPE NOT ALLOWED TO UPDATE
       onConfirm({
         enabled: data.enabled,
         channel: channels,
@@ -135,9 +109,7 @@ export function NotificationSettingModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      {/* MODAL BOX */}
       <div className="w-[520px] rounded-xl bg-white p-6 shadow-xl">
-        {/* HEADER */}
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">
             {setting ? "Edit Notification" : "Add Notification"}
@@ -146,9 +118,7 @@ export function NotificationSettingModal({
           <X className="cursor-pointer" onClick={onClose} />
         </div>
 
-        {/* FORM */}
         <form onSubmit={handleSubmit(onSubmit)}>
-          {/* TYPE */}
           <div className="mb-4">
             <label className="mb-1 block text-sm font-medium">Type</label>
 
@@ -167,7 +137,6 @@ export function NotificationSettingModal({
             )}
           </div>
 
-          {/* ENABLED */}
           <div className="mb-4 flex items-center justify-between">
             <span className="text-sm font-medium">Enabled</span>
 
@@ -183,11 +152,9 @@ export function NotificationSettingModal({
             />
           </div>
 
-          {/* CHANNELS */}
           <div className="mb-4">
             <label className="mb-2 block text-sm font-medium">Channels</label>
 
-            {/* LIST */}
             <div className="mb-2 flex flex-wrap gap-2">
               {channels.map((ch) => (
                 <button
@@ -205,7 +172,6 @@ export function NotificationSettingModal({
               ))}
             </div>
 
-            {/* ADD */}
             <div className="flex gap-2">
               <Input
                 value={input}
@@ -231,7 +197,6 @@ export function NotificationSettingModal({
             )}
           </div>
 
-          {/* ACTIONS */}
           <div className="mt-6 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel

@@ -16,12 +16,10 @@ export default function TopProductsFilter({
 }) {
   return (
     <>
-      {/* HEADER */}
       <div className="flex justify-between items-center">
         <h2 className="text-lg font-semibold text-gray-600">Top Products</h2>
 
         <div className="flex gap-2 items-center">
-          {/* MODE */}
           <div className="flex bg-gray-100 p-1 rounded-lg">
             {["sold", "revenue"].map((t) => (
               <button
@@ -36,7 +34,6 @@ export default function TopProductsFilter({
             ))}
           </div>
 
-          {/* OPEN MODAL */}
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -46,7 +43,6 @@ export default function TopProductsFilter({
             Filter
           </button>
         </div>
-        {/* MODAL */}
         <TopProductsFilterModal
           open={open}
           setOpen={setOpen}

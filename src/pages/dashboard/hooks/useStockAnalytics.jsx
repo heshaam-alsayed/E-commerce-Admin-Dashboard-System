@@ -12,52 +12,31 @@ import { showToast } from "@/lib/utils";
 import { stockAnalyst } from "@/components/ِApi/productsApi";
 
 export default function useStockAnalytics() {
-  // =========================
-  // DATA
-  // =========================
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // =========================
-  // PAGINATION
-  // =========================
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState("15");
   const [totalPages, setTotalPages] = useState(1);
 
-  // =========================
-  // SEARCH
-  // =========================
   const [searchInput, setSearchInput] = useState("");
 
-  // =========================
-  // MASTER DATA
-  // =========================
   const { collections, fetchCollections } = useCollections();
   const { categories, fetchCategories } = useCategories();
   const { subcategories, fetchSubcategories } = useSubCategories();
 
-  // =========================
-  // FETCH MASTER DATA
-  // =========================
   useEffect(() => {
     fetchCollections();
     fetchCategories({ limit: 1000 });
     fetchSubcategories({ limit: 1000 });
   }, []);
 
-  // =========================
-  // UI FILTERS
-  // =========================
   const [filters, setFilters] = useState({
     collection: "all",
     category: "all",
     subcategory: "all",
   });
 
-  // =========================
-  // APPLIED FILTERS
-  // =========================
   const [appliedFilters, setAppliedFilters] = useState({
     search: "",
     collection: "",
@@ -65,9 +44,6 @@ export default function useStockAnalytics() {
     subcategory: "",
   });
 
-  // =========================
-  // FILTERED CATEGORIES
-  // =========================
   const filteredCategories = useMemo(() => {
     if (!filters.collection || filters.collection === "all") {
       return [];
@@ -76,9 +52,6 @@ export default function useStockAnalytics() {
     return categories.filter((c) => c.collection?._id === filters.collection);
   }, [categories, filters.collection]);
 
-  // =========================
-  // FILTERED SUBCATEGORIES
-  // =========================
   const filteredSubcategories = useMemo(() => {
     if (!filters.category || filters.category === "all") {
       return [];
@@ -87,9 +60,6 @@ export default function useStockAnalytics() {
     return subcategories.filter((s) => s.category?._id === filters.category);
   }, [subcategories, filters.category]);
 
-  // =========================
-  // CLEAN FILTERS
-  // =========================
   const cleanFilters = useCallback(() => {
     return {
       page,
@@ -116,9 +86,6 @@ export default function useStockAnalytics() {
     };
   }, [page, limit, appliedFilters]);
 
-  // =========================
-  // FETCH DATA
-  // =========================
   const fetchData = useCallback(async () => {
     setLoading(true);
 
@@ -144,16 +111,10 @@ export default function useStockAnalytics() {
     }
   }, [cleanFilters]);
 
-  // =========================
-  // FIRST RENDER
-  // =========================
   useEffect(() => {
     fetchData();
   }, [page, limit, appliedFilters]);
 
-  // =========================
-  // SEARCH DEBOUNCE
-  // =========================
   useEffect(() => {
     const timeout = setTimeout(() => {
       setAppliedFilters((prev) => ({
@@ -167,9 +128,6 @@ export default function useStockAnalytics() {
     return () => clearTimeout(timeout);
   }, [searchInput]);
 
-  // =========================
-  // APPLY FILTERS
-  // =========================
   const applyFilters = () => {
     setAppliedFilters({
       search: searchInput,
@@ -184,9 +142,6 @@ export default function useStockAnalytics() {
     setPage(1);
   };
 
-  // =========================
-  // CLEAR FILTERS
-  // =========================
   const clearFilters = () => {
     setSearchInput("");
 
@@ -206,9 +161,6 @@ export default function useStockAnalytics() {
     setPage(1);
   };
 
-  // =========================
-  // FILTER HANDLERS
-  // =========================
   const setSearch = (value) => {
     setSearchInput(value);
   };
@@ -237,9 +189,6 @@ export default function useStockAnalytics() {
     }));
   };
 
-  // =========================
-  // PAGINATION
-  // =========================
   const nextPage = () => {
     if (page < totalPages) {
       setPage((prev) => prev + 1);
@@ -252,23 +201,15 @@ export default function useStockAnalytics() {
     }
   };
 
-  // =========================
-  // LIMIT
-  // =========================
   const handleLimitChange = (value) => {
     setLimit(value);
     setPage(1);
   };
 
-  // =========================
-  // RETURN
-  // =========================
   return {
-    // DATA
     data,
     loading,
 
-    // PAGINATION
     page,
     limit,
     totalPages,
@@ -278,7 +219,6 @@ export default function useStockAnalytics() {
 
     handleLimitChange,
 
-    // FILTERS
     search: searchInput,
     collection: filters.collection,
     category: filters.category,
@@ -289,16 +229,13 @@ export default function useStockAnalytics() {
     setCategory,
     setSubcategory,
 
-    // MASTER DATA
     collections,
     categories: filteredCategories,
     subcategories: filteredSubcategories,
 
-    // ACTIONS
     applyFilters,
     clearFilters,
 
-    // REFETCH
     refetch: fetchData,
   };
 }

@@ -13,7 +13,6 @@ export default function TableCouponsSkeleton() {
           ))}
       </div>
 
-      {/* ROWS */}
       {[1, 2, 3, 4, 5].map((row) => (
         <div key={row} className="grid grid-cols-6 gap-4">
           {Array(6)

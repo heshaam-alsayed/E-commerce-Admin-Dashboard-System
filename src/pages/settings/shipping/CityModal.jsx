@@ -50,7 +50,6 @@ export function CityModal({
   const [isActive, setIsActive] = useState(true);
   const [errors, setErrors] = useState({});
 
-  // ================= RESET SAFE =================
   useEffect(() => {
     if (!open) return;
 
@@ -71,7 +70,6 @@ export function CityModal({
     setErrors({});
   }, [open, mode, initialData, selectedZoneId]);
 
-  // ================= VALIDATION =================
   const validate = () => {
     const err = {};
 
@@ -88,7 +86,6 @@ export function CityModal({
     return Object.keys(err).length === 0;
   };
 
-  // ================= SUBMIT =================
   const handleSubmit = async () => {
     if (!validate()) return;
 

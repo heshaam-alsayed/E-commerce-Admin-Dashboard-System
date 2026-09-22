@@ -72,7 +72,6 @@ export default function OrdersStatsCards({ stats }) {
             className="rounded-2xl border bg-white p-5 shadow-sm hover:shadow-md transition"
           >
             <div className="flex items-start justify-between">
-              {/* TEXT */}
               <div>
                 <p className="text-sm font-medium text-gray-900">
                   {card.label}
@@ -85,7 +84,6 @@ export default function OrdersStatsCards({ stats }) {
                 </h2>
               </div>
 
-              {/* ICON */}
               <div
                 className={`p-3 rounded-xl ${card.iconBg} flex items-center justify-center`}
               >

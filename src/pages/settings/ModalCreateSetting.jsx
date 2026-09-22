@@ -24,9 +24,6 @@ export function ModalCreateSetting({
 
   const isUpdate = !!initialData;
 
-  // =========================
-  // RESET WHEN OPEN OR DATA CHANGE
-  // =========================
   useEffect(() => {
     if (open) {
       setKey(initialData?.key ?? "");
@@ -35,9 +32,6 @@ export function ModalCreateSetting({
     }
   }, [open, initialData]);
 
-  // =========================
-  // CLOSE HANDLER
-  // =========================
   const handleClose = () => {
     if (loading) return;
     setKey("");
@@ -46,9 +40,6 @@ export function ModalCreateSetting({
     onClose();
   };
 
-  // =========================
-  // SUBMIT
-  // =========================
   const handleSubmit = async () => {
     if (!key.trim() || loading) return;
 
@@ -63,7 +54,7 @@ export function ModalCreateSetting({
       setKey("");
       setDescription("");
 
-      // مهم: نخلي القفل بعد انتهاء render cycle
+      // important: keep the lock after the render cycle finishes
       setTimeout(() => {
         onClose();
       }, 0);
@@ -77,16 +68,13 @@ export function ModalCreateSetting({
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
-        {/* HEADER */}
         <DialogHeader>
           <DialogTitle>
             {isUpdate ? "Update Setting" : "Create Setting"}
           </DialogTitle>
         </DialogHeader>
 
-        {/* BODY */}
         <div className="space-y-4">
-          {/* KEY */}
           <div className="space-y-4">
             <label className="text-sm font-medium mb-3">Setting Key</label>
 
@@ -99,7 +87,6 @@ export function ModalCreateSetting({
             />
           </div>
 
-          {/* DESCRIPTION */}
           <div className="space-y-4">
             <label className="text-sm font-medium">Description</label>
 
@@ -113,7 +100,6 @@ export function ModalCreateSetting({
           </div>
         </div>
 
-        {/* FOOTER */}
         <DialogFooter className="flex gap-2">
           <Button variant="outline" onClick={handleClose} disabled={loading}>
             Cancel

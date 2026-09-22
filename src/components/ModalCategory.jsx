@@ -46,7 +46,6 @@ export default function ModalCategory({
             onClick={(e) => e.stopPropagation()}
             className="bg-white w-full max-w-md rounded-xl shadow-2xl max-h-[90vh] overflow-hidden z-10000]"
           >
-            {/* Header */}
             <div className="flex items-center gap-2 pl-4 pr-3 py-3 border-b border-gray-200 bg-white">
               <Search className="w-4 h-4 text-gray-400" />
               <input
@@ -64,7 +63,6 @@ export default function ModalCategory({
               </button>
             </div>
 
-            {/* Results */}
             <div className="p-3 max-h-[70vh] overflow-y-auto space-y-2 custom-scroll">
               {filteredCategories.length ? (
                 filteredCategories.map((cat) => (

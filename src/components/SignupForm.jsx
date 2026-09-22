@@ -70,7 +70,6 @@ export function SignupForm({ onLoginClick }) {
 
       <CardContent>
         <form onSubmit={handleSubmit(submitHandler)} className="space-y-4">
-          {/* NAME */}
           <div>
             <label className="text-sm font-medium">First Name</label>
 
@@ -123,7 +122,6 @@ export function SignupForm({ onLoginClick }) {
             )}
           </div>
 
-          {/* EMAIL */}
           <div>
             <label className="text-sm font-medium">Email</label>
 
@@ -152,7 +150,6 @@ export function SignupForm({ onLoginClick }) {
             )}
           </div>
 
-          {/* PASSWORD */}
           <div>
             <label className="text-sm font-medium">Password</label>
 
@@ -199,7 +196,6 @@ export function SignupForm({ onLoginClick }) {
             )}
           </div>
 
-          {/* CONFIRM PASSWORD */}
           <div>
             <label className="text-sm font-medium">Confirm Password</label>
 
@@ -234,7 +230,6 @@ export function SignupForm({ onLoginClick }) {
             )}
           </div>
 
-          {/* TERMS */}
           <div className="flex items-center gap-2">
             <Checkbox onCheckedChange={(val) => setValue("acceptTerms", val)} />
             <span className="text-sm">I accept terms and conditions</span>
@@ -244,7 +239,6 @@ export function SignupForm({ onLoginClick }) {
             <p className="text-red-500 text-xs">You must accept terms</p>
           )}
 
-          {/* SUBMIT */}
           <Button
             type="submit"
             className="w-full flex gap-4"

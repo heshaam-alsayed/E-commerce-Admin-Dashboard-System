@@ -5,7 +5,6 @@ export function PartnerTableSkeleton() {
     <div className="bg-white border rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="min-w-[1000px] w-full">
-          {/* HEADER */}
           <thead className="bg-gray-50">
             <tr>
               {Array.from({ length: 6 }).map((_, i) => (
@@ -16,7 +15,6 @@ export function PartnerTableSkeleton() {
             </tr>
           </thead>
 
-          {/* BODY */}
           <tbody>
             {Array.from({ length: 6 }).map((_, row) => (
               <tr key={row} className="border-t">

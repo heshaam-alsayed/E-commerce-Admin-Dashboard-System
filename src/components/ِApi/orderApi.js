@@ -1,16 +1,10 @@
-// api/orders.api.js
-
 import { api } from ".";
 
-// ================= ADMIN =================
-
-// Get orders stats
 export const getOrdersStats = async () => {
   const res = await api.get("/orders/stats");
   return res.data;
 };
 
-// Get all orders (pagination + search)
 export const getAllOrders = async (query = {}) => {
   const res = await api.get("/orders", {
     params: query,
@@ -18,19 +12,15 @@ export const getAllOrders = async (query = {}) => {
   return res.data;
 };
 
-// Get orders by user
 export const getOrdersByUser = async (userId) => {
   const res = await api.get(`/orders/users/${userId}`);
   return res.data;
 };
 
-// Cancel order
 export const cancelOrder = async (orderId) => {
   const res = await api.patch(`/orders/cancel-order/${orderId}`);
   return res.data;
 };
-
-// ================= ANALYTICS =================
 
 export const getStatusTotalSales = async (query = {}) => {
   const res = await api.get("/orders/analytics/total-sales", {
@@ -93,27 +83,21 @@ export const getTodaySales = async () => {
   return res.data;
 };
 
-// ================= USER =================
-
-// Get my orders
 export const getMyOrders = async () => {
   const res = await api.get("/orders/my-orders");
   return res.data;
 };
 
-// Create order
 export const createOrder = async (data) => {
   const res = await api.post("/orders", data);
   return res.data;
 };
 
-// Get single order
 export const getOrder = async (id) => {
   const res = await api.get(`/orders/${id}`);
   return res.data;
 };
 
-// Track order (params + query)
 export const trackOrder = async (orderNumber, email) => {
   const res = await api.get(`/orders/track/${orderNumber}`, {
     params: { email },
@@ -121,19 +105,16 @@ export const trackOrder = async (orderNumber, email) => {
   return res.data;
 };
 
-// Delete order
 export const deleteOrder = async (id) => {
   const res = await api.delete(`/orders/${id}`);
   return res.data;
 };
 
-// Update order
 export const updateOrder = async (id, data) => {
   const res = await api.patch(`/orders/${id}`, data);
   return res.data;
 };
 
-// Get user stats
 export const getUserStats = async () => {
   const res = await api.get("/orders/user-stats");
   return res.data;

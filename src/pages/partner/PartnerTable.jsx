@@ -22,7 +22,6 @@ export default function PartnerTable({ partners, onEdit }) {
   return (
     <div className="bg-white border rounded-xl overflow-x-auto">
       <table className="min-w-250 w-full">
-        {/* HEADER */}
         <thead className="bg-gray-50 text-sm text-gray-600">
           <tr>
             <th className="p-4 text-left">Partner Details</th>
@@ -37,7 +36,6 @@ export default function PartnerTable({ partners, onEdit }) {
         <tbody>
           {data.map((p) => (
             <tr key={p._id} className="border-t hover:bg-gray-50">
-              {/* DETAILS */}
               <td className="p-4">
                 <div className="font-semibold">{p.name}</div>
 
@@ -50,18 +48,14 @@ export default function PartnerTable({ partners, onEdit }) {
                 </div>
               </td>
 
-              {/* CONTACT */}
               <td className="p-4 text-sm text-gray-600">{p.email}</td>
 
-              {/* COMMISSION */}
               <td className="p-4 font-medium">{p.commissionRate}%</td>
 
-              {/* JOINED */}
               <td className="p-4 text-sm">
                 {new Date(p.createdAt).toLocaleDateString()}
               </td>
 
-              {/* STATUS */}
               <td className="p-4">
                 <span
                   className={`px-3 py-1 text-xs rounded-full ${
@@ -74,7 +68,6 @@ export default function PartnerTable({ partners, onEdit }) {
                 </span>
               </td>
 
-              {/* ACTION */}
               <td className="p-4">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -87,8 +80,6 @@ export default function PartnerTable({ partners, onEdit }) {
                     align="end"
                     className="w-40 space-y-2 p-2"
                   >
-                    {/* VIEW */}
-
                     <Link to={`/admin/marketing-partner/${p._id}`}>
                       <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
                         <Eye size={16} />
@@ -96,7 +87,6 @@ export default function PartnerTable({ partners, onEdit }) {
                       </DropdownMenuItem>
                     </Link>
 
-                    {/* EDIT */}
                     <DropdownMenuItem
                       onClick={() => onEdit(p)}
                       className="flex items-center gap-2 cursor-pointer"

@@ -25,7 +25,6 @@ export default function CustomerPagination({
 
   return (
     <div className="flex items-center gap-3">
-      {/* PREV */}
       <button
         className="bg-gray-200 text-sm text-gray-700 px-2 py-0.5 rounded-sm hover:cursor-pointer hover:bg-gray-300"
         disabled={isFirstPage}
@@ -34,12 +33,10 @@ export default function CustomerPagination({
         Prev
       </button>
 
-      {/* INFO */}
       <span className="text-sm text-gray-500">
         Page {currentPage} of {totalPages}
       </span>
 
-      {/* NEXT */}
       <button
         className="bg-gray-200 text-sm text-gray-700 px-2 py-0.5 rounded-sm hover:cursor-pointer hover:bg-gray-300"
         disabled={isLastPage}

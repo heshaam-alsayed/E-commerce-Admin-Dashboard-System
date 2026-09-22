@@ -38,7 +38,6 @@ export default function DynamicModalCatalog({
     mode: "onSubmit",
   });
 
-  // ================= RESET (CREATE + EDIT SAFE) =================
   useEffect(() => {
     if (isOpen) {
       const defaults = {};
@@ -53,7 +52,6 @@ export default function DynamicModalCatalog({
     }
   }, [isOpen, initialData, fields, reset]);
 
-  // ================= GET LABEL FOR SELECT =================
   const getSelectedLabel = (field) => {
     const value = watch(field.name);
 
@@ -62,7 +60,6 @@ export default function DynamicModalCatalog({
     return found?.label || field.defaultLabel || "Select...";
   };
 
-  // ================= SUBMIT =================
   const onSubmit = async (data) => {
     await handleFormSubmit(data);
     reset();
@@ -89,7 +86,6 @@ export default function DynamicModalCatalog({
             onClick={(e) => e.stopPropagation()}
             className="bg-white backdrop-blur-xl max-h-screen w-full max-w-xl rounded-2xl shadow-2xl border border-gray-200"
           >
-            {/* HEADER */}
             <div className="sticky top-0 px-4 py-2 border-b border-gray-100 z-10">
               <div className="flex items-center justify-between">
                 <h2 className="text-[18px] font-bold text-black bg-clip-text">
@@ -105,7 +101,6 @@ export default function DynamicModalCatalog({
               </div>
             </div>
 
-            {/* FORM */}
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="py-2 px-4 space-y-1"
@@ -119,7 +114,6 @@ export default function DynamicModalCatalog({
                     {f.label}:
                   </Label>
 
-                  {/* TEXT */}
                   {f.type === "text" && (
                     <input
                       id={f.name}
@@ -129,7 +123,6 @@ export default function DynamicModalCatalog({
                     />
                   )}
 
-                  {/* TEXTAREA */}
                   {f.type === "textarea" && (
                     <textarea
                       id={f.name}
@@ -139,7 +132,6 @@ export default function DynamicModalCatalog({
                     />
                   )}
 
-                  {/* SELECT */}
                   {f.type === "select" && (
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -175,7 +167,6 @@ export default function DynamicModalCatalog({
                     </DropdownMenu>
                   )}
 
-                  {/* ERROR */}
                   {errors[f.name] && (
                     <p className="text-red-500 text-sm mt-1">
                       {errors[f.name].message}
@@ -184,7 +175,6 @@ export default function DynamicModalCatalog({
                 </div>
               ))}
 
-              {/* BUTTONS */}
               <div className="flex w-full gap-2 mt-4">
                 <button
                   type="button"

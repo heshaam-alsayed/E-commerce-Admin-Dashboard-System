@@ -16,7 +16,7 @@ export default function ShippingZonesSettings() {
   const { zones, setZones, saveZones, saving } = useShipping();
 
   const [original, setOriginal] =
-    useState(null); /* ================= STORE ORIGINAL ================= */
+    useState(null);
   useEffect(() => {
     const checkOriginal = () => {
       if (zones.length && !original) {
@@ -26,20 +26,18 @@ export default function ShippingZonesSettings() {
     checkOriginal();
   }, [zones, original]);
 
-  /* ================= CHANGE DETECTION ================= */
   const hasChanges = useMemo(() => {
     if (!original) return false;
     return JSON.stringify(zones) !== original;
   }, [
     zones,
     original,
-  ]); /* ================= TOGGLE (LOCAL ONLY) ================= */
+  ]);
   const toggleZone = (id, value) => {
     setZones((prev) =>
       prev.map((z) => (z._id === id ? { ...z, isActive: value } : z)),
     );
   };
-  /* ================= SAVE ALL (PROVIDER) ================= */
   const handleSave = async () => {
     try {
       {
@@ -56,7 +54,6 @@ export default function ShippingZonesSettings() {
     }
   };
 
-  /* ================= RESET ================= */
   const handleReset = () => {
     if (original) {
       setZones(JSON.parse(original));
@@ -65,7 +62,6 @@ export default function ShippingZonesSettings() {
 
   return (
     <div className="p-6 space-y-6 container mx-auto">
-      {/* ================= HEADER ================= */}
       <div className="flex flex-col md:flex-row justify-between gap-6">
         <div>
           <PageInfo
@@ -74,7 +70,6 @@ export default function ShippingZonesSettings() {
           />
         </div>
 
-        {/* ACTIONS */}
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
@@ -96,7 +91,6 @@ export default function ShippingZonesSettings() {
         </div>
       </div>
 
-      {/* ================= GRID ================= */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {zones.map((zone) => (
           <Card
@@ -106,7 +100,6 @@ export default function ShippingZonesSettings() {
             }`}
           >
             <CardContent className="p-4 space-y-4">
-              {/* HEADER */}
               <div className="flex justify-between items-center">
                 <div>
                   <Label className="text-base font-semibold">{zone.name}</Label>
@@ -115,19 +108,16 @@ export default function ShippingZonesSettings() {
                   </p>
                 </div>
 
-                {/* TOGGLE SINGLE ZONE */}
                 <Switch
                   checked={zone.isActive}
                   onChange={(e) => toggleZone(zone._id, e.target.checked)}
                 />
               </div>
 
-              {/* STATUS */}
               <Badge className={zone.isActive ? "bg-green-500" : "bg-gray-400"}>
                 {zone.isActive ? "Active" : "Disabled"}
               </Badge>
 
-              {/* CITIES */}
               <div className="text-sm space-y-1">
                 {zone.cities.map((c, idx) => (
                   <div key={idx} className="flex justify-between border-t pt-1">

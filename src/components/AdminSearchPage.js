@@ -26,7 +26,6 @@ export const adminSearchPages = [
     desc: "Overview of sales users system analytics",
   },
 
-  // 🛒 Commerce
   {
     name: "Products",
     path: "/admin/commerce/products",
@@ -64,7 +63,6 @@ export const adminSearchPages = [
     desc: "View and manage customer order invoices",
   },
 
-  // 📦 Catalog
   {
     name: "Collections",
     path: "/admin/catalog-collection",
@@ -84,7 +82,6 @@ export const adminSearchPages = [
     desc: "Manage nested product subcategory structure",
   },
 
-  // ⚙️ Settings
   {
     name: "General Settings",
     path: "/admin/settings-general",
@@ -110,7 +107,6 @@ export const adminSearchPages = [
     desc: "Manage admin roles permissions access control",
   },
 
-  // ⚙️ System Settings Tabs
   {
     name: "System Settings",
     path: "/admin/system-settings",
@@ -118,7 +114,6 @@ export const adminSearchPages = [
     desc: "Advanced system configuration management panel",
   },
 
-  // 🎯 Marketing
   {
     name: "Coupons",
     path: "/admin/marketing-coupons",
@@ -132,7 +127,6 @@ export const adminSearchPages = [
     desc: "Manage business partners affiliates integrations",
   },
 
-  // 📄 Pages Builder
   {
     name: "Pages",
     path: "/admin/pages",
@@ -140,7 +134,6 @@ export const adminSearchPages = [
     desc: "Manage website pages content builder system",
   },
 
-  // 👤 Profile
   {
     name: "Admin Profile",
     path: "/admin/profile",
@@ -148,7 +141,6 @@ export const adminSearchPages = [
     desc: "View and edit admin account profile",
   },
 
-  // 🔔 System
   {
     name: "System Notifications",
     path: "/admin/system/notifications",

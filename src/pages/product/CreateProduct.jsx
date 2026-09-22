@@ -53,8 +53,6 @@ export default function CreateProduct() {
     formState: { isSubmitting },
   } = form;
 
-  // ================= INIT PRODUCT =================
-
   useEffect(() => {
     if (!id) return;
 
@@ -66,7 +64,7 @@ export default function CreateProduct() {
 
       const normalized = normalizeVariants(product.variants || []);
       
-      setVariants(structuredClone(normalized)); // IMPORTANT
+      setVariants(structuredClone(normalized)); // important
 
       form.reset({
         title: product.title || "",
@@ -86,7 +84,6 @@ export default function CreateProduct() {
     getProduct();
   }, [id]);
 
-  // ================= INIT COLLECTIONS =================
   console.log(product);
 
   console.log("selectedCategory", selectedCategory);
@@ -104,7 +101,6 @@ export default function CreateProduct() {
     fetchAllCollections();
   }, []);
 
-  // ================= COLLECTION CHANGE =================
   const fetchAllCategories = async (param) => {
     try {
       const data = await getAllCategories(param);
@@ -127,7 +123,6 @@ export default function CreateProduct() {
     });
   };
 
-  // ================= CATEGORY CHANGE =================
   const fetchSubCategories = async (param) => {
     try {
       const data = await getAllSubCategories(param);
@@ -157,7 +152,6 @@ export default function CreateProduct() {
     [selectedCollection],
   );
 
-  // ================= SUBCATEGORY =================
   const handleSubcategoryChange = useCallback((sub) => {
     setSelectedSubcategory(sub);
     setErrorsOrg((prev) => ({
@@ -172,7 +166,7 @@ export default function CreateProduct() {
       setSubmitLoading(true);
       const formData = new FormData();
 
-      // ✅ clean variants (URL فقط)
+      // clean variants (URL only)
       const cleanVariants = variants.map((v) => ({
         color: v.color,
         colorCode: v.colorCode,
@@ -182,7 +176,7 @@ export default function CreateProduct() {
 
       const payload = {
         ...data,
-        gender: data.gender || "men", // 🔥 FIX HERE
+        gender: data.gender || "men", // fix here
         type: data.type || "",
         collection: selectedCollection._id,
         category: selectedCategory._id,
@@ -192,7 +186,7 @@ export default function CreateProduct() {
 
       formData.append("product", JSON.stringify(payload));
 
-      // ✅ IMPORTANT: mapping files → variants
+      // important: mapping files to variants
       const variantIndexArray = [];
 
       variants.forEach((variant, vIndex) => {
@@ -239,7 +233,6 @@ export default function CreateProduct() {
           </_motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 mt-6 ">
-            {/* LEFT */}
             <_motion.div className="lg:col-span-4 bg-white border rounded-xl px-2 py-4">
               <ProductForm
                 form={form}
@@ -251,7 +244,6 @@ export default function CreateProduct() {
               />{" "}
             </_motion.div>
 
-            {/* RIGHT */}
             <div className="lg:col-span-2 mt-4 lg:mt-0   ">
               <div className="top-6 bg-white border rounded-xl px-2 py-4">
                 <span className=" font-bold">Organization</span>

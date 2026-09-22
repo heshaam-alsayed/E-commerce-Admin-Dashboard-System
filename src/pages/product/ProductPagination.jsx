@@ -27,17 +27,14 @@ export default function ProductsPagination({
 
   return (
     <div className="flex items-center gap-3 ml-auto">
-      {/* Prev */}
       <Button disabled={isFirstPage || fetchLoading} onClick={goPrev}>
         Prev
       </Button>
 
-      {/* Info */}
       <span className="text-sm text-gray-500">
         Page {currentPage} of {totalPages}
       </span>
 
-      {/* Next */}
       <Button disabled={isLastPage || fetchLoading} onClick={goNext}>
         Next
       </Button>

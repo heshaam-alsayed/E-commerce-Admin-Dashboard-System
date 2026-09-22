@@ -13,7 +13,7 @@ import {
 ChartJS.register(
   LineElement,
   BarElement,
-  ArcElement, // 🔥 مهم جدًا
+  ArcElement,
   CategoryScale,
   LinearScale,
   PointElement,

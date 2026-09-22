@@ -11,7 +11,6 @@ export default function ProductImages({ product }) {
         Product Images
       </h3>
 
-      {/* MAIN IMAGE */}
       <div className="h-60 bg-gray-100 rounded-lg mb-3 flex items-center justify-center">
         {selected?.images?.[0] ? (
           <img
@@ -23,7 +22,6 @@ export default function ProductImages({ product }) {
         )}
       </div>
 
-      {/* VARIANTS PREVIEW */}
       <div className="flex gap-2">
         {product.variants.map((v, i) => (
           <button

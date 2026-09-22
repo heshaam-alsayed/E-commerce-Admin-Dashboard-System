@@ -52,7 +52,7 @@ export function ShippingZonesTable({
         )}
 
         {zones?.map((zone) => {
-          // ✅ SAFE cities fallback (FIX MAIN BUG)
+          // SAFE cities fallback (FIX MAIN BUG)
           const cities = Array.isArray(zone?.cities) ? zone.cities : [];
           console.log(cities);
 
@@ -61,7 +61,6 @@ export function ShippingZonesTable({
               key={zone._id}
               className="rounded-xl border bg-white overflow-hidden"
             >
-              {/* ================= ZONE HEADER ================= */}
               <div className="flex items-center justify-between p-4 bg-muted/30">
                 <div className="flex items-center gap-3">
                   <span className="font-semibold">{zone?.name}</span>
@@ -70,14 +69,12 @@ export function ShippingZonesTable({
                     {zone?.isActive ? "Active" : "Inactive"}
                   </Badge>
 
-                  {/* COUNTS */}
                   <span className="text-xs text-muted-foreground">
                     {cities.length} cities
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {/* SWITCH */}
                   <div className="flex items-center gap-2">
                     <Power className="h-4 w-4 text-muted-foreground" />
                     <BlackSwitch
@@ -86,7 +83,6 @@ export function ShippingZonesTable({
                     />
                   </div>
 
-                  {/* MENU */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon">
@@ -114,7 +110,6 @@ export function ShippingZonesTable({
                 </div>
               </div>
 
-              {/* ================= CITIES ================= */}
               <div className="divide-y">
                 {cities.length === 0 ? (
                   <div className="px-6 py-3 text-sm text-muted-foreground">
@@ -126,7 +121,6 @@ export function ShippingZonesTable({
                       key={city._id}
                       className="flex items-center justify-between px-6 py-3 hover:bg-muted/30 transition"
                     >
-                      {/* LEFT */}
                       <div className="flex items-center gap-4 pl-4 border-l-2 border-gray-200">
                         <span className="font-medium text-sm">{city.city}</span>
 
@@ -134,18 +128,15 @@ export function ShippingZonesTable({
                           {city.isActive ? "Active" : "Inactive"}
                         </Badge>
 
-                        {/* PRICE */}
                         <span className="text-xs bg-black text-white px-2 py-0.5 rounded-md">
                           {city.price || 0} EGP
                         </span>
 
-                        {/* DAYS */}
                         <span className="text-xs text-muted-foreground">
                           {city.estimatedDays || "-"} days
                         </span>
                       </div>
 
-                      {/* ACTIONS */}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon">

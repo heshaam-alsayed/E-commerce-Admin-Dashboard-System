@@ -6,7 +6,7 @@ export function InputSelectionFix() {
       const el = e.target;
 
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
-        // 🔥 يمنع browser من عمل select all عند focus
+        // prevents the browser from doing select all on focus
         if (document.activeElement !== el) {
           window.getSelection()?.removeAllRanges?.();
         }

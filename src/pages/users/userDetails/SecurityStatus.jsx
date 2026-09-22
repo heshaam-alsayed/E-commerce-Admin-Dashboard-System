@@ -7,7 +7,6 @@ export default function SecurityStatus({ user }) {
         SECURITY & STATUS
       </h3>
 
-      {/* Active */}
       <div className="flex justify-between items-center">
         <span className="text-sm font-medium text-gray-700">
           Active Account
@@ -26,7 +25,6 @@ export default function SecurityStatus({ user }) {
         />
       </div>
 
-      {/* Verified */}
       <div className="flex justify-between items-center">
         <span className="text-sm font-medium text-gray-700">
           Email Verified
@@ -45,7 +43,6 @@ export default function SecurityStatus({ user }) {
         />
       </div>
 
-      {/* Info */}
       <div className="text-xs text-gray-400 pt-4 border-t space-y-1">
         <div className="flex items-center justify-between text-sm ">
           <p className="text-gray-500"> Last Login:</p>

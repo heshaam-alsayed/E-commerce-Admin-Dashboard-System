@@ -20,7 +20,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 
-// 🔥 BLACK SWITCH STYLE
 const BlackSwitch = styled(Switch)(() => ({
   "& .MuiSwitch-switchBase.Mui-checked": {
     color: "#000",
@@ -48,13 +47,11 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
     },
   });
 
-  // ================= LOCAL LOADING + ERROR =================
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
   const isEdit = !!setting;
 
-  // ================= RESET WHEN OPEN =================
   useEffect(() => {
     if (!open) return;
 
@@ -75,13 +72,11 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
     );
   }, [setting, open, reset]);
 
-  // ================= SUBMIT =================
   const onSubmit = async (data) => {
     setSubmitError("");
     setLoading(true);
 
     try {
-      // 🔥 CREATE
       if (!isEdit) {
         await onConfirm({
           type: data.type.trim(),
@@ -94,7 +89,6 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
         });
       }
 
-      // 🔥 UPDATE
       else {
         await onConfirm({
           enabled: data.enabled,
@@ -123,7 +117,6 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup className="py-4 space-y-4">
-            {/* TYPE */}
             <Field>
               <FieldLabel>Type</FieldLabel>
 
@@ -140,7 +133,6 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
               )}
             </Field>
 
-            {/* SWITCH */}
             <Field>
               <div className="flex items-center justify-between">
                 <FieldLabel>Enabled</FieldLabel>
@@ -159,7 +151,6 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
               </div>
             </Field>
 
-            {/* VALUE */}
             <Field>
               <FieldLabel>Value (Number)</FieldLabel>
 
@@ -171,7 +162,6 @@ export function SettingDialog({ open, onOpenChange, setting, onConfirm }) {
               />
             </Field>
 
-            {/* GLOBAL ERROR */}
             {submitError && (
               <div className="text-sm text-red-600 bg-red-50 p-2 rounded">
                 {submitError}

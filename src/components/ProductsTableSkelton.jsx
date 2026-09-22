@@ -5,7 +5,6 @@ export default function ProductsTableSkeleton({ rows = 6 }) {
   return (
     <div className="w-full animate-pulse">
       <table className="w-full">
-        {/* HEADER */}
         <thead>
           <tr>
             {Array.from({ length: 11 }).map((_, i) => (
@@ -16,7 +15,6 @@ export default function ProductsTableSkeleton({ rows = 6 }) {
           </tr>
         </thead>
 
-        {/* BODY */}
         <tbody>
           {Array.from({ length: rows }).map((_, i) => (
             <tr key={i}>

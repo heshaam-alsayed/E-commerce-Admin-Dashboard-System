@@ -13,7 +13,6 @@ export default function useProductRatingChart() {
   const [limit, setLimit] = useState("5");
   const [totalPages, setTotalPages] = useState(1);
 
-  // 🚀 FETCH
   const fetchData = useCallback(async (p, l) => {
     try {
       setLoading(true);
@@ -36,12 +35,11 @@ export default function useProductRatingChart() {
     }
   }, []);
 
-  // 🚀 fetch when page or limit changes
+  // fetch when page or limit changes
   useEffect(() => {
     fetchData(page, limit);
   }, [page, limit]);
 
-  // 🎯 actions
   const handleLimitChange = (value) => {
     setLimit(value);
     setPage(1);

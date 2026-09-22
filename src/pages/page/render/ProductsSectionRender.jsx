@@ -12,10 +12,10 @@ export default function ProductsSectionRender({ data }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {data?.products?.map((product) => {
-            // 🔥 resolve best valid discount only
+            // resolve best valid discount only
             const discount = resolveDiscount(product);
 
-            // ❌ حماية إضافية (important fix)
+            // extra protection (important fix)
             const validDiscount = isDiscountValid(discount) ? discount : null;
 
             const finalPrice = getFinalPrice(product.price, validDiscount);
@@ -27,9 +27,7 @@ export default function ProductsSectionRender({ data }) {
                 key={product._id}
                 className="border rounded-lg overflow-hidden bg-white hover:shadow-md transition"
               >
-                {/* image */}
                 <div className="h-60 bg-gray-100 relative">
-                  {/* 🔥 discount badge */}
                   {hasDiscount && (
                     <div className="absolute top-2 right-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">
                       {validDiscount.value}
@@ -46,7 +44,6 @@ export default function ProductsSectionRender({ data }) {
                   />
                 </div>
 
-                {/* info */}
                 <div className="p-3 space-y-1">
                   <h3 className="text-sm font-medium text-gray-800 line-clamp-2">
                     {product.title}

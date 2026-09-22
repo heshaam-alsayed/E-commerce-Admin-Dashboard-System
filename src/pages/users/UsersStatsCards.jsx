@@ -70,7 +70,6 @@ export default function UsersStatsCards({ data }) {
               flex flex-col gap-3
             "
           >
-            {/* TOP ROW */}
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-gray-500">{item.title}</p>
 
@@ -79,7 +78,6 @@ export default function UsersStatsCards({ data }) {
               </div>
             </div>
 
-            {/* MAIN VALUE (COMPACT) */}
             <div className="flex items-end justify-between">
               <div>
                 <p className="text-[10px] text-gray-400">Total</p>
@@ -88,7 +86,6 @@ export default function UsersStatsCards({ data }) {
                 </p>
               </div>
 
-              {/* GROWTH BADGE */}
               <div
                 className={`flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium ${
                   isPositive
@@ -109,7 +106,6 @@ export default function UsersStatsCards({ data }) {
               </div>
             </div>
 
-            {/* MINI COMPARISON */}
             <div className="flex justify-between text-[11px] text-gray-400 pt-1 border-t border-gray-100">
               <span>current month: {current}</span>
               <span>Prev month: {previous}</span>

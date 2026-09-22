@@ -48,7 +48,7 @@ export default function CollectionForm({
 
   const statusValue = watch("status");
 
-  // ✅ FIX: watch nested fields separately (IMPORTANT)
+  // FIX: watch nested fields separately (IMPORTANT)
   const discountIsActive = watch("discount.isActive");
   const discountType = watch("discount.type");
 
@@ -56,7 +56,6 @@ export default function CollectionForm({
     if (!date) return "";
     return new Date(date).toISOString().split("T")[0];
   };
-  // ================= RESET FIX =================
   React.useEffect(() => {
     if (!isOpen) return;
 
@@ -111,7 +110,6 @@ export default function CollectionForm({
             exit={{ scale: 0.95, opacity: 0 }}
             className="bg-white w-full max-w-xl rounded-2xl shadow-xl max-h-[90vh] h-full flex flex-col"
           >
-            {/* HEADER */}
             <div className="flex items-center justify-between p-3 border-b">
               <h2 className="text-lg font-semibold">
                 {editingCollection ? "Edit Collection" : "Create Collection"}
@@ -124,12 +122,10 @@ export default function CollectionForm({
               </button>
             </div>
 
-            {/* FORM */}
             <form
               onSubmit={handleSubmit(submit)}
               className="py-2 px-4 space-y-1"
             >
-              {/* NAME */}
               <div className="space-y-1">
                 <Label className="text-[15px] font-semibold text-gray-800">
                   Name:
@@ -141,7 +137,6 @@ export default function CollectionForm({
                 />
               </div>
 
-              {/* DESCRIPTION */}
               <div className="space-y-1">
                 <Label className="text-[15px] font-semibold text-gray-800">
                   Description:
@@ -153,7 +148,6 @@ export default function CollectionForm({
                 />
               </div>
 
-              {/* STATUS */}
               <div className="space-y-1">
                 <Label className="text-[15px] font-semibold text-gray-800">
                   Status:
@@ -177,7 +171,6 @@ export default function CollectionForm({
                 </Select>
               </div>
 
-              {/* DISCOUNT */}
               <div className="border rounded-sm p-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <Checkbox
@@ -198,7 +191,6 @@ export default function CollectionForm({
                   className="overflow-hidden"
                 >
                   <div className="grid grid-cols-2 gap-2 pt-2">
-                    {/* TYPE */}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -226,19 +218,15 @@ export default function CollectionForm({
                       </DropdownMenuContent>
                     </DropdownMenu>
 
-                    {/* VALUE */}
                     <Input type="number" {...register("discount.value")} />
 
-                    {/* START */}
                     <Input type="date" {...register("discount.startDate")} />
 
-                    {/* END */}
                     <Input type="date" {...register("discount.endDate")} />
                   </div>
                 </_motion.div>
               </div>
 
-              {/* BUTTONS */}
               <div className="flex w-full gap-2 mt-4">
                 <Button
                   type="button"
